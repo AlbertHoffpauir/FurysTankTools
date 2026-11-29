@@ -1,7 +1,8 @@
 -- Fury's Tank Tools - tank meter
 -- A small box with the numbers a tank cares about: physical and spell resistance (colored
 -- against the cap), block mitigation and block cost, and stamina and magicka regen (red when
--- it stops). Each part is its own switch. Written from scratch.
+-- it stops), and the damage you take blocking and not blocking (the same numbers as the tank
+-- page). Each part is its own switch. Written from scratch.
 --
 -- The numbers are the game's own (the same ones the character screen shows), read every 250 ms
 -- while the box is showing. Regen "stopped" means the game's regen number is 0. With "Also
@@ -18,7 +19,8 @@ local BAR_WAIT   = 2200           -- ms a bar may go without rising before it co
 
 local TICK = 250
 local UPDATE_NAME = "FurysTankTools_Meter"
-local ROW_H, WIDTH, PAD = 22, 230, 8
+local ROW_H, WIDTH, PAD = 22, 260, 8
+local BLOCK_CAP = 90             -- block mitigation cap, percent
 
 local win, box, bg, edge
 local rows = {}          -- key -> { name = label, value = label }
@@ -34,6 +36,20 @@ local bars = {
     [POWERTYPE_STAMINA] = { last = 0, rose = 0 },
     [POWERTYPE_MAGICKA] = { last = 0, rose = 0 },
 }
+
+-- Block mitigation against its cap: white under, green at it, red over it (wasted).
+local function BlockColor(value)
+    local T = TT.Theme
+    if value < BLOCK_CAP - 0.05 then return T.TEXT end
+    if value <= BLOCK_CAP + 0.05 then return T.GOOD end
+    return T.BAD
+end
+
+-- 47,816 -> "47.8k"
+local function Short(n)
+    if n >= 1000 then return string.format("%.1fk", n / 1000) end
+    return tostring(zo_round(n))
+end
 
 local function Fmt(n)
     return ZO_CommaDelimitNumber(zo_round(n or 0))
@@ -109,8 +125,15 @@ local function Update()
     if sv.meterBlock then
         local _, _, mitigation = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_BLOCK_MITIGATION)
         local _, cost = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_BLOCK_COST)
-        SetRow("mitigation", string.format("%.1f%%", mitigation or 0), T.TEXT)
+        SetRow("mitigation", string.format("%.1f%%", mitigation or 0), BlockColor(mitigation or 0))
         SetRow("cost", Fmt(cost), T.TEXT)
+    end
+    if sv.meterMitigation then
+        local m = TT.Mitigation()
+        SetRow("physStop", string.format("%.1f%% / %.1f%%", m.physOpen * 100, m.physBlock * 100), T.GOOD)
+        SetRow("spellStop", string.format("%.1f%% / %.1f%%", m.spellOpen * 100, m.spellBlock * 100), T.GOOD)
+        SetRow("physHit", Short(100000 * (1 - m.physOpen)) .. " / " .. Short(100000 * (1 - m.physBlock)), T.TEXT)
+        SetRow("spellHit", Short(100000 * (1 - m.spellOpen)) .. " / " .. Short(100000 * (1 - m.spellBlock)), T.TEXT)
     end
     if sv.meterRegen then
         RegenRow("stamina", "Stamina regen", STAT_STAMINA_REGEN_COMBAT, POWERTYPE_STAMINA, now)
@@ -158,8 +181,15 @@ local function Layout()
         Row("critresist", "Crit resistance", "Your critical resistance: it lowers the extra damage you take from critical hits.")
     end
     if sv.meterBlock then
-        Row("mitigation", "Block mitigation", "How much of a hit your block stops, as the game's advanced stats show it.")
+        Row("mitigation", "Block mitigation", "How much of a hit your block stops, as the game's advanced stats show it. The cap is 90%. White: under the cap. Green: at the cap. Red: over it, so those stats are wasted.")
         Row("cost", "Block cost", "What one blocked hit costs you.")
+    end
+    if sv.meterMitigation then
+        local both = " First number: not blocking. Second: blocking. Counts resistance, block, Major/Minor Protection and your defensive champion stars, like the tank page (/ftank)."
+        Row("physStop", "Physical stopped", "How much of a physical, bleed, poison or disease hit you don't take." .. both)
+        Row("spellStop", "Spell stopped", "How much of a flame, frost, shock or magic hit you don't take." .. both)
+        Row("physHit", "100k physical hit", "What is left of a 100,000 physical hit." .. both)
+        Row("spellHit", "100k spell hit", "What is left of a 100,000 spell hit." .. both)
     end
     if sv.meterRegen then
         Row("stamina", "Stamina regen", "Your stamina regen in combat. Red and Stopped when it is 0, for example while you block with stamina.")

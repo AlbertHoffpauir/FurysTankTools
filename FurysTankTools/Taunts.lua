@@ -16,7 +16,7 @@ local TAUNT_IDS   = { 38254, 38541 }
 local COUNTER_ID  = 52790
 local IMMUNE_ID   = 52788
 local LOST_SHOW   = 3000      -- ms a dropped taunt stays on the list, flashing red
-local DEATH_WAIT  = 700       -- ms to wait after a taunt ends before calling it lost: a dying mob
+local DEATH_WAIT  = 1000      -- ms to wait after a taunt ends before calling it lost: a dying mob
                               -- loses its taunt a moment before the game says it died
 local WARN_AT     = 5000      -- ms left when a bar turns orange
 local TICK        = 100
@@ -27,6 +27,49 @@ local win, box, bg, edge, title
 local rowControls = {}       -- index -> controls
 local mobs = {}              -- unitId -> { name, endMs, lenMs, lostAt, stacks, immuneEnd, difficulty, seen }
 local running = false
+local debugOn = false     -- /ftank tauntdebug
+
+-- Fight summary for the tank page (Page.lua), kept only while "Track fights for the page" is on.
+-- One entry per mob you taunted in the fight: when you first taunted it, how long your taunt was
+-- up, how often it dropped early and how often the mob went immune.
+local fight = { startMs = 0, endMs = nil, taunts = 0, mobs = {} }
+local fightOver = true
+
+-- Starts a new summary when the last fight is over. Called when combat starts, and when you
+-- taunt (the taunt can reach us a moment before the game says you are in combat).
+local function NewFightIfOver()
+    if not fightOver then return end
+    fight = { startMs = GetFrameTimeMilliseconds(), endMs = nil, taunts = 0, mobs = {} }
+    fightOver = false
+end
+
+local function FightMob(unitId, name)
+    local entry = fight.mobs[unitId]
+    if not entry then
+        entry = { name = name, firstMs = GetFrameTimeMilliseconds(), upMs = 0, since = nil, losses = 0, immunes = 0 }
+        fight.mobs[unitId] = entry
+    end
+    return entry
+end
+
+local function FightUp(unitId, name)
+    if not TT.SV().fightOn then return end
+    local entry = FightMob(unitId, name)
+    if not entry.since then entry.since = GetFrameTimeMilliseconds() end
+end
+
+local function FightDown(unitId, now)
+    local entry = fight.mobs[unitId]
+    if entry and entry.since then
+        entry.upMs = entry.upMs + now - entry.since
+        entry.since = nil
+    end
+end
+
+-- The last (or current) fight: the table and whether it is still going. Read by Page.lua.
+function TT.FightSummary()
+    return fight, not fightOver
+end
 
 local function Now()
     return GetFrameTimeMilliseconds()
@@ -67,7 +110,17 @@ local function OnTaunt(_, changeType, _, _, _, beginTime, endTime, _, _, _, _, _
     local now = Now()
     if changeType == EFFECT_RESULT_FADED then
         local mob = mobs[unitId]
-        if mob and not mob.lostAt and not mob.fadedAt then mob.fadedAt = now end
+        if mob and not mob.lostAt and not mob.fadedAt then
+            if IsUnitInCombat("player") then
+                mob.fadedAt = now
+            else
+                -- Out of combat the fight is over (a trial dummy resets and loses its effects):
+                -- nothing was lost, the row just goes.
+                if debugOn then TT.Msg("Taunt ended on " .. mob.name .. " after the fight -> removed") end
+                mobs[unitId] = nil
+            end
+        end
+        FightDown(unitId, now)
         return
     end
     local mob = Mob(unitId, unitName)
@@ -76,29 +129,73 @@ local function OnTaunt(_, changeType, _, _, _, beginTime, endTime, _, _, _, _, _
     mob.lostAt = nil
     mob.fadedAt = nil
     mob.mine = true
+    if TT.SV().fightOn then NewFightIfOver() end
+    if changeType == EFFECT_RESULT_GAINED and TT.SV().fightOn then fight.taunts = fight.taunts + 1 end
+    FightUp(unitId, mob.name)
 end
 
+-- The taunt counter stays on a living mob for a while after a taunt ends, and when another tank
+-- taunts it, it goes up. When a mob dies, all its effects end at once: the counter ends together
+-- with the taunt. That is the death signal that works for any mob, also one that is not under
+-- your crosshair and not a boss.
 local function OnCounter(_, changeType, _, _, _, _, _, stackCount, _, _, _, _, _, unitName, unitId)
     local mob = mobs[unitId]
     if not mob then return end
-    if changeType == EFFECT_RESULT_FADED then mob.stacks = 0 else mob.stacks = stackCount end
+    if changeType == EFFECT_RESULT_FADED then
+        mob.stacks = 0
+        mob.counterFadedAt = Now()
+    else
+        mob.stacks = stackCount
+        mob.counterFadedAt = nil
+    end
+end
+
+-- /ftank tauntdebug: one chat line each time a taunt of yours ends, with what the list decided.
+local MobLooksDeadCheck   -- set below, once MobLooksDead exists
+function TT.TauntDebug()
+    debugOn = not debugOn
+    TT.Msg(debugOn and "Taunt debug on: a line shows each time one of your taunts ends. Type /ftank tauntdebug again to stop." or "Taunt debug off.")
+end
+
+local function Debug(mob, now, verdict)
+    if not debugOn then return end
+    TT.Msg(string.format("Taunt ended on %s: %.1f s before it would run out, counter ended %s, looks dead %s -> %s",
+        mob.name, math.max(mob.endMs - (mob.fadedAt or now), 0) / 1000,
+        mob.counterFadedAt and string.format("%.1f s apart", math.abs(mob.counterFadedAt - (mob.fadedAt or now)) / 1000) or "no",
+        tostring(MobLooksDeadCheck(mob)), verdict))
 end
 
 local function OnImmune(_, changeType, _, _, _, _, endTime, _, _, _, _, _, _, unitName, unitId)
     local mob = mobs[unitId]
     if not mob then return end
     if changeType == EFFECT_RESULT_FADED then mob.immuneEnd = 0 else mob.immuneEnd = endTime * 1000 end
+    local entry = fight.mobs[unitId]
+    if entry and changeType == EFFECT_RESULT_GAINED then entry.immunes = entry.immunes + 1 end
 end
 
 local function OnDied(_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, targetUnitId)
     mobs[targetUnitId] = nil
+    FightDown(targetUnitId, Now())
+    local entry = fight.mobs[targetUnitId]
+    if entry then entry.dead = true end
 end
 
 local function OnCombat(_, inCombat)
-    if inCombat then return end
+    if inCombat then
+        -- A new fight starts a new summary; a short break inside one fight keeps it.
+        if TT.SV().fightOn then NewFightIfOver() end
+        return
+    end
     -- Out of combat for two seconds: the fight is over, empty the list.
     zo_callLater(function()
-        if not IsUnitInCombat("player") then mobs = {} end
+        if IsUnitInCombat("player") then return end
+        mobs = {}
+        if not fightOver then
+            local now = Now()
+            for unitId in pairs(fight.mobs) do FightDown(unitId, now) end
+            fight.endMs = now
+            fightOver = true
+        end
     end, 2000)
 end
 
@@ -173,17 +270,28 @@ local function MobLooksDead(mob)
     return false
 end
 
+MobLooksDeadCheck = MobLooksDead
+
 local function Sorted(now)
     local sv = TT.SV()
     local list = {}
     for unitId, mob in pairs(mobs) do
         -- A taunt that ended counts as lost only when the mob did not die right after.
         if mob.fadedAt and now - mob.fadedAt > DEATH_WAIT then
+            -- Dead: the game says so (boss bar or crosshair), or its taunt counter ended together
+            -- with the taunt.
+            local counterGone = mob.counterFadedAt and math.abs(mob.counterFadedAt - mob.fadedAt) <= DEATH_WAIT
+            local dead = counterGone or MobLooksDead(mob)
+            Debug(mob, now, dead and "died, removed" or "Lost")
             mob.fadedAt = nil
-            if MobLooksDead(mob) then
+            if dead then
                 mobs[unitId] = nil
+                local entry = fight.mobs[unitId]
+                if entry then entry.dead = true end
             else
                 mob.lostAt = now
+                local entry = fight.mobs[unitId]
+                if entry then entry.losses = entry.losses + 1 end
             end
         end
         if not mobs[unitId] then
@@ -218,6 +326,11 @@ local function Update()
     end
 
     local list = Sorted(now)
+    if not sv.listOn then
+        -- Only the fight summary is on: keep the bookkeeping, draw nothing.
+        box:SetHidden(true)
+        return
+    end
     local count = math.min(#list, sv.listMax)
     for index = 1, count do
         local mob = list[index]
@@ -300,8 +413,9 @@ function TT.RefreshTaunts()
     edge:SetHidden(not sv.moving)
 
     Unregister()
-    if sv.listOn then Register() else mobs = {} end
-    if sv.listOn or sv.moving then StartLoop() else StopLoop() end
+    local tracking = sv.listOn or sv.fightOn
+    if tracking then Register() else mobs = {} end
+    if tracking or sv.moving then StartLoop() else StopLoop() end
     if not sv.listOn and not sv.moving then box:SetHidden(true) end
     Update()
 end

@@ -6,11 +6,12 @@ Requires: LibAddonMenu-2.0. In Minion, search for LibAddonMenu-2.0 (Minion 3 doe
 
 Tools for tanks. Everything starts turned off.
 
-- Crosshair warning: while you are in combat, an icon near your crosshair says the enemy you are looking at is not taunted.
+- Tank page: your mitigation with the gear you wear now, not blocking and blocking, what a 100,000 hit becomes, the caps (33,100 resistance, 90% block), effective health, block sustain, your defensive buffs, the debuffs on your last target, a summary of your last fight, and a gear compare.
+- Crosshair warning: an icon near your crosshair says the enemy you are looking at is in the fight (aggroed on anyone) but not taunted.
 - Taunt list: one row per mob you taunted, with time left, taunt counter and immunity.
 - Tank meter: physical and spell resistance against the cap, block mitigation and cost, and stamina and magicka regen with a red "Stopped" when a regen is at 0.
 
-Type /ftank in game for the Start here page.
+Type /ftank in game for the tank page, /ftank start for the Start here page.
 
 ## Credits
 

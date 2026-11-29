@@ -10,7 +10,7 @@ local A = FurysTankTools
 local GLYPH = "EsoUI/Art/LFG/LFG_tank_up.dds"
 local CHAT = "Tank Tools"   -- the name in front of this addon's chat lines
 local MENU_NAME = "Fury's Tank Tools"   -- this addon's line in the Fury addons menu
-local function MenuOpen() A.ShowStart() end
+local function MenuOpen() A.ShowPage() end
 local function MenuSettings() A.OpenSettings() end
 
 local T = {}

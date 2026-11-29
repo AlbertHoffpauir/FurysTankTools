@@ -63,8 +63,11 @@ function TT.InitSettings()
         { type = "description",
           text = "Tools for tanks. Everything starts turned off: turn on what you want below. " ..
                  "The Start here page explains each feature in plain words." },
+        { type = "button", name = "Tank page",
+          tooltip = "Opens the tank page (/ftank): your mitigation blocking and not blocking, what a 100,000 hit becomes, the caps, buffs and more.",
+          func = TT.ShowPage },
         { type = "button", name = "Start here",
-          tooltip = "Opens the Start here page (/ftank): what each feature does and how to use it.",
+          tooltip = "Opens the Start here page (/ftank start): what each feature does and how to use it.",
           func = TT.ShowStart },
 
         { type = "header", name = "Place on screen" },
@@ -77,7 +80,7 @@ function TT.InitSettings()
 
         { type = "header", name = "Crosshair warning" },
         Switch("crossOn", "Warn when my target isn't taunted",
-            "While you are in combat, an icon shows near the crosshair when the enemy you are looking at is in the fight (aggroed) but not taunted. A mob another tank has taunted counts as taunted, and a taunt-immune mob shows nothing. Starts turned off.", TT.RefreshCrosshair),
+            "An icon shows near the crosshair when the enemy you are looking at is in the fight (aggroed on anyone, also a healer) but not taunted. A mob another tank has taunted counts as taunted, and a taunt-immune mob shows nothing. Starts turned off.", TT.RefreshCrosshair),
         Switch("crossTankOnly", "Only when my group role is Tank",
             "Shows the warning only while the role you picked in the group finder is Tank, so it stays quiet when you play damage or healer. Starts turned off.", TT.RefreshCrosshair),
         { type = "dropdown", name = "Shape",
@@ -97,7 +100,9 @@ function TT.InitSettings()
         Switch("meterExtra", "Health and crit resistance",
             "Your maximum health and your critical resistance. Starts turned off.", TT.RefreshMeter),
         Switch("meterBlock", "Block",
-            "Block mitigation (how much of a hit your block stops) and block cost. Starts turned off.", TT.RefreshMeter),
+            "Block mitigation (how much of a hit your block stops; green at the 90% cap, red past it) and block cost. Starts turned off.", TT.RefreshMeter),
+        Switch("meterMitigation", "Mitigation",
+            "How much of a physical and of a spell hit you stop, and what a 100k hit becomes: not blocking / blocking. The same numbers as the tank page. Starts turned off.", TT.RefreshMeter),
         Switch("meterRegen", "Regen",
             "Stamina and magicka regen in combat. A line turns red and says Stopped when that regen is 0, for example the resource you block with. Starts turned off.", TT.RefreshMeter),
         Switch("meterWatchBar", "Also watch the bar",
@@ -116,6 +121,11 @@ function TT.InitSettings()
         Switch("listPriority", "Only bosses and big adds",
             "Leaves small trash mobs out of the list. A mob's size is read when you taunt it while looking at it, or from the boss bar. Starts turned off.", TT.RefreshTaunts),
         Slider("listMax", "Most rows", "How many mobs the list shows at once, most urgent first.", 1, 12, 1, TT.RefreshTaunts, 6),
+
+        { type = "header", name = "Tank page" },
+        Switch("fightOn", "Track fights for the page",
+            "Adds fight numbers to the tank page: how much of the fight your buffs and the debuffs on your target were up, and a summary of your last fight (for each mob you taunted: how much of the time your taunt was up, how often it dropped, how often it went immune). Starts turned off.",
+            function() TT.RefreshTaunts(); TT.RefreshPageTracking() end),
     }
     TT.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysTankTools_Settings", options)
@@ -123,5 +133,6 @@ end
 
 function TT.OpenSettings()
     TT.HideStart()
+    TT.HidePage()
     LibAddonMenu2:OpenToPanel(panel)
 end

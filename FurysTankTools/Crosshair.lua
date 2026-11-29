@@ -1,12 +1,14 @@
 -- Fury's Tank Tools - crosshair warning
--- While you are in combat, an icon shows near the crosshair when the enemy you are looking at
--- is fighting (aggroed) but not taunted (by you or by anyone else). Written from scratch.
+-- An icon shows near the crosshair when the enemy you are looking at is fighting (aggroed on
+-- anyone: you, a healer, a pet) but not taunted (by you or by anyone else). Written from scratch.
 --
 -- How it knows: the game lists the effects on the unit under the crosshair ("reticleover").
 -- The Taunt effect is matched by its ability ID and also by its name in the game's own
 -- language, so a new taunt skill that puts the same "Taunt" effect on the mob counts too.
 -- A mob that is taunt immune right now shows no icon (taunting it would be wasted).
--- The check runs on target changes and every 200 ms, only while you are in combat.
+-- The game does not tell addons who a mob is attacking. So "fighting" means: the game says the
+-- mob is in combat, or the mob has lost health (someone is hitting it). You do not have to be
+-- in combat yourself. The check runs on target changes and every 200 ms while the switch is on.
 
 local TT = FurysTankTools
 
@@ -49,14 +51,21 @@ local function TargetTaunt(unit)
     return taunted, immune
 end
 
--- True when the unit under the crosshair is an enemy mob that is in a fight (aggroed) and that
--- nobody has taunted.
+-- True when the mob is in a fight with anyone: in combat by the game's word, or hurt.
+local function InFight(unit)
+    if IsUnitInCombat(unit) then return true end
+    local current, maximum = GetUnitPower(unit, POWERTYPE_HEALTH)
+    return maximum > 0 and current < maximum
+end
+
+-- True when the unit under the crosshair is an enemy mob that is in a fight (aggroed on anyone)
+-- and that nobody has taunted.
 local function TargetNeedsTaunt()
     local unit = "reticleover"
     if not DoesUnitExist(unit) then return false end
     if IsUnitDead(unit) or IsUnitPlayer(unit) then return false end
     if GetUnitReaction(unit) ~= UNIT_REACTION_HOSTILE then return false end
-    if not IsUnitInCombat(unit) then return false end
+    if not InFight(unit) then return false end
     local taunted, immune = TargetTaunt(unit)
     return not taunted and not immune
 end
@@ -84,8 +93,10 @@ local function WatchTick()
     end
     local name = zo_strformat("<<1>>", GetUnitName(unit))
     local taunted, immune = TargetTaunt(unit)
-    local line = string.format("%s: hostile %s, in combat %s, dead %s, taunted %s, immune %s, icon %s",
+    local health, healthMax = GetUnitPower(unit, POWERTYPE_HEALTH)
+    local line = string.format("%s: hostile %s, in combat %s, hurt %s, dead %s, taunted %s, immune %s, icon %s",
         name, tostring(GetUnitReaction(unit) == UNIT_REACTION_HOSTILE), tostring(IsUnitInCombat(unit)),
+        tostring(healthMax > 0 and health < healthMax),
         tostring(IsUnitDead(unit)), tostring(taunted), tostring(immune), tostring(TargetNeedsTaunt()))
     local sv = TT.SV()
     line = line .. string.format(" | you in combat %s, warning switch %s, role ok %s, icon drawn %s",
@@ -123,7 +134,7 @@ local function Update()
         icon:SetHidden(false)
         return
     end
-    local show = sv.crossOn and IsUnitInCombat("player") and RoleAllows() and TargetNeedsTaunt()
+    local show = sv.crossOn and RoleAllows() and TargetNeedsTaunt()
     icon:SetHidden(not show)
 end
 
@@ -139,11 +150,6 @@ local function StopLoop()
     EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
 end
 
-local function OnCombat(_, inCombat)
-    if inCombat and TT.SV().crossOn then StartLoop() else StopLoop() end
-    Update()
-end
-
 -- Applies the saved look and place, and starts or stops the watching.
 function TT.RefreshCrosshair()
     local sv = TT.SV()
@@ -156,13 +162,12 @@ function TT.RefreshCrosshair()
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
 
-    EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE)
     EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED)
     if sv.crossOn then
-        EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
         EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_RETICLE_TARGET_CHANGED, Update)
     end
-    if sv.crossOn and IsUnitInCombat("player") then StartLoop() else StopLoop() end
+    -- Not only while you are in combat: a mob can be hitting a healer before you are in the fight.
+    if sv.crossOn then StartLoop() else StopLoop() end
     Update()
 end
 

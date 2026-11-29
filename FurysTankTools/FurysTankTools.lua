@@ -6,13 +6,14 @@
 --   Crosshair.lua  a warning on the crosshair when your target isn't taunted
 --   Meter.lua      a small meter: resistances (with the cap), block, stamina and magicka regen
 --   Taunts.lua     a list of the mobs you taunted, with time left, taunt counter and immunity
+--   Page.lua       the tank page: mitigation, caps, effective health, buffs, fight summary
 
 FurysTankTools = {}
 local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "0.3.1"
+TT.version = "0.4.10"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -32,6 +33,7 @@ local defaults = {
     meterExtra = false,        -- max health and critical resistance
     meterInventory = false,    -- also show the meter on the inventory screen
     meterBlock = false,        -- block mitigation and block cost
+    meterMitigation = false,   -- damage stopped and the 100k hit, not blocking / blocking
     meterRegen = false,        -- stamina and magicka regen, red at 0
     meterWatchBar = false,     -- also call regen stopped when the bar isn't filling
     meterCombatOnly = false,   -- hide the meter outside combat
@@ -44,6 +46,11 @@ local defaults = {
     listPriority = false,      -- only bosses and big adds
     listMax = 6,               -- most rows shown
     listX = -560, listY = -60, -- top left corner, from the middle of the screen
+
+    -- Tank page
+    pagePinned = false,        -- the page stays on the game screen instead of opening like a menu
+    fightOn = false,           -- track fights for the page (last target's debuffs, taunt summary)
+    -- compare: the numbers saved with "Save for compare" (nil until saved)
 }
 
 local sv
@@ -87,7 +94,7 @@ end
 -- Start here: the one window of this addon. Its title carries the version and its gear opens
 -- the settings.
 ------------------------------------------------------------------------------
-local START_INTRO = "Tools for tanks. Everything starts turned off: the addon does nothing until you turn a feature on in the settings (the gear at the top right of this page)."
+local START_INTRO = "Tools for tanks. Everything starts turned off: the addon does nothing until you turn a feature on in the settings (the gear at the top right of this page). Type /ftank for the tank page."
 
 local START_SECTIONS = {
     { title = "1. Turn on what you want",
@@ -98,7 +105,8 @@ local START_SECTIONS = {
       } },
     { title = "2. Crosshair warning",
       lines = {
-          "While you are in combat, an icon shows near your crosshair when the enemy you are looking at is in the fight (aggroed) but not taunted. Taunt it, and the icon goes away. Mobs that are not fighting yet show nothing.",
+          "An icon shows near your crosshair when the enemy you are looking at is in the fight (aggroed on anyone: you, a healer, a damage dealer) but not taunted. Taunt it, and the icon goes away. Mobs that are not fighting yet show nothing.",
+          "The game doesn't tell addons who a mob is attacking, so a mob counts as in the fight when the game says it is in combat or when it has lost health.",
           "A mob that another tank has taunted counts as taunted, so you won't steal their taunt. A mob that can't be taunted right now (taunt immune) shows no icon either.",
           "Players, friendly characters and dead mobs never show it.",
           "The settings let you pick the shape, size and color, and show it only while your group role is Tank.",
@@ -107,7 +115,8 @@ local START_SECTIONS = {
       lines = {
           "A small box with the numbers a tank cares about. Turn on the parts you want: resistances, block, regen.",
           "Resistances: physical and spell resistance. The cap is 33,100 (50% less damage). Under the cap the number is white, at the cap green, a little over it yellow and far over it red: stats past the cap are wasted and could go somewhere else.",
-          "Block: how much damage your block stops, and what a block costs.",
+          "Block: how much damage your block stops (green at the 90% cap, red past it), and what a block costs.",
+          "Mitigation: how much of a physical and of a spell hit you stop, and what a 100k hit becomes. The first number is not blocking, the second blocking (the same numbers as the tank page).",
           "Health and crit resistance: your maximum health and your critical resistance.",
           "\"Show it in the inventory too\": the meter also shows while your inventory is open, so you see the numbers change as you swap gear.",
           "With Fury's Command Center installed, a \"Resist over cap\" tile lights up (out of combat) when a resistance is more than 1,000 past the cap: a quick gear check before a dungeon.",
@@ -121,12 +130,24 @@ local START_SECTIONS = {
           "x3 is the mob's taunt counter: how many times it was taunted recently. When the counter is full the mob becomes taunt immune; the row then says Immune and how long. Taunting it then is wasted. One tank adds only one to the counter, so it fills when two tanks (or more) taunt the same mob.",
           "\"Only bosses and big adds\" leaves out the small trash. A mob's size is read when you taunt it while looking at it, or from the boss bar.",
       } },
-    { title = "5. Commands and keys",
+    { title = "5. Tank page",
       lines = {
-          "/ftank opens this page. /ftank settings opens the settings. /ftank move unlocks or locks the icon and the meter. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
-          "Under Controls > Keybindings > Fury's Tank Tools you can give this page and Move their own keys.",
+          "Type /ftank (or click Fury's Tank Tools in the Fury sidebar) for the tank page. It shows what the gear you wear right now gives you, and updates live while it is open.",
+          "Your numbers and the caps: physical and spell resistance (cap 33,100 = 50% less damage), block mitigation (cap 90%), critical resistance (no cap, it only matters in PvP) and max health. Anything past a cap is marked wasted.",
+          "Damage you take: how much of a physical and of a spell hit you stop, not blocking and blocking, and what a 100,000 hit becomes. It counts resistance, block, Major/Minor Protection and your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff, Preparation; a slottable star only while slotted). Class and armor passives and sets that cut damage some other way are not in it.",
+          "Champion points (defense): your defensive stars with their points, whether they are slotted, and whether they are in the numbers above. Hover a star for the game's own text.",
+          "Effective health: how big a hit you could take from full health. Block sustain: block cost, and how many hits a full stamina or magicka bar can block.",
+          "Your defensive buffs: Resolve, Protection and Evasion. The name is bright while it is up; with \"Track fights for the page\" on, the number is how much of the fight it was up.",
+          "With \"Track fights for the page\" on in the settings: the uptime of the debuffs on your target (Breach, Vulnerability, Maim, Off Balance and more; read from the boss, or the enemy under your crosshair when there is no boss) and a summary of your last fight: for each mob you taunted, how much of the time your taunt was up, how often it dropped and how often it went immune.",
+          "Pin (top right of the page): the page stays on screen while you play, like the meter, so you can move and look around; press the mouse-cursor key to click or scroll it; the X or /ftank closes it. Unpin to make it open like a menu again.",
+          "Compare gear: \"Save for compare\" keeps your numbers; change gear and the page shows what got better (green) or worse (red).",
       } },
-    { title = "6. Thanks",
+    { title = "6. Commands and keys",
+      lines = {
+          "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank move unlocks or locks the icon and the meter. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
+          "Under Controls > Keybindings > Fury's Tank Tools you can give the tank page, this page and Move their own keys.",
+      } },
+    { title = "7. Thanks",
       lines = {
           "Fury's Tank Tools takes its ideas from these addons. Thank you to their authors:",
           "Branddi's Taunt Helper by Branddi (the taunt list, taunt counter and immunity), Dryzler's Taunt Helper by dryzler (the crosshair warning), Meterskull by bibik92 and Resist-O-Meter by Complicative (the tank meter and the resistance cap colors).",
@@ -166,11 +187,15 @@ end
 ------------------------------------------------------------------------------
 local function Help()
     Say(TT.title .. " v" .. TT.version .. " commands:")
-    Say("/ftank  open or close the Start here page")
+    Say("/ftank  open or close the tank page")
+    Say("/ftank start  open or close the Start here page")
     Say("/ftank settings  open the settings")
     Say("/ftank move  unlock or lock the crosshair icon, the meter and the taunt list")
     Say("/ftank target  turn on or off a watch that reports in chat what the game says about the mob under your crosshair (for testing)")
     Say("/ftank debug  print regen changes to chat (for testing)")
+    Say("/ftank cpinfo  print the defensive champion stars the page counts, with the game's text")
+    Say("/ftank tauntdebug  print a line each time one of your taunts ends, and whether the list called it died or lost")
+    Say("/ftank pageinfo  print what the tank page is doing (pinned or not), for bug reports")
     Say("/ftank help  this list")
 end
 
@@ -178,7 +203,9 @@ local function Slash(args)
     local cmd = zo_strlower(args or "")
     cmd = string.gsub(cmd, "^%s+", "")
     cmd = string.gsub(cmd, "%s+$", "")
-    if cmd == "" or cmd == "guide" or cmd == "start" then
+    if cmd == "" or cmd == "page" then
+        TT.TogglePage()
+    elseif cmd == "guide" or cmd == "start" then
         TT.ToggleStart()
     elseif cmd == "settings" then
         TT.OpenSettings()
@@ -186,6 +213,12 @@ local function Slash(args)
         TT.ToggleMove()
     elseif cmd == "debug" then
         TT.MeterDebug()
+    elseif cmd == "tauntdebug" then
+        TT.TauntDebug()
+    elseif cmd == "cpinfo" then
+        TT.ChampionInfo()
+    elseif cmd == "pageinfo" then
+        TT.PageInfo()
     elseif cmd == "target" then
         TT.TargetDebug()
     else
@@ -211,12 +244,14 @@ local function OnAddOnLoaded(_, name)
     end
     sv.moving = false
 
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_PAGE", "Open/close the tank page")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_GUIDE", "Open/close the Start here page")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_MOVE", "Unlock/lock the crosshair icon, the meter and the taunt list")
 
     TT.InitCrosshair()
     TT.InitMeter()
     TT.InitTaunts()
+    TT.InitPage()
     TT.InitSettings()
 
     SLASH_COMMANDS["/ftank"] = Slash
