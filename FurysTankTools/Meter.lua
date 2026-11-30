@@ -2,7 +2,7 @@
 -- A small box with the numbers a tank cares about: physical and spell resistance (colored
 -- against the cap), block mitigation and block cost, and stamina and magicka regen (red when
 -- it stops), and the damage you take blocking and not blocking (the same numbers as the tank
--- page). Each part is its own switch. Written from scratch.
+-- page), and the big hits you took without blocking. Each part is its own switch. Written from scratch.
 --
 -- The numbers are the game's own (the same ones the character screen shows), read every 250 ms
 -- while the box is showing. Regen "stopped" means the game's regen number is 0. With "Also
@@ -135,6 +135,9 @@ local function Update()
         SetRow("physHit", Short(100000 * (1 - m.physOpen)) .. " / " .. Short(100000 * (1 - m.physBlock)), T.TEXT)
         SetRow("spellHit", Short(100000 * (1 - m.spellOpen)) .. " / " .. Short(100000 * (1 - m.spellBlock)), T.TEXT)
     end
+    if sv.meterMissed then
+        SetRow("missed", TT.MissedLine(false))
+    end
     if sv.meterRegen then
         RegenRow("stamina", "Stamina regen", STAT_STAMINA_REGEN_COMBAT, POWERTYPE_STAMINA, now)
         RegenRow("magicka", "Magicka regen", STAT_MAGICKA_REGEN_COMBAT, POWERTYPE_MAGICKA, now)
@@ -143,7 +146,25 @@ local function Update()
     box:SetHidden(hide or #order == 0)
 end
 
+-- Every line, with the part switch it belongs to, for the per-line switches in the settings.
+TT.METER_LINES = {
+    { key = "physical",   label = "Physical resist",   part = "meterResist" },
+    { key = "spell",      label = "Spell resist",      part = "meterResist" },
+    { key = "health",     label = "Max health",        part = "meterExtra" },
+    { key = "critresist", label = "Crit resistance",   part = "meterExtra" },
+    { key = "mitigation", label = "Block mitigation",  part = "meterBlock" },
+    { key = "cost",       label = "Block cost",        part = "meterBlock" },
+    { key = "physStop",   label = "Physical stopped",  part = "meterMitigation" },
+    { key = "spellStop",  label = "Spell stopped",     part = "meterMitigation" },
+    { key = "physHit",    label = "100k physical hit", part = "meterMitigation" },
+    { key = "spellHit",   label = "100k spell hit",    part = "meterMitigation" },
+    { key = "stamina",    label = "Stamina regen",     part = "meterRegen" },
+    { key = "magicka",    label = "Magicka regen",     part = "meterRegen" },
+}
+
 local function Row(key, text, tip)
+    -- A line turned off on its own in the settings (Meter lines) is left out.
+    if TT.SV().meterHide[key] then return end
     local row = rows[key]
     if not row then
         local T = TT.Theme
@@ -190,6 +211,9 @@ local function Layout()
         Row("spellStop", "Spell stopped", "How much of a flame, frost, shock or magic hit you don't take." .. both)
         Row("physHit", "100k physical hit", "What is left of a 100,000 physical hit." .. both)
         Row("spellHit", "100k spell hit", "What is left of a 100,000 spell hit." .. both)
+    end
+    if sv.meterMissed then
+        Row("missed", "Missed blocks", TT.MissedTip)
     end
     if sv.meterRegen then
         Row("stamina", "Stamina regen", "Your stamina regen in combat. Red and Stopped when it is 0, for example while you block with stamina.")
