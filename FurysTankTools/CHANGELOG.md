@@ -1,5 +1,8 @@
 # Fury's Tank Tools changelog
 
+## 1.0.7 (released 2026-11-30)
+- After a fight: when the meter or the mini box shows only in combat, a new setting can keep them up after the fight, for 1 to 10 minutes or until you close them. Close them with the small X above each box, /ftank close, or a new key under Controls > Keybindings. A new fight always brings them back. It starts as "Hide right away", so nothing changes until you pick another choice.
+
 ## 1.0.6 (released 2026-11-30)
 - Everything from the 0.4.11 to 1.0.5 test builds below is in this release.
 - Missed blocks: the hit that kills you now always counts. It often lands just after the game marks you dead, when block could still read as held.

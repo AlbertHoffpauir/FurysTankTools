@@ -70,6 +70,12 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]Turn each line on or off, show it only in combat, and pick its size.
 [/LIST]
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]After a fight[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*]When the meter or the mini box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
+[*]Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
+[/LIST]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Missed blocks[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]Counts the big hits you took without blocking, with the damage of the last one, red for 2 seconds after each miss. Hover it for the last 5.
@@ -109,10 +115,11 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*][FONT="Courier New"][B]/ftank start[/B][/FONT] open or close the Start here page
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/ftank move[/B][/FONT] unlock or lock the pieces on screen
+[*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the mini box away after a fight
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] all commands
 [*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses /ftank
 [/LIST]
-Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the Start here page and Move. They start unbound.
+Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the Start here page, Move and putting the boxes away after a fight. They start unbound.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]

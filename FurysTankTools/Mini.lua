@@ -88,7 +88,7 @@ local DEBUFF_NAMES = {
     minorVuln = "Minor Vulnerability", offBalance = "Off Balance",
 }
 
-local win, box, bg, edge
+local win, box, bg, edge, closeX
 local rows = {}
 local running = false
 local listening = false
@@ -344,8 +344,10 @@ local function Update()
             Set(line.key, text, line.color)
         end
     end
-    local hide = not sv.moving and (not sv.miniOn or (sv.miniCombatOnly and not IsUnitInCombat("player")))
+    local hide = not sv.moving and (not sv.miniOn
+        or (sv.miniCombatOnly and not IsUnitInCombat("player") and not TT.BoxesHeld()))
     box:SetHidden(hide)
+    closeX:SetHidden(not (sv.miniOn and sv.miniCombatOnly and TT.CloseXShown()))
     -- Safety: if the lines showing don't match what the box was sized for, size it again.
     local visible = 0
     for _, row in pairs(rows) do
@@ -429,7 +431,7 @@ function TT.RefreshMini()
     if sv.miniOn and sv.miniCombatOnly then
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
     end
-    local needed = sv.moving or (sv.miniOn and (not sv.miniCombatOnly or IsUnitInCombat("player")))
+    local needed = sv.moving or (sv.miniOn and (not sv.miniCombatOnly or IsUnitInCombat("player") or TT.BoxesHeld()))
     if needed then StartLoop() else StopLoop() end
     Update()
 end
@@ -462,6 +464,7 @@ function TT.InitMini()
     bg:SetAnchor(TOPLEFT, box, TOPLEFT, 1, 1)
     bg:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -1, -1)
     bg:SetAlpha(0.85)
+    closeX = TT.AddCloseX(box, NAME .. "Close")
 
     for _, spec in ipairs(ROWS) do
         local row = {}

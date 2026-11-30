@@ -22,7 +22,7 @@ local UPDATE_NAME = "FurysTankTools_Meter"
 local ROW_H, WIDTH, PAD = 22, 260, 8
 local BLOCK_CAP = 90             -- block mitigation cap, percent
 
-local win, box, bg, edge
+local win, box, bg, edge, closeX
 local rows = {}          -- key -> { name = label, value = label }
 local order = {}         -- keys of the rows in use, top to bottom
 local running = false
@@ -142,8 +142,9 @@ local function Update()
         RegenRow("stamina", "Stamina regen", STAT_STAMINA_REGEN_COMBAT, POWERTYPE_STAMINA, now)
         RegenRow("magicka", "Magicka regen", STAT_MAGICKA_REGEN_COMBAT, POWERTYPE_MAGICKA, now)
     end
-    local hide = sv.meterCombatOnly and not sv.moving and not IsUnitInCombat("player")
+    local hide = sv.meterCombatOnly and not sv.moving and not IsUnitInCombat("player") and not TT.BoxesHeld()
     box:SetHidden(hide or #order == 0)
+    closeX:SetHidden(not (sv.meterCombatOnly and TT.CloseXShown()))
 end
 
 -- Every line, with the part switch it belongs to, for the per-line switches in the settings.
@@ -282,7 +283,7 @@ function TT.RefreshMeter()
     if anyOn and sv.meterCombatOnly then
         EVENT_MANAGER:RegisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
     end
-    local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player"))
+    local needed = anyOn and (sv.moving or not sv.meterCombatOnly or IsUnitInCombat("player") or TT.BoxesHeld())
     if needed then StartLoop() else StopLoop() end
     Update()
 end
@@ -323,6 +324,7 @@ function TT.InitMeter()
     bg:SetAnchor(TOPLEFT, box, TOPLEFT, 1, 1)
     bg:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -1, -1)
     bg:SetAlpha(0.85)
+    closeX = TT.AddCloseX(box, "FurysTankTools_MeterClose")
 
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)

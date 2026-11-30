@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "1.0.6"
+TT.version = "1.0.7"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -60,6 +60,10 @@ local defaults = {
     miniDebuffs = false,       -- debuff uptimes on your target in the mini box
     miniCombatOnly = false,    -- hide it outside combat
     miniMissed = false,        -- the missed-blocks line in the mini box
+
+    -- After a fight (for the meter and the mini box when they show only in combat)
+    afterFight = "hide",       -- "hide" right away, "minutes" for afterMinutes, "click" until closed
+    afterMinutes = 3,
 
     -- Missed blocks
     missPercent = 30,          -- a hit counts as big above this % of max health (set at fight start)
@@ -125,6 +129,70 @@ function TT.ResetPlaces()
 end
 
 ------------------------------------------------------------------------------
+-- After a fight: the meter and the mini box (when set to show only in combat) can stay up for a
+-- few minutes after the fight, or until you close them. A new fight always brings them back.
+------------------------------------------------------------------------------
+local held = false        -- the boxes stay up although the fight is over
+local holdToken = 0       -- makes an older timer do nothing
+
+function TT.BoxesHeld()
+    return held
+end
+
+local function RefreshBoxes()
+    TT.RefreshMeter()
+    TT.RefreshMini()
+end
+
+function TT.CloseBoxes()
+    if not held then return end
+    held = false
+    holdToken = holdToken + 1
+    RefreshBoxes()
+end
+
+local function OnBoxesCombat(_, inCombat)
+    holdToken = holdToken + 1
+    if inCombat or sv.afterFight == "hide" then
+        held = false
+    else
+        held = true
+        if sv.afterFight == "minutes" then
+            local token = holdToken
+            zo_callLater(function()
+                if token == holdToken and held then
+                    held = false
+                    RefreshBoxes()
+                end
+            end, sv.afterMinutes * 60000)
+        end
+    end
+    RefreshBoxes()
+end
+
+-- A small X just above a box's top right corner. It shows only while the box is staying up after
+-- a fight. Clicking it puts the meter and the mini box away until the next fight.
+function TT.AddCloseX(box, name)
+    local x = WINDOW_MANAGER:CreateControl(name, box, CT_LABEL)
+    x:SetFont("$(BOLD_FONT)|16|soft-shadow-thin")
+    x:SetText("X")
+    x:SetColor(TT.Theme.VIOLET:UnpackRGBA())
+    x:SetAnchor(BOTTOMRIGHT, box, TOPRIGHT, -2, -1)
+    x:SetMouseEnabled(true)
+    x:SetHidden(true)
+    x:SetHandler("OnMouseUp", function(_, button, upInside)
+        if upInside and button == MOUSE_BUTTON_INDEX_LEFT then TT.CloseBoxes() end
+    end)
+    TT.Theme.Tip(x, "Put the meter and the mini box away until your next fight. Press the mouse-cursor key to click it, or use /ftank close or its key.")
+    return x
+end
+
+-- Whether that X shows now.
+function TT.CloseXShown()
+    return held and not sv.moving and not IsUnitInCombat("player")
+end
+
+------------------------------------------------------------------------------
 -- Start here: the one window of this addon. Its title carries the version and its gear opens
 -- the settings.
 ------------------------------------------------------------------------------
@@ -171,6 +239,7 @@ local START_SECTIONS = {
           "Two optional lines: debuff uptime on your target (Major Breach, Minor Breach, Minor Vulnerability, Off Balance; from anyone in your group) and missed blocks.",
           "The numbers start over when a new fight starts, and the last fight's numbers stay until then. Hover a line for what it means.",
           "Turn it on under Mini box in the settings; place it with Move them. Under \"Mini box lines\" you can turn each line on or off.",
+          "When the meter or the mini box shows only in combat, \"After a fight\" in the settings can keep them up for a few minutes after the fight, or until you close them with the small X above them (press the mouse-cursor key to click it), /ftank close or its key. A new fight always brings them back.",
       } },
     { title = "6. Missed blocks",
       lines = {
@@ -198,8 +267,8 @@ local START_SECTIONS = {
       } },
     { title = "8. Commands and keys",
       lines = {
-          "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank move unlocks or locks the icon and the meter. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
-          "Under Controls > Keybindings > Fury's Tank Tools you can give the tank page, this page and Move their own keys.",
+          "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank move unlocks or locks the icon and the meter. /ftank close puts the meter and the mini box away after a fight. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
+          "Under Controls > Keybindings > Fury's Tank Tools you can give the tank page, this page, Move and putting the boxes away after a fight their own keys.",
       } },
     { title = "9. Thanks",
       lines = {
@@ -245,6 +314,7 @@ local function Help()
     Say("/ftank start  open or close the Start here page")
     Say("/ftank settings  open the settings")
     Say("/ftank move  unlock or lock the crosshair icon, the meter and the taunt list")
+    Say("/ftank close  put the meter and the mini box away after a fight (when they stay up after fights)")
     Say("/ftank target  turn on or off a watch that reports in chat what the game says about the mob under your crosshair (for testing)")
     Say("/ftank debug  print regen changes to chat (for testing)")
     Say("/ftank missdebug  print every big hit on you, and whether it counted as a missed block (for testing)")
@@ -266,6 +336,8 @@ local function Slash(args)
         TT.OpenSettings()
     elseif cmd == "move" then
         TT.ToggleMove()
+    elseif cmd == "close" then
+        TT.CloseBoxes()
     elseif cmd == "debug" then
         TT.MeterDebug()
     elseif cmd == "tauntdebug" then
@@ -304,6 +376,7 @@ local function OnAddOnLoaded(_, name)
     ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_PAGE", "Open/close the tank page")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_GUIDE", "Open/close the Start here page")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_MOVE", "Unlock/lock the crosshair icon, the meter and the taunt list")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_CLOSE", "Put the meter and mini box away after a fight")
 
     TT.InitCrosshair()
     TT.InitMeter()
@@ -313,6 +386,7 @@ local function OnAddOnLoaded(_, name)
     TT.InitMissed()
     TT.InitDetails()
     TT.InitSettings()
+    EVENT_MANAGER:RegisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE, OnBoxesCombat)
 
     SLASH_COMMANDS["/ftank"] = Slash
     SLASH_COMMANDS["/furytank"] = Slash

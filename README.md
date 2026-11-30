@@ -2,7 +2,7 @@
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
 
-Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.6**.
+Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.7**.
 
 Download: [ESOUI](https://www.esoui.com/downloads/info5134-FurysTankTools.html), or in Minion search for **Fury's Tank Tools**.
 
@@ -17,6 +17,7 @@ Requires: LibAddonMenu-2.0 (in Minion, search for LibAddonMenu-2.0; Minion 3 doe
 - **Crosshair warning.** An icon near your crosshair when the enemy you look at is in the fight (aggroed on anyone) but not taunted. A mob another tank has taunted counts as taunted; a taunt-immune mob shows nothing. Shape, size, color, and "only when my group finder role is Tank".
 - **Taunt list.** One row per mob you taunted, with the time left (orange in the last 5 seconds), the taunt counter and Immune with its time, and an optional sound at 5 seconds left. A dropped or stolen taunt flashes red; a mob that dies just leaves the list.
 - **Tank meter.** Physical and spell resistance colored against the 33,100 cap, max health, crit resistance, block mitigation (colored against the 90% cap) and cost, damage stopped and the 100,000 hit, and stamina and magicka regen with a red Stopped at 0. Can also show on the inventory screen.
+- **After a fight.** When the meter or the mini box shows only in combat, keep them up after the fight for 1 to 10 minutes or until you close them (the X above each box, `/ftank close`, or a key). A new fight always brings them back.
 
 The fight numbers were compared with ESO Logs and the game's own encounter log over several fights until they matched.
 

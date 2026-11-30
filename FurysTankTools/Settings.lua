@@ -165,6 +165,24 @@ function TT.InitSettings()
               function(line) return type(line.tip) == "string" and ("Shows this line. " .. line.tip) or "Shows this line." end) },
         Slider("miniScale", "Mini box size (%)", "How big the mini box is.", 60, 200, 5, TT.RefreshMini, 100),
 
+        { type = "header", name = "After a fight" },
+        { type = "description",
+          text = "For the meter and the mini box when they show only in combat. A new fight always brings them back." },
+        { type = "dropdown", name = "After a fight, keep the boxes up",
+          tooltip = "Hide right away: they go away when the fight ends. For a few minutes: they stay up for the minutes below, so you can read the numbers. Until I close them: they stay up until you click the small X above them (press the mouse-cursor key first), type /ftank close or press its key (Controls > Keybindings).",
+          choices = { "Hide right away", "For a few minutes", "Until I close them" },
+          choicesValues = { "hide", "minutes", "click" },
+          getFunc = function() return TT.SV().afterFight end,
+          setFunc = function(value) TT.SV().afterFight = value end, default = "hide",
+          disabled = function() return not (TT.SV().meterCombatOnly or TT.SV().miniCombatOnly) end },
+        (function()
+            local slider = Slider("afterMinutes", "Minutes to keep them up",
+            "How many minutes the boxes stay up after a fight with \"For a few minutes\". The X above them, /ftank close or its key puts them away sooner.",
+            1, 10, 1, function() end, 3)
+            slider.disabled = function() return TT.SV().afterFight ~= "minutes" end
+            return slider
+        end)(),
+
         { type = "header", name = "Missed blocks" },
         { type = "description",
           text = "The game doesn't mark which attacks are heavy, so you pick the size as a share of your max health: a hit counts as a missed block when you took more than that from it while not blocking. It is worked out when a fight starts and stays the same for the whole fight. Use /ftank missdebug to see the big hits in chat." },
