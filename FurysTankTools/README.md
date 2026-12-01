@@ -15,6 +15,7 @@ Tools for tanks. Everything starts turned off.
 - Missed blocks: counts the big hits you took without blocking in a fight. You pick what counts as big, as a % of your max health.
 - Taunt list: one row per mob you taunted, with time left, taunt counter and immunity, and an optional sound (your pick of the game's sounds) when a taunt has 5 seconds left.
 - Tank meter: physical and spell resistance against the cap, block mitigation and cost, and stamina and magicka regen with a red "Stopped" when a regen is at 0.
+- Settings for all your characters or one: each character can use the shared settings or its own (starting as a copy of the shared ones).
 
 Type /ftank in game for the tank page, /ftank start for the Start here page.
 

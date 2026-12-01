@@ -67,13 +67,19 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]A small box of its own with live fight numbers: fight time, taunt uptime, block uptime, average health, stamina and magicka (and time under 25%), damage taken and healing in (total and per second), shielded, hits blocked and biggest hit.
 [*][B]If base only:[/B] what the damage you took would have been with only your resistances, and how much your active mitigation saved.
 [*]Optional debuff uptimes on your target (Major and Minor Breach, Minor Vulnerability, Off Balance).
-[*]Turn each line on or off, show it only in combat, and pick its size.
+[*]Turn each line on or off, show it only in combat (or only in boss fights) or only while your group role is Tank, and pick its size.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]After a fight[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]When the meter or the mini box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
 [*]Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]All characters or one[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*]Your settings are shared by all your characters, or a character can have its own: pick under [B]Characters[/B] at the top of the settings. Its own settings start as a copy of the shared ones (places, switches and saved fights).
+[*][B]Copy to all characters[/B] hands one character's own settings to the characters on the shared settings. Switching asks first, then reloads the UI.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Missed blocks[/B][/COLOR][/FONT][/SIZE]
@@ -107,6 +113,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*][B]Mitigation:[/B] physical and spell damage stopped and the 100,000 hit, not blocking and blocking.
 [*][B]Regen:[/B] stamina and magicka regen, red [B]Stopped[/B] while a regen is 0 (for example the resource you block with).
 [*]Optional: show it in the inventory too, so you see the numbers change as you swap gear.
+[*]Optional: show it only in combat, or only while your group role is Tank.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
