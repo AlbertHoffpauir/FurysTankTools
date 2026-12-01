@@ -12,6 +12,8 @@
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Tank Tools[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Hold your taunts, watch your resists, see every fight. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
 
+[B]Video tutorial:[/B] new to Tank Tools? See how everything works in my video. [URL="https://youtube.com/live/JoKIYP2f_t8"]Watch it on YouTube[/URL].
+
 [B]Lost a taunt and didn't notice until the healer died?[/B] Tank Tools puts the things a tank watches in small, movable pieces on your screen, plus a tank page with your mitigation, the caps and a full breakdown of every fight. Each one is a switch on the settings page.
 [LIST]
 [*][COLOR="#A08CFF"][B]Everything starts turned off.[/B][/COLOR]  The addon does nothing until you turn a feature on.

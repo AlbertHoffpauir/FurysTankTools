@@ -1,5 +1,8 @@
 # Fury's Tank Tools changelog
 
+## 1.0.12
+- Video tutorial: the Start here page (/ftank start) has a new Video tutorial button at the top that opens the intro video on YouTube (the game asks first). The README and the ESOUI page link it too.
+
 ## 1.0.11
 - Mini box: under "Mini box only in combat", a new switch "... only in boss fights" makes the mini box pop up only in a boss fight (while the game shows a boss health bar). Trash fights leave it hidden. Starts turned off.
 

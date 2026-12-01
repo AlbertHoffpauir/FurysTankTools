@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "1.0.11"
+TT.version = "1.0.12"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -284,7 +284,10 @@ end
 -- Start here: the one window of this addon. Its title carries the version and its gear opens
 -- the settings.
 ------------------------------------------------------------------------------
-local START_INTRO = "Tools for tanks. Everything starts turned off: the addon does nothing until you turn a feature on in the settings (the gear at the top right of this page). Type /ftank for the tank page."
+local START_INTRO = "Tools for tanks. Everything starts turned off: the addon does nothing until you turn a feature on in the settings (the gear at the top right of this page). Type /ftank for the tank page. New here? The Video tutorial button at the top shows how everything works."
+
+-- 1.0.12: the intro video, opened from the Video tutorial button in this page's title row.
+local VIDEO_URL = "https://youtube.com/live/JoKIYP2f_t8"
 
 local START_SECTIONS = {
     { title = "1. Turn on what you want",
@@ -377,8 +380,18 @@ function TT.ShowStart()
         startReady = true
         T.SetTitle(win, TT.title, TT.version)
         local gear = T.Gear(win, win:GetNamedChild("Close"), TT.OpenSettings, "Settings: turn features on and off (also /ftank settings)")
+        -- 1.0.12: Video tutorial, right after the title and its version (where Start here sits
+        -- in other windows), so the title bar icons start past it.
+        local video = WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton")
+        video:SetDimensions(130, 28)
+        video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
+        video:SetDrawLayer(DL_CONTROLS)
+        video:SetDrawLevel(1)
+        video:SetText("Video tutorial")
+        video:SetHandler("OnClicked", function() RequestOpenUnsafeURL(VIDEO_URL) end)
+        T.Tip(video, "Opens the video tutorial on YouTube in your web browser. The game asks first.")
         -- The other Fury addons, one click each, in the title bar (Theme.lua).
-        T.TitleIcons(win, gear)
+        T.TitleIcons(win, gear, video)
     end
 end
 

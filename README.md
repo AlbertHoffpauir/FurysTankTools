@@ -2,9 +2,11 @@
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
 
-Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.11**.
+Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.12**.
 
 Download: [ESOUI](https://www.esoui.com/downloads/info5134-FurysTankTools.html), or in Minion search for **Fury's Tank Tools**.
+
+**Video tutorial:** new to Tank Tools? See how everything works in my video. [Watch it on YouTube](https://youtube.com/live/JoKIYP2f_t8).
 
 Requires: LibAddonMenu-2.0 (in Minion, search for LibAddonMenu-2.0; Minion 3 does not install libraries for you). Optional: Fury's Command Center (a "Resist over cap" tile).
 
