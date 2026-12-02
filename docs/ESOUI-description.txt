@@ -38,7 +38,7 @@
 [*]Physical and spell damage stopped, not blocking and blocking, and what a 100,000 hit becomes. Effective health and block sustain.
 [*]Your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more) are read for your points and counted in the numbers.
 [*]Your defensive buffs (Resolve, Protection, Evasion) and the debuffs on your target, with their uptime in the last fight.
-[*][B]Your last fight:[/B] every fight number (see Mini box below), taunt uptime, drops and immunity per mob, and missed blocks.
+[*][B]Your last fight:[/B] every fight number (see Battle Box below), taunt uptime, drops and immunity per mob, and missed blocks.
 [*][B]Taunt drops:[/B] every time your taunt fell off a mob before you taunted it again, with the fight time, the mob and how long it stayed down (red at 2 seconds or more). Taunting is the top job of a tank, so every miss is shown.
 [*]Compare gear: save your numbers, change gear, see what changed.
 [*][B]Pin[/B] it to keep it on screen while you play.
@@ -64,7 +64,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]Optional: hold your last boss fight until the next one, and keep your last few fights (boss fights only or all).
 [/LIST]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Mini box[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Battle Box[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]A small box of its own with live fight numbers: fight time, taunt uptime, block uptime, average health, stamina and magicka (and time under 25%), damage taken and healing in (total and per second), shielded, hits blocked and biggest hit.
 [*][B]If base only:[/B] what the damage you took would have been with only your resistances, and how much your active mitigation saved.
@@ -74,7 +74,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]After a fight[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*]When the meter or the mini box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
+[*]When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
 [*]Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
 [/LIST]
 
@@ -101,7 +101,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Taunt list[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]One row for each mob you taunted, with a bar for the time left. It turns orange in the last 5 seconds.
-[*]When your taunt drops (it runs out or is taken), the row flashes red and says [B]Lost[/B]. A mob that dies, or a dummy that resets, just leaves the list.
+[*]When your taunt drops (it runs out or is taken), the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt another tank took flashes blue and says [B]Taken[/B] instead. A mob that dies, or a dummy that resets, just leaves the list.
 [*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
 [*]Optional filter: only bosses and big adds.
 [*]Optional sound when a taunt has 5 seconds left (pick from the game's sounds). Works with the list hidden.
@@ -124,7 +124,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*][FONT="Courier New"][B]/ftank start[/B][/FONT] open or close the Start here page
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/ftank move[/B][/FONT] unlock or lock the pieces on screen
-[*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the mini box away after a fight
+[*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the Battle Box away after a fight
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] all commands
 [*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses /ftank
 [/LIST]
