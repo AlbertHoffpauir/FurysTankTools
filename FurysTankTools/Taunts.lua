@@ -23,10 +23,11 @@ local TICK        = 100
 local NAME        = "FurysTankTools_Taunts"
 local ROW_H, WIDTH, PAD, BAR_H = 24, 260, 6, 20
 
-local win, box, bg, edge, title
+local win, box, hud, title
 local rowControls = {}       -- index -> controls
 local mobs = {}              -- unitId -> { name, endMs, lenMs, lostAt, stacks, immuneEnd, difficulty, seen }
 local running = false
+local StartLoop, StopLoop    -- defined below Update
 local debugOn = false     -- /ftank tauntdebug
 
 -- Fight summary for the tank page (Page.lua) and the Battle Box, kept only while "Track fights for
@@ -133,13 +134,13 @@ local function Now()
 end
 
 local function CleanName(name)
-    return zo_strformat("<<1>>", name or "")
+    return TT.PlainName(name)   -- 1.0.17: cleaned once and remembered (Effects.lua)
 end
 
 -- How big a mob is, read while it is under the crosshair or in the boss bar. Unknown is 0.
 local function Difficulty(name)
-    for index = 1, MAX_BOSSES do
-        local tag = "boss" .. index
+    for index = 1, #TT.BOSS_TAGS do
+        local tag = TT.BOSS_TAGS[index]
         if DoesUnitExist(tag) and CleanName(GetUnitName(tag)) == name then
             return MONSTER_DIFFICULTY_DEADLY
         end
@@ -155,6 +156,7 @@ local function Mob(unitId, unitName)
     if not mob then
         mob = { name = CleanName(unitName), stacks = 0, immuneEnd = 0, difficulty = 0, endMs = 0, lenMs = 0 }
         mobs[unitId] = mob
+        StartLoop()   -- 1.0.17: the list's clock runs only while there is a mob on it
     end
     if mob.difficulty == 0 then mob.difficulty = Difficulty(mob.name) end
     return mob
@@ -339,9 +341,18 @@ end
 
 MobLooksDeadCheck = MobLooksDead
 
+-- 1.0.17: one list and one sorting rule, used again each time (before, a new list and a new
+-- rule were made ten times a second).
+local sortedList, sortedCount = {}, 0
+local function ByLostThenEnd(a, b)
+    if (a.lostAt ~= nil) ~= (b.lostAt ~= nil) then return a.lostAt ~= nil end
+    return a.endMs < b.endMs
+end
+
 local function Sorted(now)
     local sv = TT.SV()
-    local list = {}
+    local list = sortedList
+    for index = sortedCount, 1, -1 do list[index] = nil end
     for unitId, mob in pairs(mobs) do
         -- A taunt that ended counts as lost only when the mob did not die right after.
         if mob.fadedAt and now - mob.fadedAt > DEATH_WAIT then
@@ -373,10 +384,8 @@ local function Sorted(now)
             if not sv.listPriority or big then list[#list + 1] = mob end
         end
     end
-    table.sort(list, function(a, b)
-        if (a.lostAt ~= nil) ~= (b.lostAt ~= nil) then return a.lostAt ~= nil end
-        return a.endMs < b.endMs
-    end)
+    sortedCount = #list
+    if sortedCount > 1 then table.sort(list, ByLostThenEnd) end
     return list
 end
 
@@ -461,6 +470,9 @@ local function Update()
 
     local list = Sorted(now)
     CheckSound(sv, now)
+    -- 1.0.17: nothing on the list: draw it empty once (below), then stop the clock until your
+    -- next taunt starts it again. Before, it ran ten times a second all the time, in town too.
+    if next(mobs) == nil then StopLoop() end
     if not sv.listOn then
         -- Only the fight summary is on: keep the bookkeeping, draw nothing.
         box:SetHidden(true)
@@ -493,13 +505,13 @@ local function Update()
     box:SetHidden(count == 0)
 end
 
-local function StartLoop()
+StartLoop = function()
     if running then return end
     running = true
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
 end
 
-local function StopLoop()
+StopLoop = function()
     if not running then return end
     running = false
     EVENT_MANAGER:UnregisterForUpdate(NAME)
@@ -542,13 +554,15 @@ local function Register()
 end
 
 function TT.RefreshTaunts()
+    TT.FightTrackingChanged()
     local sv = TT.SV()
     win:ClearAnchors()
     win:SetAnchor(TOPLEFT, GuiRoot, CENTER, sv.listX, sv.listY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
-    bg:SetHidden(not sv.meterBg and not sv.moving)
-    edge:SetHidden(not sv.moving)
+    -- 1.0.20: the shared floating panel look (Theme.lua, T.Hud): violet line on top, thin frame,
+    -- and a violet frame with "Unlocked: drag to move" above it while the boxes are unlocked.
+    hud.Set(sv.meterBg, sv.moving)
 
     Unregister()
     local tracking = sv.listOn or sv.fightOn or sv.tauntSoundOn or sv.miniOn
@@ -572,12 +586,7 @@ function TT.InitTaunts()
     win:SetHandler("OnMoveStop", OnMoveStop)
     box = WINDOW_MANAGER:CreateControl(NAME .. "Box", win, CT_CONTROL)
     box:SetAnchorFill(win)
-    edge = T.Rect(NAME .. "Edge", box, T.VIOLET, DL_BACKGROUND, 0)
-    edge:SetAnchorFill(box)
-    bg = T.Rect(NAME .. "Bg", box, T.PANEL, DL_BACKGROUND, 1)
-    bg:SetAnchor(TOPLEFT, box, TOPLEFT, 1, 1)
-    bg:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -1, -1)
-    bg:SetAlpha(0.85)
+    hud = T.Hud(NAME, box)
     title = WINDOW_MANAGER:CreateControl(NAME .. "Title", box, CT_LABEL)
     title:SetFont(T.FONT_HEADER)
     T.Paint(title, T.VIOLET)

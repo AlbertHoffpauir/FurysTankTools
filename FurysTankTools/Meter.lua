@@ -22,7 +22,7 @@ local UPDATE_NAME = "FurysTankTools_Meter"
 local ROW_H, WIDTH, PAD = 22, 260, 8
 local BLOCK_CAP = 90             -- block mitigation cap, percent
 
-local win, box, bg, edge, closeX
+local win, box, hud, closeX
 local rows = {}          -- key -> { name = label, value = label }
 local order = {}         -- keys of the rows in use, top to bottom
 local running = false
@@ -89,8 +89,15 @@ end
 local function SetRow(key, text, color)
     local row = rows[key]
     if not row then return end
-    row.value:SetText(text)
-    TT.Theme.Paint(row.value, color)
+    -- 1.0.17: only what changed since the last read is sent to the game.
+    if row.text ~= text then
+        row.text = text
+        row.value:SetText(text)
+    end
+    if row.color ~= color then
+        row.color = color
+        TT.Theme.Paint(row.value, color)
+    end
 end
 
 local function RegenRow(key, label, stat, powerType, now)
@@ -277,8 +284,9 @@ function TT.RefreshMeter()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.meterX, sv.meterY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
-    bg:SetHidden(not sv.meterBg and not sv.moving)
-    edge:SetHidden(not sv.moving)
+    -- 1.0.20: the shared floating panel look (Theme.lua, T.Hud): violet line on top, thin frame,
+    -- and a violet frame with "Unlocked: drag to move" above it while the boxes are unlocked.
+    hud.Set(sv.meterBg, sv.moving)
 
     local anyOn = #order > 0
     EVENT_MANAGER:UnregisterForEvent(UPDATE_NAME, EVENT_PLAYER_COMBAT_STATE)
@@ -320,12 +328,7 @@ function TT.InitMeter()
     win:SetHandler("OnMoveStop", OnMoveStop)
     box = WINDOW_MANAGER:CreateControl("FurysTankTools_MeterBox", win, CT_CONTROL)
     box:SetAnchorFill(win)
-    edge = T.Rect("FurysTankTools_MeterEdge", box, T.VIOLET, DL_BACKGROUND, 0)
-    edge:SetAnchorFill(box)
-    bg = T.Rect("FurysTankTools_MeterBg", box, T.PANEL, DL_BACKGROUND, 1)
-    bg:SetAnchor(TOPLEFT, box, TOPLEFT, 1, 1)
-    bg:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -1, -1)
-    bg:SetAlpha(0.85)
+    hud = T.Hud("FurysTankTools_Meter", box)
     closeX = TT.AddCloseX(box, "FurysTankTools_MeterClose")
 
     -- Only on the game screen (with or without the mouse cursor), never in menus.

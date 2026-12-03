@@ -62,7 +62,8 @@ local function Box(name, tip, groups)
             controls[#controls + 1] = control
         end
     end
-    return { type = "submenu", name = name, controls = controls,
+    -- 1.0.18: the boxes are sorted A to Z by the shared file; Characters stays first.
+    return { type = "submenu", name = name, controls = controls, fixed = (name == "Characters"),
              tooltip = "Click to show or hide the " .. name .. " settings. " .. tip }
 end
 
@@ -313,7 +314,13 @@ function TT.InitSettings()
                 "Fights are tracked for the page and the Battle Box only while the role you picked in the group finder is Tank. Fights you play as damage or healer are left out, so your last tank fight stays. Starts turned off.",
                 nil, false),
               Switch("fightOffPvP", "No fight tracking in PvP",
-                "Turns all fight tracking (the tank page, the Battle Box, saved fights) off in Cyrodil, Imperial City and battlegrounds. Starts turned off.", nil, false) },
+                "Turns all fight tracking (the tank page, the Battle Box, saved fights) off in Cyrodil, Imperial City and battlegrounds. Starts turned off.", nil, false),
+              { type = "dropdown", name = "Show players as",
+                tooltip = "How the tank page names the people in your group under Who healed you and in the Who column of Major and Minor on your group. Character: the name of the character they play. Account: their @account name. For fights saved before Tank Tools 1.0.21, names are looked up in your group, guilds and friends list. Pets, companions and anyone not found keep their own name. Starts on Account.",
+                choices = { "Character", "Account" },
+                choicesValues = { "character", "account" },
+                getFunc = function() return TT.SV().namesAs end,
+                setFunc = function(value) TT.SV().namesAs = value end, default = "account" } },
             { heading = "Saved fights", tip = "Fights kept for you to look at later on the tank page.",
               { type = "description",
                 text = "Saving a fight is by hand: the Save button under Your last fight on the tank page. These keep some fights for you on their own:" },
@@ -336,8 +343,10 @@ function TT.InitSettings()
                 func = function() TT.DeleteAllFights() end, width = "half" } },
         }),
     }
+    options = TT.Theme.Boxes(options)   -- 1.0.18: sorts the boxes A to Z
     TT.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysTankTools_Settings", options)
+    TT.Theme.StylePanel(panel)   -- 1.0.18: glyph and Prose Antique title
 end
 
 function TT.OpenSettings()

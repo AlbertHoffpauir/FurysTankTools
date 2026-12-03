@@ -43,7 +43,7 @@ local function TargetTaunt(unit)
     for index = 1, GetNumBuffs(unit) do
         local buffName, _, _, _, _, _, _, _, abilityType, _, abilityId = GetUnitBuffInfo(unit, index)
         if abilityType == ABILITY_TYPE_SETTARGET or TAUNT_IDS[abilityId]
-            or zo_strformat(SI_ABILITY_NAME, buffName) == TAUNT_NAME then
+            or TT.AbilityName(buffName) == TAUNT_NAME then   -- 1.0.17: the name is cleaned once and remembered
             taunted = true
         end
         if IMMUNE_IDS[abilityId] then immune = true end
@@ -80,10 +80,23 @@ end
 
 -- True when fights are tracked right now (for the tank page or the Battle Box): one of them is on
 -- and, with "Only track fights when my role is Tank" on, your role is Tank.
+-- 1.0.17: this is asked on every hit and heal, so the answer is kept for half a second instead
+-- of asking the game for your role and the zone each time. A changed setting asks again at once
+-- (TT.FightTrackingChanged).
+local TRACK_KEEP = 500
+local trackAt, trackIs = nil, false
 function TT.FightTracking()
+    local now = GetFrameTimeMilliseconds()
+    if trackAt and now - trackAt >= 0 and now - trackAt < TRACK_KEEP then return trackIs end
     local sv = TT.SV()
-    return (sv.fightOn or sv.miniOn) and (not sv.fightTankOnly or TT.IsTankRole())
+    trackIs = (sv.fightOn or sv.miniOn) and (not sv.fightTankOnly or TT.IsTankRole())
         and not (sv.fightOffPvP and TT.InPvP())
+    trackAt = now
+    return trackIs
+end
+
+function TT.FightTrackingChanged()
+    trackAt = nil
 end
 
 local function RoleAllows()

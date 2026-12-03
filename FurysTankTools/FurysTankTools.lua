@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "1.0.15"
+TT.version = "1.0.19"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -79,6 +79,7 @@ local defaults = {
     fightOn = false,           -- track fights for the page (last target's debuffs, taunt summary)
     fightTankOnly = false,     -- track fights only while your group role is Tank
     fightOffPvP = false,       -- no fight tracking in Cyrodil, Imperial City and battlegrounds
+    namesAs = "account",       -- players on the tank page by "account" (@name, 1.0.22 default) or "character"
 
     -- Fights on the tank page (saving is by hand with the Save button)
     fights = {},               -- fights saved by hand, newest first (up to 50, kept until deleted)
@@ -383,11 +384,9 @@ function TT.ShowStart()
         local gear = T.Gear(win, win:GetNamedChild("Close"), TT.OpenSettings, "Settings: turn features on and off (also /ftank settings)")
         -- 1.0.12: Video tutorial, right after the title and its version (where Start here sits
         -- in other windows), so the title bar icons start past it.
-        local video = WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton")
-        video:SetDimensions(130, 28)
+        local video = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("FurysTankTools_StartHereVideo", win, "ZO_DefaultButton"))
+        video:SetDimensions(170, 28)
         video:SetAnchor(LEFT, win:GetNamedChild("Title"), RIGHT, T.StartOffset(win), 0)
-        video:SetDrawLayer(DL_CONTROLS)
-        video:SetDrawLevel(1)
         video:SetText("Video tutorial")
         video:SetHandler("OnClicked", function() RequestOpenUnsafeURL(VIDEO_URL) end)
         T.Tip(video, "Opens the video tutorial on YouTube in your web browser. The game asks first.")

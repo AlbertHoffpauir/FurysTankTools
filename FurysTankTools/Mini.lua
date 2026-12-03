@@ -88,7 +88,7 @@ local DEBUFF_NAMES = {
     minorVuln = "Minor Vulnerability", offBalance = "Off Balance",
 }
 
-local win, box, bg, edge, closeX
+local win, box, hud, closeX
 local rows = {}
 local running = false
 local listening = false
@@ -96,10 +96,34 @@ local sampling = false
 local shownCount = 0       -- lines the box was last sized for
 local Layout               -- defined below Update
 
+-- 1.0.17: "per second over the last 5 seconds" used to keep a small record of every hit and
+-- every heal, which in a trial is thousands of records the game then has to clean up. Now the
+-- last 5 seconds are 51 tenth-of-a-second boxes that are used again and again: a hit adds to the
+-- box of its moment, and nothing new is made.
+local SLOT_MS = 100
+local SLOTS = WINDOW_MS / SLOT_MS + 1
+
+local function NewRecent()
+    local recent = { stamp = {}, sum = {} }
+    for index = 1, SLOTS do
+        recent.stamp[index], recent.sum[index] = -SLOTS, 0
+    end
+    return recent
+end
+
+local function AddRecent(recent, now, value)
+    local slot = math.floor(now / SLOT_MS)
+    local index = slot % SLOTS + 1
+    if recent.stamp[index] ~= slot then
+        recent.stamp[index], recent.sum[index] = slot, 0
+    end
+    recent.sum[index] = recent.sum[index] + value
+end
+
 -- The fight's numbers.
 local function NewFight(now)
     return { startMs = now, endMs = nil, zone = zo_strformat("<<1>>", GetUnitZone("player")), boss = nil, taken = 0, healed = 0, shield = 0, hits = 0, blocks = 0,
-             biggest = 0, base = 0, recentTaken = {}, recentHealed = {}, samples = 0, blockSamples = 0,
+             biggest = 0, base = 0, recentTaken = NewRecent(), recentHealed = NewRecent(), samples = 0, blockSamples = 0,
              level = { health = 0, stamina = 0, magicka = 0 }, low = { health = 0, stamina = 0, magicka = 0 } }
 end
 local fight = NewFight(0)
@@ -122,16 +146,15 @@ local function Duration(ms)
     return string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
 end
 
--- Sum per second over the last 5 seconds; also drops what is older.
-local function PerSecond(list, now)
-    local sum, keep = 0, {}
-    for _, entry in ipairs(list) do
-        if now - entry.ms <= WINDOW_MS then
-            sum = sum + entry.value
-            keep[#keep + 1] = entry
-        end
+-- Sum per second over the last 5 seconds.
+local function PerSecond(recent, now)
+    local slot = math.floor(now / SLOT_MS)
+    local sum = 0
+    for index = 1, SLOTS do
+        local age = slot - recent.stamp[index]
+        if age >= 0 and age < SLOTS then sum = sum + recent.sum[index] end
     end
-    return sum / (WINDOW_MS / 1000), keep
+    return sum / (WINDOW_MS / 1000)
 end
 
 local DAMAGE = {
@@ -150,7 +173,7 @@ local function OnCombatEvent(_, result, isError, _, _, _, _, sourceType, _, _, h
     local now = GetFrameTimeMilliseconds()
     if HEAL[result] then
         fight.healed = fight.healed + hitValue
-        fight.recentHealed[#fight.recentHealed + 1] = { ms = now, value = hitValue }
+        AddRecent(fight.recentHealed, now, hitValue)
         return
     end
     local reductionLeft = PHYSICAL[damageType] and active.physical or active.spell
@@ -164,7 +187,7 @@ local function OnCombatEvent(_, result, isError, _, _, _, _, sourceType, _, _, h
     fight.taken = fight.taken + hitValue
     local left = reductionLeft * (kind == "blocked" and active.block or 1)
     fight.base = fight.base + hitValue / math.max(left, 0.05)
-    fight.recentTaken[#fight.recentTaken + 1] = { ms = now, value = hitValue }
+    AddRecent(fight.recentTaken, now, hitValue)
     local enemy = sourceType ~= COMBAT_UNIT_TYPE_PLAYER and sourceType ~= COMBAT_UNIT_TYPE_PLAYER_PET
     if kind ~= "dot" and enemy then
         fight.hits = fight.hits + 1
@@ -216,9 +239,17 @@ local function Listen(want)
     end
 end
 
+-- 1.0.17: only what changed since the last half second is sent to the game.
 local function Set(key, text, color)
-    rows[key].value:SetText(text)
-    TT.Theme.Paint(rows[key].value, color)
+    local row = rows[key]
+    if row.text ~= text then
+        row.text = text
+        row.value:SetText(text)
+    end
+    if row.color ~= color then
+        row.color = color
+        TT.Theme.Paint(row.value, color)
+    end
 end
 
 -- One sample every half second while the fight goes on: block, resources, and your block and
@@ -229,7 +260,7 @@ local function Sample()
     active = TT.ActiveLeft()
     if fight.startMs > 0 and fight.endMs == nil and IsUnitInCombat("player") and not IsUnitDead("player") then
         if not fight.boss and DoesUnitExist("boss1") then
-            fight.boss = zo_strformat("<<1>>", GetUnitName("boss1"))
+            fight.boss = TT.PlainName(GetUnitName("boss1"))
         end
         fight.samples = fight.samples + 1
         if IsBlockActive() then fight.blockSamples = fight.blockSamples + 1 end
@@ -277,9 +308,8 @@ function TT.LiveLines(now)
             v[key] = { text, average >= 0.6 and T.GOOD or average >= 0.35 and T.WARN or T.BAD }
         end
     end
-    local takenRate, healedRate
-    takenRate, fight.recentTaken = PerSecond(fight.recentTaken, now)
-    healedRate, fight.recentHealed = PerSecond(fight.recentHealed, now)
+    local takenRate = PerSecond(fight.recentTaken, now)
+    local healedRate = PerSecond(fight.recentHealed, now)
     -- While the fight goes on: the last 5 seconds. Once it is over: the average for the whole fight.
     local rateWord = ""
     if fight.endMs and fight.endMs > fight.startMs then
@@ -325,6 +355,13 @@ function TT.LiveFightInfo()
              durationMs = (fight.endMs or GetFrameTimeMilliseconds()) - fight.startMs }
 end
 
+-- When the current (or last) fight started and ended (ms); the end is nil while it goes on, and
+-- both are nil before the first fight. For the tank page (1.0.17).
+function TT.LiveFightTimes()
+    if fight.startMs == 0 then return nil, nil end
+    return fight.startMs, fight.endMs
+end
+
 -- The hover tips of the lines, by key (the tank page shows them on saved fights too).
 function TT.MiniTips()
     local tips = {}
@@ -336,8 +373,8 @@ end
 -- of the screen (any of the boss units). sawBoss remembers it for "After a fight".
 local sawBoss = false
 local function BossUp()
-    for index = 1, MAX_BOSSES do
-        if DoesUnitExist("boss" .. index) then return true end
+    for index = 1, #TT.BOSS_TAGS do
+        if DoesUnitExist(TT.BOSS_TAGS[index]) then return true end
     end
     return false
 end
@@ -423,6 +460,7 @@ Layout = function(sv)
 end
 
 function TT.RefreshMini()
+    TT.FightTrackingChanged()
     local sv = TT.SV()
     local tracking = sv.miniOn or sv.fightOn
     Listen(tracking)
@@ -446,8 +484,9 @@ function TT.RefreshMini()
     win:SetAnchor(CENTER, GuiRoot, CENTER, sv.miniX, sv.miniY)
     win:SetMouseEnabled(sv.moving)
     win:SetMovable(sv.moving)
-    bg:SetHidden(not sv.meterBg and not sv.moving)
-    edge:SetHidden(not sv.moving)
+    -- 1.0.20: the shared floating panel look (Theme.lua, T.Hud): violet line on top, thin frame,
+    -- and a violet frame with "Unlocked: drag to move" above it while the boxes are unlocked.
+    hud.Set(sv.meterBg, sv.moving)
 
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE)
     if sv.miniOn and sv.miniCombatOnly then
@@ -480,12 +519,7 @@ function TT.InitMini()
     win:SetDimensions(WIDTH, PAD * 2 + #ROWS * ROW_H)
     box = WINDOW_MANAGER:CreateControl(NAME .. "Box", win, CT_CONTROL)
     box:SetAnchorFill(win)
-    edge = T.Rect(NAME .. "Edge", box, T.VIOLET, DL_BACKGROUND, 0)
-    edge:SetAnchorFill(box)
-    bg = T.Rect(NAME .. "Bg", box, T.PANEL, DL_BACKGROUND, 1)
-    bg:SetAnchor(TOPLEFT, box, TOPLEFT, 1, 1)
-    bg:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -1, -1)
-    bg:SetAlpha(0.85)
+    hud = T.Hud(NAME, box)
     closeX = TT.AddCloseX(box, NAME .. "Close")
 
     for _, spec in ipairs(ROWS) do
