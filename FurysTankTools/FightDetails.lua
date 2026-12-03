@@ -491,6 +491,17 @@ function TT.DetailsSnapshot(now)
     return snap
 end
 
+local sampleRunning = false
+local function SampleGate(_, inCombat)
+    if inCombat and not sampleRunning then
+        sampleRunning = true
+        EVENT_MANAGER:RegisterForUpdate(NAME, SAMPLE_MS, Sample)
+    elseif not inCombat and sampleRunning then
+        sampleRunning = false
+        EVENT_MANAGER:UnregisterForUpdate(NAME)
+    end
+end
+
 ------------------------------------------------------------------------------
 function TT.RefreshDetails()
     TT.FightTrackingChanged()
@@ -520,7 +531,9 @@ function TT.RefreshDetails()
                 REGISTER_FILTER_COMBAT_RESULT, result,
                 REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
         end
-        EVENT_MANAGER:RegisterForUpdate(NAME, SAMPLE_MS, Sample)
+        -- 1.0.28 (ESOUI best practice): the once-a-second read runs only while you are in combat.
+        EVENT_MANAGER:RegisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE, SampleGate)
+        SampleGate(nil, IsUnitInCombat("player"))
     else
         for index in ipairs(OUT_RESULTS) do
             EVENT_MANAGER:UnregisterForEvent(NAME .. "Out" .. index, EVENT_COMBAT_EVENT)
@@ -531,7 +544,8 @@ function TT.RefreshDetails()
         end
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED)
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED)
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE)
+        SampleGate(nil, false)
     end
 end
 

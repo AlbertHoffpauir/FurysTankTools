@@ -67,6 +67,17 @@ local function Watch()
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_RETICLE_TARGET_CHANGED, OnReticle)
 end
 
+-- 1.0.28: stops watching when a fight ends (or fight tracking is turned off). The next read
+-- starts it again and reads fresh.
+function TT.EffectsRest()
+    if not watching then return end
+    watching = false
+    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_EFFECT_CHANGED)
+    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_RETICLE_TARGET_CHANGED)
+    playerChanged = true
+    cache.reticleover = nil
+end
+
 local function Entry(unit)
     Watch()
     local now = GetFrameTimeMilliseconds()

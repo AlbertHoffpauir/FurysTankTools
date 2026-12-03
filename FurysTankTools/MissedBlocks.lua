@@ -86,7 +86,7 @@ end
 -- True while the meter or the Battle Box shows the line, or fights are tracked for the tank page.
 function TT.MissedTracking()
     local sv = TT.SV()
-    return sv.meterMissed or (sv.miniOn and sv.miniMissed) or sv.fightOn
+    return (sv.meterOn and sv.meterMissed) or (sv.miniOn and sv.miniMissed) or sv.fightOn
 end
 
 -- Starts or stops listening to hits. Out of combat a changed setting applies at once; in a

@@ -127,7 +127,7 @@ local function WatchTick()
     local sv = TT.SV()
     line = line .. string.format(" | you in combat %s, warning switch %s, role ok %s, icon drawn %s",
         tostring(IsUnitInCombat("player")), tostring(sv.crossOn), tostring(RoleAllows()),
-        tostring(not icon:IsHidden() and not win:IsHidden()))
+        tostring(icon ~= nil and not icon:IsHidden() and not win:IsHidden()))
     if line == watchLast then return end
     watchLast = line
     TT.Msg(line)
@@ -177,8 +177,15 @@ local function StopLoop()
 end
 
 -- Applies the saved look and place, and starts or stops the watching.
+local Build
+
 function TT.RefreshCrosshair()
     local sv = TT.SV()
+    -- 1.0.27: nothing is made until the warning is turned on (or the boxes are unlocked to move)
+    if not win then
+        if not (sv.crossOn or sv.moving) then return end
+        Build()
+    end
     local file = ShapeFile(sv.crossShape)
     if file then icon:SetTexture(file) else icon:SetTexture("") end
     icon:SetColor(unpack(sv.crossColor))
@@ -204,7 +211,8 @@ local function OnMoveStop()
     sv.crossX, sv.crossY = zo_round(x - cx), zo_round(y - cy)
 end
 
-function TT.InitCrosshair()
+-- Made the first time the warning is turned on or the boxes are unlocked (1.0.27; before, at load).
+Build = function()
     win = WINDOW_MANAGER:CreateTopLevelWindow("FurysTankTools_Crosshair")
     win:SetClampedToScreen(true)
     win:SetHandler("OnMoveStop", OnMoveStop)
@@ -216,6 +224,8 @@ function TT.InitCrosshair()
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)
     HUD_UI_SCENE:AddFragment(fragment)
+end
 
+function TT.InitCrosshair()
     TT.RefreshCrosshair()
 end

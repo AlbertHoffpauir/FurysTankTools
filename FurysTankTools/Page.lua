@@ -318,10 +318,20 @@ local function Label()
 end
 
 -- oneLine: never wrap; text too long for the column ends in "..." instead of running into the next row.
+local measureLabel
 local function Cell(col, text, font, color, align, tip, oneLine)
     local T = TT.Theme
     local label, state = Label()
     font, align, color, oneLine = font or T.FONT_BODY, align or TEXT_ALIGN_LEFT, color or T.TEXT, oneLine == true
+    -- 1.0.25: a number too wide for its column in the header font steps down a size.
+    if oneLine and align == TEXT_ALIGN_RIGHT and type(text) == "string" and text ~= "" then
+        if not measureLabel then
+            measureLabel = WINDOW_MANAGER:CreateControl("FurysTankTools_PageMeasure", child, CT_LABEL)
+            measureLabel:SetHidden(true)
+        end
+        measureLabel:SetFont(font)
+        if measureLabel:GetStringWidth(text) > col[2] then font = "$(ANTIQUE_FONT)|16|soft-shadow-thick" end
+    end
     if state.font ~= font then
         state.font = font
         label:SetFont(font)
@@ -370,7 +380,7 @@ end
 
 local function Note(text)
     local T = TT.Theme
-    local label = Cell({ 0, WIDTH }, text, "ZoFontGameSmall", T.MUTED)
+    local label = Cell({ 0, WIDTH }, text, "$(ANTIQUE_FONT)|16|soft-shadow-thin", T.MUTED)
     y = y + math.max(label:GetTextHeight(), 18) + 4
 end
 
@@ -378,9 +388,9 @@ end
 local function Row(name, v1, v2, v3, tip)
     local T = TT.Theme
     Cell(COL_NAME, name, T.FONT_BODY, T.SUB, nil, tip, true)
-    if v1 then Cell(COL_1, v1[1], "ZoFontGameBold", v1[2], TEXT_ALIGN_RIGHT, nil, true) end
-    if v2 then Cell(COL_2, v2[1], "ZoFontGameBold", v2[2], TEXT_ALIGN_RIGHT, nil, true) end
-    if v3 then Cell(COL_3, v3[1], "ZoFontGameBold", v3[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v1 then Cell(COL_1, v1[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v1[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v2 then Cell(COL_2, v2[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v2[2], TEXT_ALIGN_RIGHT, nil, true) end
+    if v3 then Cell(COL_3, v3[1], "$(ANTIQUE_FONT)|18|soft-shadow-thick", v3[2], TEXT_ALIGN_RIGHT, nil, true) end
     y = y + LINE_H
 end
 
@@ -548,9 +558,9 @@ local function Grid(list, has, counts, total)
                 Cell({ x, 230 }, entry.name, T.FONT_BODY, up and T.TEXT or T.MUTED, nil, entry.tip, true)
                 if counts and total and total > 0 then
                     local fraction = (counts[entry.name] or 0) / total
-                    Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), "ZoFontGameBold", UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
+                    Cell({ x + 230, 110 }, string.format("%d%%", zo_round(fraction * 100)), "$(ANTIQUE_FONT)|18|soft-shadow-thick", UptimeColor(fraction), TEXT_ALIGN_RIGHT, nil, true)
                 else
-                    Cell({ x + 230, 110 }, up and "Up" or "-", "ZoFontGameBold", up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
+                    Cell({ x + 230, 110 }, up and "Up" or "-", "$(ANTIQUE_FONT)|18|soft-shadow-thick", up and T.GOOD or T.MUTED, TEXT_ALIGN_RIGHT, nil, true)
                 end
             end
         end
@@ -1303,6 +1313,23 @@ local function Sample()
     lastTarget.name, lastTarget.ms, lastTarget.has = TT.PlainName(GetUnitName(unit)), now, has
 end
 
+local sampleRunning = false
+local function SampleGate(_, inCombat)
+    if inCombat and not sampleRunning then
+        sampleRunning = true
+        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
+        Sample()
+    elseif not inCombat and sampleRunning then
+        sampleRunning = false
+        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
+        TT.EffectsRest()
+        -- The fight counts as over once you stay out of combat past the gap (same rule as before).
+        zo_callLater(function()
+            if not sampleRunning then Sample() end
+        end, FIGHT_GAP + 100)
+    end
+end
+
 -- Debuff counts on your target in the current (or last) fight and how many reads there were.
 -- Read by the Battle Box.
 function TT.DebuffUptime()
@@ -1312,12 +1339,16 @@ end
 function TT.RefreshPageTracking()
     TT.FightTrackingChanged()
     local on = TT.SV().fightOn or TT.SV().miniOn
+    -- 1.0.28 (ESOUI best practice): the target sample runs only in combat. A combat listener
+    -- starts it when a fight begins and stops it when the fight ends.
     if on and not sampling then
         sampling = true
-        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
+        EVENT_MANAGER:RegisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE, SampleGate)
+        SampleGate(nil, IsUnitInCombat("player"))
     elseif not on and sampling then
         sampling = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE)
+        SampleGate(nil, false)
         lastTarget = nil
     end
     Refresh()
@@ -1392,6 +1423,7 @@ local function TogglePin()
     end
 end
 
+local pageResize
 local function Setup()
     if ready then return end
     ready = true
@@ -1419,6 +1451,14 @@ local function Setup()
     EVENT_MANAGER:RegisterForEvent(NAME .. "Champion", EVENT_PLAYER_ACTIVATED, ChampionChanged)
     win:SetHandler("OnEffectivelyHidden", StopLoop)
     T.TitleIcons(win, pinButton)
+    -- 1.0.26 (Albert, as in the Guild Toolset): drag the top or bottom edge to make the page
+    -- taller, so more of it shows without scrolling. Never shorter than before; remembered.
+    pageResize = T.Resizable(win, {
+        minW = 800, minH = 760, sides = "height",
+        get = function() return TT.SV().pageSize end,
+        save = function(w, h) TT.SV().pageSize = { w = w, h = h } end,
+    })
+    pageResize:Fit()
     child = win:GetNamedChild("Body"):GetNamedChild("ScrollChild")
     child:SetWidth(WIDTH)
 

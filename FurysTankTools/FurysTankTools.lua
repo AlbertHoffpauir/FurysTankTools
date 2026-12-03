@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "1.0.19"
+TT.version = "1.0.29"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -260,11 +260,28 @@ local function OnBoxesCombat(_, inCombat)
     RefreshBoxes()
 end
 
+-- 1.0.27: this only listens while it can matter: the meter or the Battle Box is on and set to
+-- show only in combat. Before, it listened at every fight start and end with everything off.
+local afterFightOn = false
+function TT.WatchAfterFight()
+    local want = (TT.MeterPartsOn() and sv.meterCombatOnly) or (sv.miniOn and sv.miniCombatOnly)
+    want = want == true
+    if want == afterFightOn then return end
+    afterFightOn = want
+    if want then
+        EVENT_MANAGER:RegisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE, OnBoxesCombat)
+    else
+        EVENT_MANAGER:UnregisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE)
+        held = false
+        holdToken = holdToken + 1
+    end
+end
+
 -- A small X just above a box's top right corner. It shows only while the box is staying up after
 -- a fight. Clicking it puts the meter and the Battle Box away until the next fight.
 function TT.AddCloseX(box, name)
     local x = WINDOW_MANAGER:CreateControl(name, box, CT_LABEL)
-    x:SetFont("$(BOLD_FONT)|16|soft-shadow-thin")
+    x:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
     x:SetText("X")
     x:SetColor(TT.Theme.VIOLET:UnpackRGBA())
     x:SetAnchor(BOTTOMRIGHT, box, TOPRIGHT, -2, -1)
@@ -475,6 +492,13 @@ local function OnAddOnLoaded(_, name)
     -- they pick it, so existing settings stay exactly as they were.
     local own = shared.charSettings and shared.charSettings[GetCurrentCharacterId()]
     if own then sv = own end
+    -- 1.0.29: one switch for the whole Tank meter. It is not in the defaults: a new install
+    -- starts with it off, and settings made before it keep the meter as it was (on when any part
+    -- of it was on).
+    if sv.meterOn == nil then
+        sv.meterOn = (sv.meterResist or sv.meterExtra or sv.meterBlock or sv.meterMitigation
+            or sv.meterRegen or sv.meterMissed) == true
+    end
     for key, value in pairs(defaults) do
         if sv[key] == nil then sv[key] = value end
     end
@@ -493,7 +517,7 @@ local function OnAddOnLoaded(_, name)
     TT.InitMissed()
     TT.InitDetails()
     TT.InitSettings()
-    EVENT_MANAGER:RegisterForEvent(TT.name .. "AfterFight", EVENT_PLAYER_COMBAT_STATE, OnBoxesCombat)
+    TT.WatchAfterFight()
 
     SLASH_COMMANDS["/ftank"] = Slash
     SLASH_COMMANDS["/furytank"] = Slash

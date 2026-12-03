@@ -24,7 +24,8 @@ local TT = FurysTankTools
 
 local TICK = 500
 local NAME = "FurysTankTools_Mini"
-local ROW_H, WIDTH, PAD = 18, 210, 6
+-- 1.0.25: 236 wide (was 210) for the wider digits of the header font.
+local ROW_H, WIDTH, PAD = 18, 236, 6
 local WINDOW_MS = 5000     -- "per second" is over the last 5 seconds
 local NEW_FIGHT_GAP = 3000 -- ms out of combat before the next fight starts new numbers
 local LOW = 0.25           -- a resource under this share of max counts as low
@@ -95,6 +96,7 @@ local listening = false
 local sampling = false
 local shownCount = 0       -- lines the box was last sized for
 local Layout               -- defined below Update
+local Build                -- 1.0.27: makes the box, the first time it is wanted
 
 -- 1.0.17: "per second over the last 5 seconds" used to keep a small record of every hit and
 -- every heal, which in a trial is thousands of records the game then has to clean up. Now the
@@ -254,7 +256,8 @@ end
 
 -- One sample every half second while the fight goes on: block, resources, and your block and
 -- damage reduction numbers for "If base only". Runs while the Battle Box or "Track fights for the
--- page" is on, even with the box hidden, so the tank page always has every number.
+-- page" is on, even with the box hidden, so the tank page always has every number. 1.0.28: only
+-- in combat (SampleGate below starts and stops it).
 local function Sample()
     if not TT.FightTracking() then return end
     active = TT.ActiveLeft()
@@ -270,6 +273,18 @@ local function Sample()
             fight.level[resource.key] = fight.level[resource.key] + share
             if share < LOW then fight.low[resource.key] = fight.low[resource.key] + 1 end
         end
+    end
+end
+
+local sampleRunning = false
+local function SampleGate(_, inCombat)
+    if inCombat and not sampleRunning then
+        sampleRunning = true
+        active = TT.ActiveLeft()
+        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
+    elseif not inCombat and sampleRunning then
+        sampleRunning = false
+        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
     end
 end
 
@@ -462,14 +477,25 @@ end
 function TT.RefreshMini()
     TT.FightTrackingChanged()
     local sv = TT.SV()
+    TT.WatchAfterFight()
     local tracking = sv.miniOn or sv.fightOn
     Listen(tracking)
+    -- 1.0.28 (ESOUI best practice): the half-second sample runs only while you are in a fight.
+    -- Out of combat a small combat listener waits and starts it when a fight begins.
     if tracking and not sampling then
         sampling = true
-        EVENT_MANAGER:RegisterForUpdate(NAME .. "Sample", TICK, Sample)
+        EVENT_MANAGER:RegisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE, SampleGate)
+        SampleGate(nil, IsUnitInCombat("player"))
     elseif not tracking and sampling then
         sampling = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Sample")
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "SampleGate", EVENT_PLAYER_COMBAT_STATE)
+        SampleGate(nil, false)
+    end
+    -- 1.0.27: the box is made the first time the Battle Box is turned on (or the boxes are
+    -- unlocked). The fight bookkeeping above also serves the tank page, so it doesn't need the box.
+    if not win then
+        if not (sv.miniOn or sv.moving) then return end
+        Build()
     end
     Layout(sv)
     local scale = sv.miniScale / 100
@@ -511,7 +537,8 @@ local function OnMoveStop()
     sv.miniX, sv.miniY = zo_round(x - cx), zo_round(y - cy)
 end
 
-function TT.InitMini()
+-- Made the first time the Battle Box is turned on or the boxes are unlocked (1.0.27; before, at load).
+Build = function()
     local T = TT.Theme
     win = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win:SetClampedToScreen(true)
@@ -525,13 +552,13 @@ function TT.InitMini()
     for _, spec in ipairs(ROWS) do
         local row = {}
         row.name = WINDOW_MANAGER:CreateControl(NAME .. spec.key .. "Name", box, CT_LABEL)
-        row.name:SetFont("ZoFontGameSmall")
+        row.name:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
         T.Paint(row.name, T.SUB)
         row.name:SetText(spec.label)
         row.name:SetMouseEnabled(true)
         T.Tip(row.name, spec.tip)
         row.value = WINDOW_MANAGER:CreateControl(NAME .. spec.key .. "Value", box, CT_LABEL)
-        row.value:SetFont("ZoFontGameSmall")
+        row.value:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thin")
         row.value:SetHorizontalAlignment(TEXT_ALIGN_RIGHT)
         T.Paint(row.value, T.TEXT)
         rows[spec.key] = row
@@ -542,6 +569,8 @@ function TT.InitMini()
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)
     HUD_UI_SCENE:AddFragment(fragment)
+end
 
+function TT.InitMini()
     TT.RefreshMini()
 end

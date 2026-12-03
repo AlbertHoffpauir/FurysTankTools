@@ -1,5 +1,36 @@
 # Fury's Tank Tools changelog
 
+## 1.0.29
+- **One switch for the Tank meter:** Tank Tools settings > Tank meter > Show the Tank meter turns the whole meter on or off. Its parts keep their choices while it is off. If you already had a part of the meter on, the new switch starts on, so your meter stays as it was.
+- **Fixed:** an error when you hovered over a text box that has a hover tip.
+
+## 1.0.28
+- **Reads only in a fight:** the Battle Box, the tank page and the fight details used to check every half second (once a second for the fight details) whether you were in combat, all the time, in town too. Now a small combat listener starts those reads when a fight begins and stops them when it ends. The buff and debuff reader stops listening when the fight ends too. Thanks to Baertram for pointing to the ESOUI best practices.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.27
+- **Off means off:** the crosshair warning, the meter, the taunt list and the Battle Box are now made the first time you turn them on (or unlock the boxes to move them), not at every login. With everything off, Tank Tools makes no boxes and no longer listens for fights starting and ending. Thanks to M0R for pointing it out.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.26
+- **Taller page:** drag the top or bottom edge of the Tank Tools page to make it taller, so more shows without scrolling. It remembers the height.
+- **Nothing new to turn on.** No setting changed. Until you drag a window, it opens at its old size.
+
+## 1.0.25
+- **Room for numbers:** the Tank meter and the Taunt tracker are 290 pixels wide (were 260), the Mini meter 236 (was 210), for the wider digits of the header font. On the Tank Tools page, a number too wide for its column steps down a size.
+- **Search boxes:** the text you type and the grey hint in every text box use the header font too.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.24
+- **Prose Antique everywhere:** lists, tables, numbers and every other text the addon draws now use the header font too, at the same sizes as before.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.23
+- **A worn, in-game look, same colors:** the windows now use a worn backdrop that fades out at the window's edges in place of a frame line, in the Fury Night colors, the same look as Fury's Quality of Life 1.0.23. Settings windows built by the shared look use the game's own check box, slider and dropdown list.
+- **One font:** window titles, headings, tabs, buttons and hover tips use the header font (Prose Antique).
+- **Softer buttons:** buttons have a faint outline that brightens under the mouse.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.22
 - **Account names in older fights too:** with Show players as set to Account, fights saved before 1.0.21 now look each name up in your group, your guilds and your friends list, so they show @account names as well. Pets, companions and anyone not found keep their own name.
 - **Account is the default:** Show players as now starts on Account.

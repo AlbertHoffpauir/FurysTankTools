@@ -119,7 +119,7 @@ function TT.InitSettings()
     -- Meter: each part's switch, then the lines of that part right under it.
     local function MeterLines(part)
         return LineSwitches(TT.METER_LINES, "meterHide", TT.RefreshMeter,
-            function(line) return TT.SV()[line.part] end,
+            function(line) return TT.SV().meterOn and TT.SV()[line.part] end,
             function(line) return "Shows the " .. line.label .. " line on the meter. Greyed out while its part above is off." end,
             function(line) return line.part == part end)
     end
@@ -132,25 +132,31 @@ function TT.InitSettings()
 
     local meterShows = { heading = "What it shows",
         tip = "The parts of the meter. Each part has its lines right under it, so you can turn single lines off." }
-    Add(meterShows, { Switch("meterResist", "Resistances",
-        "Physical and spell resistance. The cap is 33,100 (50% less damage): white under the cap, green at it, yellow over it, red far over it (wasted stats). Starts turned off.", TT.RefreshMeter) })
+    -- 1.0.29 (Albert): one switch for the whole meter; the parts keep their choices while it is off.
+    Add(meterShows, { Switch("meterOn", "Show the Tank meter",
+        "Turns the whole meter on or off. The parts below keep their choices while it is off, so you can put it away and bring it back as it was. Starts turned off.",
+        function() TT.RefreshMissed(); TT.RefreshMeter() end) })
+    local function MeterOff() return not TT.SV().meterOn end
+    local function Off(control) control.disabled = MeterOff return control end
+    Add(meterShows, { Off(Switch("meterResist", "Resistances",
+        "Physical and spell resistance. The cap is 33,100 (50% less damage): white under the cap, green at it, yellow over it, red far over it (wasted stats). Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterResist"))
-    Add(meterShows, { Switch("meterExtra", "Health and crit resistance",
-        "Your maximum health and your critical resistance. Starts turned off.", TT.RefreshMeter) })
+    Add(meterShows, { Off(Switch("meterExtra", "Health and crit resistance",
+        "Your maximum health and your critical resistance. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterExtra"))
-    Add(meterShows, { Switch("meterBlock", "Block",
-        "Block mitigation (how much of a hit your block stops; green at the 90% cap, red past it) and block cost. Starts turned off.", TT.RefreshMeter) })
+    Add(meterShows, { Off(Switch("meterBlock", "Block",
+        "Block mitigation (how much of a hit your block stops; green at the 90% cap, red past it) and block cost. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterBlock"))
-    Add(meterShows, { Switch("meterMitigation", "Mitigation",
-        "How much of a physical and of a spell hit you stop, and what a 100k hit becomes: not blocking / blocking. The same numbers as the tank page. Starts turned off.", TT.RefreshMeter) })
+    Add(meterShows, { Off(Switch("meterMitigation", "Mitigation",
+        "How much of a physical and of a spell hit you stop, and what a 100k hit becomes: not blocking / blocking. The same numbers as the tank page. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterMitigation"))
-    Add(meterShows, { Switch("meterMissed", "Missed blocks",
-        "Counts the big hits you took without blocking in this fight, with the damage of the last one; red for 2 seconds after each miss. What counts as big is set in Tank Tools settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMeter() end) })
-    Add(meterShows, { Switch("meterRegen", "Regen",
-        "Stamina and magicka regen in combat. A line turns red and says Stopped when that regen is 0, for example the resource you block with. Starts turned off.", TT.RefreshMeter) })
+    Add(meterShows, { Off(Switch("meterMissed", "Missed blocks",
+        "Counts the big hits you took without blocking in this fight, with the damage of the last one; red for 2 seconds after each miss. What counts as big is set in Tank Tools settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMeter() end)) })
+    Add(meterShows, { Off(Switch("meterRegen", "Regen",
+        "Stamina and magicka regen in combat. A line turns red and says Stopped when that regen is 0, for example the resource you block with. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterRegen"))
-    Add(meterShows, { Switch("meterWatchBar", "      Also watch the bar",
-        "Regen also counts as stopped when that bar is not full and has not gone up for about two seconds, for example while sprinting, sneaking or rolling. Starts turned off.", TT.RefreshMeter) })
+    Add(meterShows, { Off(Switch("meterWatchBar", "      Also watch the bar",
+        "Regen also counts as stopped when that bar is not full and has not gone up for about two seconds, for example while sprinting, sneaking or rolling. Starts turned off.", TT.RefreshMeter)) })
 
     local miniShows = { heading = "What it shows",
         tip = "The Battle Box itself and the lines it shows." }
@@ -223,7 +229,7 @@ function TT.InitSettings()
 
         Box("Tank meter", "A small box with your resistances, block, mitigation and regen.", {
             { { type = "description",
-                text = "A small box with the numbers a tank cares about. It shows as soon as one part is on." } },
+                text = "A small box with the numbers a tank cares about. Turn it on with Show the Tank meter, then pick its parts." } },
             meterShows,
             { heading = "When it shows", tip = "Where and when the meter shows. Keeping it up after a fight is in Tank Tools settings > After a fight.",
               Switch("meterInventory", "Show it in the inventory too",
