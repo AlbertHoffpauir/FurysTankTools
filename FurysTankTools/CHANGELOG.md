@@ -1,5 +1,9 @@
 # Fury's Tank Tools changelog
 
+## 1.0.30
+- **Crisper text on light buttons:** the light violet buttons (Yes, Start, Send and the like) drew their dark text with a shadow under it, which made it look blurry. Their text now has no shadow, so it reads sharp. Dark buttons are unchanged.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.29
 - **One switch for the Tank meter:** Tank Tools settings > Tank meter > Show the Tank meter turns the whole meter on or off. Its parts keep their choices while it is off. If you already had a part of the meter on, the new switch starts on, so your meter stays as it was.
 - **Fixed:** an error when you hovered over a text box that has a hover tip.
