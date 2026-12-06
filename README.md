@@ -2,7 +2,7 @@
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
 
-Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.22**.
+Tools for tanks in The Elder Scrolls Online. Everything starts turned off. Current version: **1.0.39**.
 
 Download: [ESOUI](https://www.esoui.com/downloads/info5134-FurysTankTools.html), or in Minion search for **Fury's Tank Tools**.
 

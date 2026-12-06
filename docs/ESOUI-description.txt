@@ -22,6 +22,7 @@
 [*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
 [/LIST]
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.0 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.
 
@@ -38,7 +39,7 @@
 [*]Physical and spell damage stopped, not blocking and blocking, and what a 100,000 hit becomes. Effective health and block sustain.
 [*]Your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more) are read for your points and counted in the numbers.
 [*]Your defensive buffs (Resolve, Protection, Evasion) and the debuffs on your target, with their uptime in the last fight.
-[*][B]Your last fight:[/B] every fight number (see Battle Box below), taunt uptime, drops and immunity per mob, and missed blocks.
+[*][B]Your last fight:[/B] every fight number (see Battle Box below), taunt uptime, drops and immunity per mob, every debuff on your target, and missed blocks. Time a boss is away for a phase, time another tank holds it, time it is taunt immune, and time you are dead don't count against your taunt uptime.
 [*][B]Taunt drops:[/B] every time your taunt fell off a mob before you taunted it again, with the fight time, the mob and how long it stayed down (red at 2 seconds or more). Taunting is the top job of a tank, so every miss is shown.
 [*]Compare gear: save your numbers, change gear, see what changed.
 [*][B]Pin[/B] it to keep it on screen while you play.
@@ -103,6 +104,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]One row for each mob you taunted, with a bar for the time left. It turns orange in the last 5 seconds.
 [*]When your taunt drops (it runs out or is taken), the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt another tank took flashes blue and says [B]Taken[/B] instead. A mob that dies, or a dummy that resets, just leaves the list.
 [*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
+[*][B]No taunt:[/B] when your taunt skill hits a mob you taunted in this fight and no taunt follows, its row flashes orange and says so.
 [*]Optional filter: only bosses and big adds.
 [*]Optional sound when a taunt has 5 seconds left (pick from the game's sounds). Works with the list hidden.
 [/LIST]
