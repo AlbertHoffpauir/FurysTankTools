@@ -22,15 +22,22 @@
 [*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
 [/LIST]
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.0 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
-[*]Type [FONT="Courier New"][B]/ftank start[/B][/FONT] in chat. The [B]Start here[/B] page explains everything.
+[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat. The first time, a short [B]Start here[/B] guide opens with the tank page and walks you through the first setup, one step at a time, with the real switches in it. [FONT="Courier New"][B]/ftank start[/B][/FONT] brings it back.
 [*]Click the gear at its top right and turn on what you want.
 [*]Turn on [B]Move them[/B], drag the pieces where you like, and turn it off again.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Qualification test[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*]Click [B]Tank test[/B] on the tank page (or type [FONT="Courier New"][B]/ftank test[/B][/FONT]): hold the boss in veteran Asylum Sanctorium for 10 minutes, alone (no group, no companion out), with your taunt up the whole time and without dying. Nothing runs until you press [B]Start qualification test[/B], and the encounter log must be on.
+[*]Pass and you get a [B]Qualification Card[/B] to screenshot and paste in Discord: [B]Basic[/B], [B]Advanced[/B] (3 of your buffs and debuffs up 50% or more of the time they could be up) or [B]Expert[/B] (5 of them up 80% or more). Only effects you put up count (debuffs on the boss, and buffs your skills or sets give the group; buffs for you alone don't), and when a worn set says an effect can happen only once every so many seconds, it is judged against the most it can be up.
+[*]Anyone with Tank Tools can check a card: [FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT]. The code catches an edited card; the encounter log of that fight is the real proof.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Tank page[/B][/COLOR][/FONT][/SIZE]
@@ -123,14 +130,15 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*][FONT="Courier New"][B]/ftank[/B][/FONT] open or close the tank page
-[*][FONT="Courier New"][B]/ftank start[/B][/FONT] open or close the Start here page
+[*][FONT="Courier New"][B]/ftank start[/B][/FONT] the Start here guide: the first setup, one step at a time
+[*][FONT="Courier New"][B]/ftank guide[/B][/FONT] open or close the page on what each feature does
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/ftank move[/B][/FONT] unlock or lock the pieces on screen
 [*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the Battle Box away after a fight
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] all commands
 [*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses /ftank
 [/LIST]
-Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the Start here page, Move and putting the boxes away after a fight. They start unbound.
+Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the page on what each feature does, Move and putting the boxes away after a fight. They start unbound.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
