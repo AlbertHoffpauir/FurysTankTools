@@ -60,6 +60,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*][B]Deaths[/B] and the last hit before each, and [B]who healed you[/B].
 [*][B]Resources:[/B] stamina and magicka spent and got back, averages and time under 25%.
 [*][B]Casts:[/B] taunts a minute, the skills you cast, light and heavy attacks, bashes and roll dodges.
+[*][B]Stuns and synergies:[/B] how often you were stunned or knocked down, how often you broke free, and the synergies you took.
 [*][B]Kill or wipe[/B] at x%, your sets' own effects (read from the gear you wear), and Major and Minor buffs on your group.
 [*]Name a fight, or [B]Post[/B] a short summary to your chat box (you press Enter to send).
 [*]Optional: no fight tracking in PvP, and only track fights while your group finder role is Tank.
