@@ -15,14 +15,25 @@
 [B]Video tutorial:[/B] new to Tank Tools? See how everything works in my video. [URL="https://youtube.com/live/JoKIYP2f_t8"]Watch it on YouTube[/URL].
 
 [B]Lost a taunt and didn't notice until the healer died?[/B] Tank Tools puts the things a tank watches in small, movable pieces on your screen, plus a tank page with your mitigation, the caps and a full breakdown of every fight. Each one is a switch on the settings page.
+[QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Guided setup: Start here[/B][/COLOR][/SIZE]
+You don't need to read this whole page to get going. On a new install, the Start here guide opens with the tank page the first time and takes you through setup in 6 short steps, one at a time. You can go Back, Next or Skip at any point.
+[LIST]
+[*]The switches in the guide are the real ones. What you set there is set.
+[*]Nothing turns on by itself. A few switches are tagged (suggested) as a good first setup, but each one is your own click.
+[*]The steps: the crosshair warning, the taunt list, the tank meter (with a Move them switch to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
+[*]The last step lists what you turned on and links the video tutorial. Move them turns itself off when the guide closes.
+[*]Already using it? Click [B]Start here[/B] on the tank page, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
+[/LIST][/QUOTE]
 [LIST]
 [*][COLOR="#A08CFF"][B]Everything starts turned off.[/B][/COLOR]  The addon does nothing until you turn a feature on.
 [*][COLOR="#A08CFF"][B]The numbers come from the game.[/B][/COLOR]  How long a taunt lasts, the taunt counter and immunity are read live, so a game change does not break them.
 [*][COLOR="#A08CFF"][B]Checked against the logs.[/B][/COLOR]  The fight numbers were compared, fight by fight, with ESO Logs and the game's own encounter log until they matched.
 [*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
 [/LIST]
+[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details and the set cooldowns of the Qualification test read English names, so they need the English game client.
+
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.
 

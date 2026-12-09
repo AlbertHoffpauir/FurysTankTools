@@ -26,10 +26,6 @@ The fight numbers were compared with ESO Logs and the game's own encounter log o
 
 Type `/ftank` in game for the tank page, `/ftank start` for the Start here page. `/ftank move` unlocks the pieces so you can drag them.
 
-## Credits
-
-The ideas come from these addons, with thanks to their authors: Branddi's Taunt Helper by Branddi, Dryzler's Taunt Helper by dryzler, Meterskull by bibik92, Resist-O-Meter by Complicative, and Combat Metrics by Solinur (saving your fights, the fight details, and counting roll dodges from your stamina the way its LibCombat does). Fury's Tank Tools is written from scratch: no code, art or data was copied from them. Settings page uses LibAddonMenu-2.0 by Seerah and sirinsidiator.
-
 ## License
 
 PolyForm Noncommercial 1.0.0 (see LICENSE). Free to use and share; selling it needs a separate license from the author.
