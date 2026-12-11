@@ -1,5 +1,35 @@
 # Fury's Tank Tools changelog
 
+## 2026.12.10.07
+- **Missed blocks left the Tank meter:** the Tank meter now shows only live numbers about you (resists, health, block, mitigation, regen). Missed blocks is a fight number, so it lives in the Battle Box ("Missed blocks in the Battle Box") and on the tank page. If you had it on the meter, the Battle Box line is turned on for you once.
+
+## 2026.12.10.06
+- **Qualification Card opens at the pass:** the card window opens the moment the 10:00 test passes, not when the fight ends, so you know the test is done and can stop fighting. The mouse cursor comes up with it, like any window.
+
+## 2026.12.10.05
+- **Page 2 of the Qualification Card, nothing cut off:** a long slot list in the gear table (Chest, Hands, Waist, Legs, Feet) takes two lines instead of ending in "...", and the defense line "Hit stopped, not blocking" is now "Hit stopped" (the note under it says it is a physical hit, not blocking).
+
+## 2026.12.10.04
+- **Copy for Discord, one post:** both pages of the card have one button, Copy for Discord. It opens one post, selected, that sums up the card and its stats page in Discord's own formatting (headings, bold numbers, a gear list): the card line, taunt uptime with each taunt skill's share and casts, held the boss, defense, what you kept up, your gear, both bars, your combat champion stars, mundus, food and attributes, and the verify command. Press Ctrl+C, paste it in Discord, and add a screenshot of the card to the same post. It always fits one Discord message (2,000 characters): on a long build the lowest uptimes are left out first. The old code-block text is gone.
+- **Gear shows armor weight:** page 2's gear table and the Discord post show Light, Medium or Heavy for each piece. Pieces share a row only when set, weight, trait and enchant all match; each weapon has its own row.
+
+## 2026.12.10.03
+- **Page 2 of the Qualification Card:** all the taunt lines sit together in "Held the boss": Taunt up, then the uptime of each taunt skill under it, then Taunts cast. "Kept up by you" lists only your buffs and debuffs again. Copy text follows the same order.
+
+## 2026.12.10.02
+- **Page 2 of the Qualification Card:** "Held the boss" now starts with your taunt uptime (the same number as on the card), and so does Copy text.
+
+## 2026.12.10.01
+- **Qualification Card page 2: Tank stats.** The card window has two tabs now, "1 Card" and "2 Stats". Page 2 holds what another tank needs to judge your setup or copy it, all taken from the test itself:
+  - Held the boss: damage taken, hits blocked, healing in, shields, taunts cast, your biggest hit, stuns and deaths, as totals and per second. Stamina, magicka and ultimate gained and spent per second.
+  - Defense: max health, stamina and magicka, physical and spell resist (marked "cap" at the 50% cap), critical resist, block mitigation and cost, health recovery, and the share of a hit stopped when not blocking. Your average while the clock ran, and the most it reached.
+  - Kept up by you: your taunt uptime per taunt skill ("Taunt: Pierce Armor"), then every buff and debuff of yours the card judged, also the ones under 50%.
+  - Skills on both bars with casts and the time spent on each bar, your gear (set, trait and enchant; matching pieces share a row), your 12 slotted champion stars, class, race, attributes, mundus, food and the potion slotted.
+  - Copy text for Discord, with tabs between the columns.
+- **Cards from before this version** have no page 2 (its tab is grayed out). Pass a new test to get one.
+- **Needs LibFoodDrinkBuff** (to name your food). In Minion, search for LibFoodDrinkBuff.
+- **Nothing runs outside a test,** as before: page 2's numbers are collected only while the test clock runs. No setting changed.
+
 ## 2026.12.08.04
 - **Credits live on the addon page only:** thanks to the addons that gave this one its ideas are no longer shown in the game: the Thanks page in the feature guide (/ftank start) and the Thanks line at the end of Start here are gone. Nothing else changes.
 

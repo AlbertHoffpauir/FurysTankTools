@@ -158,8 +158,6 @@ function TT.InitSettings()
     Add(meterShows, { Off(Switch("meterMitigation", "Mitigation",
         "How much of a physical and of a spell hit you stop, and what a 100k hit becomes: not blocking / blocking. The same numbers as the tank page. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterMitigation"))
-    Add(meterShows, { Off(Switch("meterMissed", "Missed blocks",
-        "Counts the big hits you took without blocking in this fight, with the damage of the last one; red for 2 seconds after each miss. What counts as big is set in Tank Tools settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMeter() end)) })
     Add(meterShows, { Off(Switch("meterRegen", "Regen",
         "Stamina and magicka regen in combat. A line turns red and says Stopped when that regen is 0, for example the resource you block with. Starts turned off.", TT.RefreshMeter)) })
     Add(meterShows, MeterLines("meterRegen"))
@@ -328,9 +326,9 @@ function TT.InitSettings()
                 func = function() TT.Qualify.ShowLastCard() end, width = "half" } },
         }),
 
-        Box("Missed blocks", "What counts as a big hit for the missed-blocks lines.", {
+        Box("Missed blocks", "What counts as a big hit for the missed-blocks line in the Battle Box.", {
             { { type = "description",
-                text = "The game doesn't mark which attacks are heavy, so you pick the size as a share of your max health: a hit counts as a missed block when you took more than that from it while not blocking. It is worked out when a fight starts and stays the same for the whole fight. Turn the line on in Tank Tools settings > Tank meter or > Battle Box. Use /ftank missdebug to see the big hits in chat." },
+                text = "The game doesn't mark which attacks are heavy, so you pick the size as a share of your max health: a hit counts as a missed block when you took more than that from it while not blocking. It is worked out when a fight starts and stays the same for the whole fight. Turn the line on in Tank Tools settings > Battle Box. Use /ftank missdebug to see the big hits in chat." },
               Slider("missPercent", "Big hit: more than (% of max health)",
                 "A hit counts when the damage you took from it (after your resistances) is more than this share of your max health. With 40,000 health, 30% means 12,000. Set when each fight starts, so buffs mid-fight don't change it. A change during a fight applies from the next one.",
                 5, 100, 1, TT.RefreshMissed, 30) },

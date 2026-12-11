@@ -258,6 +258,11 @@ local function Read()
     return s
 end
 
+-- 2026.12.10.01: for the Qualification Card's page 2 (QualifyStats.lua). The table is reused: read it, don't keep it.
+function TT.ReadStats()
+    return Read()
+end
+
 -- Fraction of a hit stopped: resistance, then the "damage taken" bonuses (Major/Minor Protection
 -- and the champion stars, added together as the game adds them), and block on top when blocking.
 -- kind is "physical" or "spell".

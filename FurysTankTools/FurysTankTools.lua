@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "2026.12.08.04"
+TT.version = "2026.12.10.07"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -38,7 +38,6 @@ local defaults = {
     meterBlock = false,        -- block mitigation and block cost
     meterMitigation = false,   -- damage stopped and the 100k hit, not blocking / blocking
     meterRegen = false,        -- stamina and magicka regen, red at 0
-    meterMissed = false,       -- the missed-blocks line on the meter
     meterWatchBar = false,     -- also call regen stopped when the bar isn't filling
     meterHide = {},            -- lines turned off one by one (key = true), inside the parts that are on
     meterCombatOnly = false,   -- hide the meter outside combat
@@ -355,10 +354,10 @@ local START_SECTIONS = {
       } },
     { title = "6. Missed blocks",
       lines = {
-          "A line on the meter and/or the Battle Box that counts the big hits you took without blocking in this fight, with the damage of the last one. It turns red for 2 seconds after each miss. Hover it for the last few hits you missed.",
+          "A line in the Battle Box that counts the big hits you took without blocking in this fight, with the damage of the last one. It turns red for 2 seconds after each miss. Hover it for the last few hits you missed.",
           "The game doesn't mark which attacks are heavy, so you pick what counts as big, as a share of your max health (30% at first): a hit counts when you took more than that from it. The number is worked out when a fight starts, from your max health then, and stays the same for the whole fight. Set the % under Missed blocks in the settings, a little under what the boss's heavy attacks do to you.",
           "A hit that lands while you hold block is unblockable, so it doesn't count, unless you have blocked that same attack before: then your block came too late, and it counts as a late block. The hit that kills you always counts. Damage over time doesn't count. The count starts over when a fight starts; the tank page shows it under Your last fight.",
-          "Turn it on with \"Missed blocks\" under Tank meter, or \"Missed blocks in the Battle Box\" under Battle Box.",
+          "Turn it on with \"Missed blocks in the Battle Box\" under Battle Box. It is not on the Tank meter: the meter shows only your own stats.",
       } },
     { title = "7. Tank page",
       lines = {
@@ -529,6 +528,10 @@ local function OnAddOnLoaded(_, name)
         sv.meterOn = (sv.meterResist or sv.meterExtra or sv.meterBlock or sv.meterMitigation
             or sv.meterRegen or sv.meterMissed) == true
     end
+    -- 2026.12.10.07 (Albert): missed blocks left the Tank meter (it shows only your own stats).
+    -- Had it on the meter: the Battle Box line takes over, once.
+    if sv.meterMissed then sv.miniMissed = true end
+    sv.meterMissed = nil
     for key, value in pairs(defaults) do
         if sv[key] == nil then sv[key] = value end
     end

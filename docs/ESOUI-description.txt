@@ -2,7 +2,7 @@
 
 [COLOR="#A08CFF"][B]Credits[/B][/COLOR]
 [LIST]
-[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, and counting roll dodges from your stamina the way its LibCombat does). Fury's Tank Tools is written from scratch: no code, art or data was copied from them.[/COLOR]
+[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, page 2 of the Qualification Card, and counting roll dodges from your stamina the way its LibCombat does). Fury's Tank Tools is written from scratch: no code, art or data was copied from them.[/COLOR]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
@@ -30,10 +30,11 @@ You don't need to read this whole page to get going. On a new install, the Start
 [*][COLOR="#A08CFF"][B]Checked against the logs.[/B][/COLOR]  The fight numbers were compared, fight by fight, with ESO Logs and the game's own encounter log until they matched.
 [*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
 [/LIST]
-[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details and the set cooldowns of the Qualification test read English names, so they need the English game client.
+[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details and the set cooldowns of the Qualification test and the mundus line on page 2 of its card read English names, so they need the English game client.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram, to name your food on page 2 of the Qualification Card. In Minion, search for LibFoodDrinkBuff.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.
 
@@ -48,6 +49,7 @@ You don't need to read this whole page to get going. On a new install, the Start
 [LIST]
 [*]Click [B]Tank test[/B] on the tank page (or type [FONT="Courier New"][B]/ftank test[/B][/FONT]): hold the boss in veteran Asylum Sanctorium for 10 minutes, alone (no group, no companion out), with your taunt up the whole time and without dying. Nothing runs until you press [B]Start qualification test[/B], and the encounter log must be on.
 [*]Pass and you get a [B]Qualification Card[/B] to screenshot and paste in Discord: [B]Basic[/B], [B]Advanced[/B] (3 of your buffs and debuffs up 50% or more of the time they could be up) or [B]Expert[/B] (5 of them up 80% or more). Only effects you put up count (debuffs on the boss, and buffs your skills or sets give the group; buffs for you alone don't), and when a worn set says an effect can happen only once every so many seconds, it is judged against the most it can be up.
+[*][B]Page 2: Tank stats.[/B] What another tank needs to judge your setup or copy it, from the test itself: damage taken, hits blocked, healing in, shields, taunts cast, biggest hit and stuns; your defense stats (average while the clock ran, and the most); your taunt uptime with each taunt skill's share, and every buff and debuff of yours; skills on both bars with casts and time on each bar; gear with sets, traits and enchants; your slotted champion stars, class, race, attributes, mundus, food and potion. One [B]Copy for Discord[/B] button makes a single Discord post that sums it all up, gear with weight, traits and enchants included.
 [*]Anyone with Tank Tools can check a card: [FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT]. The code catches an edited card; the encounter log of that fight is the real proof.
 [/LIST]
 
@@ -106,7 +108,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Missed blocks[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*]Counts the big hits you took without blocking, with the damage of the last one, red for 2 seconds after each miss. Hover it for the last 5.
+[*]A Battle Box line that counts the big hits you took without blocking, with the damage of the last one, red for 2 seconds after each miss. Hover it for the last 5.
 [*]You pick what counts as big, as a % of your max health. No list of boss attacks to keep up.
 [*]A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a [B]late block[/B]. The hit that kills you always counts.
 [/LIST]
