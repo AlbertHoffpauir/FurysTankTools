@@ -39,13 +39,38 @@ local ADV_N, ADV_PCT = 3, 0.5
 local EXP_N, EXP_PCT = 5, 0.8
 local TAUNT = { [38254] = true, [38541] = true }
 local TIERS = { "Basic", "Advanced", "Expert" }
-local KEEP_CARDS = 10
+local KEEP_CARDS = 10            -- newest cards you did not keep
+local KEEP_MAX = 5               -- 2026.12.10.08 (Albert): cards you keep; new passes never push them out
 local ART = "FurysTankTools/Art/"
 
 local T                          -- TT.Theme, set at first use
 local run                        -- the test in progress (nil when none)
 
 local function SV() return TT.SV() end
+
+-- 2026.12.10.08: kept cards (card.keep) always stay; of the rest, the KEEP_CARDS newest stay.
+-- The list is newest first.
+function Q.TrimCards(cards)
+    local loose = 0
+    for i = 1, #cards do
+        if not cards[i].keep then loose = loose + 1 end
+    end
+    for i = #cards, 1, -1 do
+        if loose <= KEEP_CARDS then break end
+        if not cards[i].keep then
+            table.remove(cards, i)
+            loose = loose - 1
+        end
+    end
+end
+
+local function KeptCount()
+    local n = 0
+    for _, card in ipairs(SV().qualifyCards or {}) do
+        if card.keep then n = n + 1 end
+    end
+    return n
+end
 local function Say(text) TT.Msg(text) end
 
 local function Clock(ms)
@@ -347,7 +372,7 @@ local function Tick()
         run.lastSeen = now
         run.sets, run.limits, run.group = WornSets()
         Q.StatsBegin(now)   -- 2026.12.10.01: page 2 of the card
-        T.Alert("Qualification test: the clock is running", "info", 3000, run.boss)
+        T.Alert("Qualification test: the clock is running", "info", 3000, run.boss, true)
         Say("The clock started on " .. run.boss .. ". Hold it for 10:00 with your taunt up and don't die.")
         return
     end
@@ -441,7 +466,7 @@ end
 Fail = function(why)
     Stop()
     Say("Qualification test failed: " .. why)
-    T.Alert("Qualification test failed", "bad", 5000, why)
+    T.Alert("Qualification test failed", "bad", 5000, why, true)
     RefreshTest("Failed: " .. why)
     if test then Show(test.win) end
 end
@@ -483,9 +508,9 @@ Pass = function(now)
     card.code = MakeCode(card)
     sv.qualifyCards = sv.qualifyCards or {}
     table.insert(sv.qualifyCards, 1, card)
-    while #sv.qualifyCards > KEEP_CARDS do table.remove(sv.qualifyCards) end
+    Q.TrimCards(sv.qualifyCards)
     Say(string.format("Qualification test passed: %s. The test is done, you can stop fighting (/ftank card opens the card again).", TIERS[tier]))
-    T.Alert("Qualification test passed: " .. TIERS[tier], "good", 6000, "The test is done, you can stop fighting.")
+    T.Alert("Qualification test passed: " .. TIERS[tier], "good", 6000, "The test is done, you can stop fighting.", true)
     RefreshTest("Passed: " .. TIERS[tier] .. ". Your card is saved (/ftank card).")
     -- 2026.12.10.06 (Albert): the card opens at the pass itself, not when combat ends, so you
     -- know the test is done and you can quit.
@@ -690,8 +715,8 @@ local function BuildTest()
     end, "Starts the test. Only after this does Tank Tools watch your taunt, your health and your buffs for the test. Press again to stop.", "main")
     test.start:SetDimensions(250, 32)
     test.start:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 24, -20)
-    test.card = T.Button(NAME .. "TestCard", win, "Show my last card", function() Q.ShowLastCard() end,
-        "Opens your last Qualification Card (also /ftank card).")
+    test.card = T.Button(NAME .. "TestCard", win, "My cards", function() Q.ShowCards() end,
+        "The list of your Qualification Cards: the ones you keep, then your newest. Click one to open it. (also /ftank cards)")
     test.card:SetDimensions(190, 32)
     test.card:SetAnchor(LEFT, test.start, RIGHT, 12, 0)
 end
@@ -790,6 +815,22 @@ local function BuildCard()
         "Page 2: your tank stats from this test: defense, fight numbers, taunt and other uptimes, skills, gear, champion stars.")
     c.tab2:SetDimensions(90, 28)
     c.tab2:SetAnchor(LEFT, c.tab1, RIGHT, 6, 0)
+    -- 2026.12.10.08 (Albert): keep your best cards, and open any of them.
+    c.list = T.Button(NAME .. "CardList", win, "My cards", function() Q.ShowCards() end,
+        "The list of your Qualification Cards: the ones you keep, then your newest. Click one to open it. (also /ftank cards)")
+    c.list:SetDimensions(186, 28)
+    c.list:SetAnchor(TOPLEFT, c.tab1, BOTTOMLEFT, 0, 6)
+    c.keep = T.Button(NAME .. "CardKeep", win, "Keep this card", function() Q.ToggleKeep(c.card) end)
+    c.keep:SetDimensions(186, 28)
+    c.keep:SetAnchor(TOPLEFT, c.list, BOTTOMLEFT, 0, 6)
+    T.Tip(c.keep, function()
+        local card = c.card
+        if card and card.keep then return "Kept: new passes never push this card out. Press to stop keeping it." end
+        if KeptCount() >= KEEP_MAX then
+            return string.format("You keep %d cards already, the most. Open My cards and stop keeping one first.", KEEP_MAX)
+        end
+        return string.format("Keeps this card: new passes never push it out. You can keep %d. Your %d newest cards stay anyway.", KEEP_MAX, KEEP_CARDS)
+    end)
 
     -- Crest with the tier's diamonds on the shield.
     c.crest = Tex(NAME .. "CardCrest", win, "QualifyCrest.dds", 190, 190)
@@ -1047,8 +1088,34 @@ ShowCard = function(card)
     c.checks:SetText("Veteran  ·  Solo, no companion  ·  Encounter log on")
     -- Cards from before 2026.12.10.01 have no page 2.
     c.tab2:SetEnabled(card.stats ~= nil)
+    Q.RefreshKeep()
     Q.HideStats()
     Show(c.win)
+end
+
+-- 2026.12.10.08: the card's Keep button.
+function Q.RefreshKeep()
+    if not cardWin or not cardWin.card then return end
+    local card = cardWin.card
+    local n = KeptCount()
+    if card.keep then
+        cardWin.keep:SetText(string.format("Kept  (%d of %d)", n, KEEP_MAX))
+        cardWin.keep:SetEnabled(true)
+    else
+        cardWin.keep:SetText("Keep this card")
+        cardWin.keep:SetEnabled(n < KEEP_MAX)
+    end
+end
+
+function Q.ToggleKeep(card)
+    if not card then return end
+    if card.keep then
+        card.keep = nil   -- trimmed at the next pass, not now (it may be the card on screen)
+    elseif KeptCount() < KEEP_MAX then
+        card.keep = true
+    end
+    Q.RefreshKeep()
+    Q.RefreshCards()
 end
 
 -- 2026.12.10.01: turn the page. The new page opens where the old one was.
@@ -1069,6 +1136,145 @@ function Q.ShowPage(page)
             end
         end
     end
+end
+
+------------------------------------------------------------------------------
+-- My cards (2026.12.10.08, Albert): the cards you keep, then your newest. Click one to open it.
+------------------------------------------------------------------------------
+local listWin
+local LW = 640
+local LROW = 30
+local LCOLS = { { x = 20, w = 26 }, { x = 50, w = 110 }, { x = 160, w = 100 }, { x = 262, w = 70 },
+                { x = 334, w = 120 }, { x = 456, w = 170 } }
+
+local function BuildList()
+    if listWin then return end
+    local win = NewWindow(NAME .. "List", LW, 200)
+    local bg = WINDOW_MANAGER:CreateControl(NAME .. "ListBg", win, CT_BACKDROP)
+    bg:SetAnchorFill(win)
+    local title = Label(NAME .. "ListTitle", win, T.FONT_TITLE, T.TEXT)
+    title:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 12)
+    title:SetText("My Qualification Cards")
+    local close = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "ListClose", win, "ZO_CloseButton")
+    close:SetAnchor(TOPRIGHT, win, TOPRIGHT, -12, 12)
+    close:SetHandler("OnClicked", function() Hide(win) end)
+    T.CloseTip(close)
+    T.Window(win)
+    local hint = Label(NAME .. "ListHint", win, T.FONT_SMALL, T.SUB)
+    hint:SetDimensions(LW - 40, 0)
+    hint:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 60)
+    hint:SetText(string.format("Click a card to open it. * = kept: new passes never push it out (up to %d). Your %d newest cards stay too.", KEEP_MAX, KEEP_CARDS))
+    listWin = { win = win, hint = hint, rows = {}, heads = {} }
+end
+
+local function ListHead(index)
+    local head = listWin.heads[index]
+    if not head then
+        head = Label(NAME .. "ListHead" .. index, listWin.win, T.FONT_HEADER, T.BLUE)
+        listWin.heads[index] = head
+    end
+    return head
+end
+
+local function ListRow(index)
+    local row = listWin.rows[index]
+    if row then return row end
+    local win = listWin.win
+    local ctl = WINDOW_MANAGER:CreateControl(NAME .. "ListRow" .. index, win, CT_CONTROL)
+    ctl:SetDimensions(LW - 40, LROW)
+    ctl:SetMouseEnabled(true)
+    local hover = T.Rect(NAME .. "ListRowHover" .. index, ctl, T.SUB, DL_BACKGROUND, 5)
+    hover:SetAnchorFill(ctl)
+    hover:SetAlpha(0.12)
+    hover:SetHidden(true)
+    row = { ctl = ctl, cells = {} }
+    for i, col in ipairs(LCOLS) do
+        local cell = Label(NAME .. "ListRow" .. index .. "C" .. i, ctl, T.FONT_BODY, T.TEXT)
+        cell:SetDimensions(col.w, LROW)
+        cell:SetVerticalAlignment(TEXT_ALIGN_CENTER)
+        cell:SetAnchor(TOPLEFT, ctl, TOPLEFT, col.x - 20, 0)
+        row.cells[i] = cell
+    end
+    T.Tip(ctl, "Opens this card.")
+    ctl:SetHandler("OnMouseEnter", function() hover:SetHidden(false) end, "FurysTankToolsHover")
+    ctl:SetHandler("OnMouseExit", function() hover:SetHidden(true) end, "FurysTankToolsHover")
+    ctl:SetHandler("OnMouseUp", function(_, button, upInside)
+        if upInside and button == MOUSE_BUTTON_INDEX_LEFT and row.card then
+            Hide(listWin.win)
+            ShowCard(row.card)
+        end
+    end)
+    listWin.rows[index] = row
+    return row
+end
+
+local function FillRow(row, card)
+    row.card = card
+    local need = card.need or ADV_PCT
+    local values = {
+        card.keep and "*" or "",
+        string.format("No. %04d", card.number or 0),
+        TIERS[card.tier] or "",
+        TauntText(card.permille or 0),
+        string.format("%d at %d%%", card.count or 0, math.floor(need * 100 + 0.5)),
+        T.DateTime(card.time),
+    }
+    for i, cell in ipairs(row.cells) do
+        cell:SetText(values[i])
+        cell:SetColor(((i == 1 and card.keep) and T.WARN or T.TEXT):UnpackRGBA())
+    end
+end
+
+function Q.RefreshCards()
+    if not listWin or listWin.win:IsHidden() then return end
+    local cards = SV().qualifyCards or {}
+    local kept, recent = {}, {}
+    for _, card in ipairs(cards) do
+        if card.keep then kept[#kept + 1] = card else recent[#recent + 1] = card end
+    end
+    for _, row in ipairs(listWin.rows) do row.ctl:SetHidden(true) row.card = nil end
+    for _, head in ipairs(listWin.heads) do head:SetHidden(true) end
+    local y = 60 + listWin.hint:GetTextHeight() + 12
+    local rowIndex, headIndex = 0, 0
+    local function Group(title, list)
+        if #list == 0 then return end
+        headIndex = headIndex + 1
+        local head = ListHead(headIndex)
+        head:ClearAnchors()
+        head:SetAnchor(TOPLEFT, listWin.win, TOPLEFT, 20, y)
+        head:SetText(title)
+        head:SetHidden(false)
+        y = y + 32
+        for _, card in ipairs(list) do
+            rowIndex = rowIndex + 1
+            local row = ListRow(rowIndex)
+            row.ctl:ClearAnchors()
+            row.ctl:SetAnchor(TOPLEFT, listWin.win, TOPLEFT, 20, y)
+            row.ctl:SetHidden(false)
+            FillRow(row, card)
+            y = y + LROW
+        end
+        y = y + 8
+    end
+    Group(string.format("Kept  ·  %d of %d", #kept, KEEP_MAX), kept)
+    Group("Newest", recent)
+    if #cards == 0 then
+        headIndex = headIndex + 1
+        local head = ListHead(headIndex)
+        head:ClearAnchors()
+        head:SetAnchor(TOPLEFT, listWin.win, TOPLEFT, 20, y)
+        head:SetText("No cards yet. /ftank test opens the test.")
+        head:SetHidden(false)
+        y = y + 32
+    end
+    listWin.win:SetDimensions(LW, y + 20)
+end
+
+function Q.ShowCards()
+    T = TT.Theme
+    BuildList()
+    Show(listWin.win)
+    Q.RefreshCards()
 end
 
 function Q.ShowLastCard()

@@ -16,7 +16,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "2026.12.10.07"
+TT.version = "2026.12.11.03"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -372,7 +372,7 @@ local START_SECTIONS = {
           "\"Only track fights when my role is Tank\": fights are tracked only while the role you picked in the group finder is Tank, so fights you play as damage or healer don't replace your last tank fight on the page and in the Battle Box.",
           "Fight details (with \"Track fights for the page\" on), under Your last fight: a graph of your health, stamina, magicka, the boss's health and the damage you took; your hits split into normal, critical, blocked, over time and shielded; damage by attack (how many of each you blocked) and by enemy; the big hits; your deaths and the last hit before each; who healed you; stamina and magicka spent and got back; taunts a minute and the skills you cast; how often you were stunned or knocked down and broke free, and the synergies you took; whether the boss died or it was a wipe; your sets' own effects (read from your gear) on the boss, on you and on your group; and the Major and Minor buffs on your group.",
           "Name gives a saved fight a name. Post puts a short summary in your chat box (group chat in a group); nothing is sent until you press Enter.",
-          "Saving fights: under Your last fight, Save keeps the fight for good (up to 50; they stay until you delete them). Older and Newer step through your fights; each shows the boss, zone, date and every number of that fight. Delete removes one (it asks first).",
+          "Saving fights: under Your last fight, Save keeps the fight for good (up to 50; they stay until you delete them). The Fight drop-down picks which fight to look at; each shows the boss, zone, date and every number of that fight. Delete removes one (it asks first).",
           "With \"Hold my last boss fight\" on, your last boss fight is held for you until the next boss fight takes its place. With \"Keep my last fights\" on, your last few fights (boss fights only, or all) are kept too, the oldest dropping off. Save keeps any of them for good.",
           "Compare gear: \"Save for compare\" keeps your numbers; change gear and the page shows what got better (green) or worse (red).",
       } },
@@ -380,11 +380,12 @@ local START_SECTIONS = {
       lines = {
           "A tank test you can show off: hold the boss in veteran Asylum Sanctorium for 10 minutes, alone (no group, no companion out), with your taunt up the whole time and without dying. Type /ftank test. Nothing is recorded until you press Start qualification test, and the encounter log must be on (the window has a button for it).",
           "Pass and you get a Qualification Card: Basic, or Advanced with 3 of your buffs and debuffs up 50% or more of the time they could be up, or Expert with 5 of them up 80% or more. Only effects you put up count: Major and Minor debuffs, Crusher and Off Balance on the boss, your sets' debuffs on the boss, and buffs on you that your skills or sets give the whole group (like Major Resolve from Expansive Frost Cloak). Buffs that are for you alone don't count. When a worn set says an effect can happen only once every so many seconds, it is judged against the most it can be up: Stonehulk Domination's Major Vulnerability (12 seconds, once every 15) can be up 80% of the time, so 80% of that is enough.",
-          "Take a screenshot of the card, and use Copy text to paste it in Discord. Anyone with Tank Tools can check a card with /ftank verify CODE @account. The code catches an edited card; the encounter log of the fight is the real proof, so keep it until nobody doubts the card.",
+          "Keep your best cards: press Keep this card on a card (up to 5). New passes never push a kept card out, and your 10 newest cards stay too. My cards (on the card, in the test window, or /ftank cards) lists them all; click one to open it.",
+          "Take a screenshot of the card, and use Copy for Discord to paste it in Discord. Anyone with Tank Tools can check a card with /ftank verify CODE @account. The code catches an edited card; the encounter log of the fight is the real proof, so keep it until nobody doubts the card.",
       } },
     { title = "9. Commands and keys",
       lines = {
-          "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank test opens the Qualification test, /ftank card your last card, /ftank verify CODE @account checks someone's card. /ftank move unlocks or locks the icon and the meter. /ftank close puts the meter and the Battle Box away after a fight. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
+          "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank test opens the Qualification test, /ftank card your last card, /ftank cards the list of your cards, /ftank verify CODE @account checks someone's card. /ftank move unlocks or locks the icon and the meter. /ftank close puts the meter and the Battle Box away after a fight. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
           "Under Controls > Keybindings > Fury's Tank Tools you can give the tank page, this page, Move and putting the boxes away after a fight their own keys.",
       } },
 }
@@ -435,6 +436,7 @@ local function Help()
     Say("/ftank settings  open the settings")
     Say("/ftank test  the Qualification test (vAS, solo, 10 minutes)")
     Say("/ftank card  your last Qualification Card")
+    Say("/ftank cards  the list of your Qualification Cards (keep your best ones)")
     Say("/ftank verify CODE @account  check someone's Qualification Card")
     Say("/ftank move  unlock or lock the crosshair icon, the meter and the taunt list")
     Say("/ftank close  put the meter and the Battle Box away after a fight (when they stay up after fights)")
@@ -470,6 +472,8 @@ local function Slash(args)
         TT.Qualify.ShowTest()
     elseif cmd == "card" then
         TT.Qualify.ShowLastCard()
+    elseif cmd == "cards" then
+        TT.Qualify.ShowCards()
     elseif cmd == "move" then
         TT.ToggleMove()
     elseif cmd == "close" then

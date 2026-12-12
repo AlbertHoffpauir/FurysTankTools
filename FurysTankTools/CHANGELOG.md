@@ -1,5 +1,19 @@
 # Fury's Tank Tools changelog
 
+## 2026.12.11.03
+- **Qualification test pop-ups keep their look in combat:** the clock is running, passed and failed still show mid-fight with the screen tint, as before. **Needs LibFury 2026.12.11.05.**
+
+## 2026.12.11.02
+- **Chat messages** (new box in Tank Tools settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All. Tank Tools only prints answers to what you did (the Qualification test result, moving the icons, the debug lines you turn on), so they keep showing.
+- **Needs LibFury 2026.12.11.04.**
+
+## 2026.12.11.01
+- **Fight drop-down:** on the tank page, a **Fight** drop-down takes the place of the Older and Newer buttons: pick your last fight (live), your held boss fight, a saved fight or a recent fight straight from the list, with the time of each. The fight shown has a ticked box.
+- **Needs LibFury 2026.12.11.01.**
+
+## 2026.12.10.08
+- **Keep your best Qualification Cards:** a card has a Keep this card button (up to 5 kept). New passes never push a kept card out, and your 10 newest cards stay too. My cards (on the card, in the test window, in the settings, or /ftank cards) lists your kept cards, then your newest; click one to open it with both pages and Copy for Discord. /ftank card still opens your newest card.
+
 ## 2026.12.10.07
 - **Missed blocks left the Tank meter:** the Tank meter now shows only live numbers about you (resists, health, block, mitigation, regen). Missed blocks is a fight number, so it lives in the Battle Box ("Missed blocks in the Battle Box") and on the tank page. If you had it on the meter, the Battle Box line is turned on for you once.
 

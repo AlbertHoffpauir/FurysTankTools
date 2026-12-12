@@ -317,13 +317,13 @@ function TT.InitSettings()
 
         Box("Qualification test", "A 10-minute solo tank test in veteran Asylum Sanctorium, and a card to show for it.", {
             { { type = "description",
-                text = "Hold the boss in veteran Asylum Sanctorium for 10 minutes, alone, with your taunt up the whole time and without dying, and get a Qualification Card (Basic, Advanced or Expert) to screenshot and paste in Discord. Nothing runs until you press Start qualification test in its window. Also /ftank test; /ftank card shows your last card; /ftank verify CODE @account checks someone's card." },
+                text = "Hold the boss in veteran Asylum Sanctorium for 10 minutes, alone, with your taunt up the whole time and without dying, and get a Qualification Card (Basic, Advanced or Expert) to screenshot and paste in Discord. Nothing runs until you press Start qualification test in its window. Also /ftank test; /ftank card shows your last card, /ftank cards the list of your cards; /ftank verify CODE @account checks someone's card." },
               { type = "button", name = "Open the test",
                 tooltip = "Opens the Qualification test window: what it checks before you start, the rules, and the Start button.\n(also /ftank test)",
                 func = function() TT.Qualify.ShowTest() end, width = "half" },
-              { type = "button", name = "Show my last card",
-                tooltip = "Opens your last Qualification Card.\n(also /ftank card)",
-                func = function() TT.Qualify.ShowLastCard() end, width = "half" } },
+              { type = "button", name = "My cards",
+                tooltip = "The list of your Qualification Cards: the ones you keep, then your newest. Click one to open it.\n(also /ftank cards)",
+                func = function() TT.Qualify.ShowCards() end, width = "half" } },
         }),
 
         Box("Missed blocks", "What counts as a big hit for the missed-blocks line in the Battle Box.", {
@@ -354,7 +354,7 @@ function TT.InitSettings()
               { type = "description",
                 text = "Saving a fight is by hand: the Save button under Your last fight on the tank page. These keep some fights for you on their own:" },
               Switch("holdBoss", "Hold my last boss fight",
-                "Your last boss fight (one with a boss health bar) is held for you to look at later; the next boss fight takes its place. Find it on the tank page with Older. Starts turned off.", nil, false),
+                "Your last boss fight (one with a boss health bar) is held for you to look at later; the next boss fight takes its place. Find it on the tank page in the Fight drop-down. Starts turned off.", nil, false),
               Switch("autoOn", "Keep my last fights",
                 "Also keeps your last few fights (how many and which below); the oldest drops off when a new one comes in. Save on the tank page keeps one for good. Starts turned off.", nil, false),
               { type = "dropdown", name = "Which fights",
@@ -372,6 +372,7 @@ function TT.InitSettings()
                 func = function() TT.DeleteAllFights() end, width = "half" } },
         }, "fightOn"),
     }
+    for _, o in ipairs(TT.Theme.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
     options = TT.Theme.Boxes(options)   -- 1.0.18: sorts the boxes A to Z
     TT.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysTankTools_Settings", options)
