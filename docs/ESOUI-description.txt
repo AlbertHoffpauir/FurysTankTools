@@ -20,8 +20,8 @@ You don't need to read this whole page to get going. On a new install, the Start
 [LIST]
 [*]The switches in the guide are the real ones. What you set there is set.
 [*]Nothing turns on by itself. A few switches are tagged (suggested) as a good first setup, but each one is your own click.
-[*]The steps: the crosshair warning, the taunt list, the tank meter (with a Move them switch to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
-[*]The last step lists what you turned on and links the video tutorial. Move them turns itself off when the guide closes.
+[*]The steps: the crosshair warning, the taunt list, the tank meter (with a Move my windows button to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
+[*]The last step lists what you turned on and links the video tutorial. Move my windows locks everything again when you click Done or press Esc.
 [*]Already using it? Click [B]Start here[/B] on the tank page, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
 [/LIST][/QUOTE]
 [LIST]
@@ -42,7 +42,7 @@ You don't need to read this whole page to get going. On a new install, the Start
 [LIST=1]
 [*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat. The first time, a short [B]Start here[/B] guide opens with the tank page and walks you through the first setup, one step at a time, with the real switches in it. [FONT="Courier New"][B]/ftank start[/B][/FONT] brings it back.
 [*]Click the gear at its top right and turn on what you want.
-[*]Turn on [B]Move them[/B], drag the pieces where you like, and turn it off again.
+[*]Click [B]Move my windows[/B], drag the pieces where you like, then click Done or press Esc. The windows of your other Fury addons unlock with them, so you can place everything against each other.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Qualification test[/B][/COLOR][/FONT][/SIZE]
@@ -148,7 +148,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*][FONT="Courier New"][B]/ftank start[/B][/FONT] the Start here guide: the first setup, one step at a time
 [*][FONT="Courier New"][B]/ftank guide[/B][/FONT] open or close the page on what each feature does
 [*][FONT="Courier New"][B]/ftank settings[/B][/FONT] the settings page
-[*][FONT="Courier New"][B]/ftank move[/B][/FONT] unlock or lock the pieces on screen
+[*][FONT="Courier New"][B]/ftank move[/B][/FONT] place the pieces on screen (Done or Esc locks them)
 [*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the Battle Box away after a fight
 [*][FONT="Courier New"][B]/ftank help[/B][/FONT] all commands
 [*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses /ftank

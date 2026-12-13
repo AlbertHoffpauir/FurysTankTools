@@ -81,11 +81,6 @@ local function Add(group, list)
     return group
 end
 
-local function GetMoving() return TT.SV().moving end
-local function SetMoving(value)
-    if TT.SV().moving ~= value then TT.ToggleMove() end
-end
-
 local function GetShape() return TT.SV().crossShape end
 local function SetShape(value)
     TT.SV().crossShape = value
@@ -167,7 +162,7 @@ function TT.InitSettings()
     local miniShows = { heading = "What it shows",
         tip = "The Battle Box itself and the lines it shows." }
     Add(miniShows, { Switch("miniOn", "Show the Battle Box",
-        "A small box of its own with live numbers about the fight: fight time, taunt uptime, block uptime, average health/stamina/magicka, damage taken and healing in (total and per second), shielded, hits blocked and the biggest hit. It starts over each fight. Place it with Tank Tools settings > Place on screen > Move them. Starts turned off.", TT.RefreshMiniAll) })
+        "A small box of its own with live numbers about the fight: fight time, taunt uptime, block uptime, average health/stamina/magicka, damage taken and healing in (total and per second), shielded, hits blocked and the biggest hit. It starts over each fight. Place it with Tank Tools settings > Place on screen > Move my windows. Starts turned off.", TT.RefreshMiniAll) })
     Add(miniShows, MiniLines(false))
     Add(miniShows, { Switch("miniMissed", "Missed blocks in the Battle Box",
         "Adds the missed-blocks line to the Battle Box: the big hits you took without blocking in this fight. What counts as big is set in Tank Tools settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMini() end) })
@@ -228,10 +223,10 @@ function TT.InitSettings()
         }, "crossOn"),
 
         Box("Place on screen", "Move the crosshair icon, the meter, the Battle Box and the taunt list.", {
-            { { type = "checkbox", name = "Move them",
-              tooltip = "Shows the crosshair icon, the meter, the Battle Box and the taunt list all the time so you can drag them with the mouse (press the mouse-cursor key in game, or close the settings first). Turn it off to lock them. Also /ftank move. Always locked again after a reload.",
-              getFunc = GetMoving, setFunc = SetMoving, default = false },
-            { type = "button", name = "Reset places",
+            { { type = "button", name = "Move my windows", width = "half",
+              tooltip = "Closes the settings and shows the crosshair icon, the meter, the Battle Box and the taunt list, unlocked, so you can drag them where you want them. Windows of your other Fury addons unlock with them. Click Done or press Esc when you are done: they lock where they are and these settings open again. Also /ftank move.",
+              func = function() TT.StartMoving(TT.OpenSettings) end },
+            { type = "button", name = "Reset places", width = "half",
               tooltip = "Puts the crosshair icon, the meter, the Battle Box and the taunt list back where they first were.",
               func = TT.ResetPlaces } },
         }),

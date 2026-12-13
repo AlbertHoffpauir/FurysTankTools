@@ -16,8 +16,8 @@ Requires: LibAddonMenu-2.0. In Minion, search for LibAddonMenu-2.0 (Minion 3 doe
 
 - The switches in the guide are the real ones. What you set there is set.
 - Nothing turns on by itself. A few switches are tagged (suggested) as a good first setup, but each one is your own click.
-- The steps: the crosshair warning, the taunt list, the tank meter (with a Move them switch to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
-- The last step lists what you turned on and links the video tutorial. Move them turns itself off when the guide closes.
+- The steps: the crosshair warning, the taunt list, the tank meter (with a Move my windows button to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
+- The last step lists what you turned on and links the video tutorial. Move my windows locks everything again when you click Done or press Esc.
 - Already using it? Click **Start here** on the tank page, or type `/ftank start`.
 
 Tools for tanks. Everything starts turned off.

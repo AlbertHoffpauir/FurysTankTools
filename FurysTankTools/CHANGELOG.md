@@ -1,5 +1,12 @@
 # Fury's Tank Tools changelog
 
+## 2026.12.12.02
+- **Fixed: Done on Move my windows did nothing** (you stayed on the move screen). Done, or /ftank move a second time, now ends it at once. **Needs LibFury 2026.12.12.06.**
+
+## 2026.12.12.01
+- **Move my windows, together with your other Fury addons:** the Move them switch became a **Move my windows** button (Tank Tools settings > Place on screen, the Start here guide, /ftank move or its key). It puts the settings away, unlocks the crosshair icon, the meter, the Battle Box and the taunt list, and unlocks the windows of your other Fury addons with them, so you can place everything against each other. Click Done or press Esc: everything locks where it is and the settings open again. Before, you had to close the settings yourself to see what you were moving.
+- **Needs LibFury 2026.12.12.03.**
+
 ## 2026.12.11.03
 - **Qualification test pop-ups keep their look in combat:** the clock is running, passed and failed still show mid-fight with the screen tint, as before. **Needs LibFury 2026.12.11.05.**
 
