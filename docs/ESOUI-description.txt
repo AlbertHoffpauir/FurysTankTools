@@ -33,7 +33,7 @@ You don't need to read this whole page to get going. On a new install, the Start
 [B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details and the set cooldowns of the Qualification test and the mundus line on page 2 of its card read English names, so they need the English game client.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.11.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram, to name your food on page 2 of the Qualification Card. In Minion, search for LibFoodDrinkBuff.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.

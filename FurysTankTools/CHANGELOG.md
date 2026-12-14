@@ -1,5 +1,9 @@
 # Fury's Tank Tools changelog
 
+## 2026.12.13.01
+- **Review fixes (ESOUI addon check):** the addon icon is now a compressed texture (4 KB instead of 16 KB; it looks the same), and so are the Qualification Card pictures (about a quarter of the size; they look the same). Nothing changes in what the addon does.
+- **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.
+
 ## 2026.12.12.02
 - **Fixed: Done on Move my windows did nothing** (you stayed on the move screen). Done, or /ftank move a second time, now ends it at once. **Needs LibFury 2026.12.12.06.**
 

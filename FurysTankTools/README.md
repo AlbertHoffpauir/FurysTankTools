@@ -6,7 +6,7 @@ This addon's code was written with the assistance of an AI coding assistant (Cla
 
 Requires: LibAddonMenu-2.0. In Minion, search for LibAddonMenu-2.0 (Minion 3 does not install libraries for you).
 
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.11.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 **Also requires:** [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram, to name your food on page 2 of the Qualification Card. In Minion, search for LibFoodDrinkBuff.
 
