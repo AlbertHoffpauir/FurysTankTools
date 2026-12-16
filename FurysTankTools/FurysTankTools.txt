@@ -1,8 +1,8 @@
-## Title: |cA08CFFFury's Tank Tools|r |c8A86B0v2026.12.13.01|r
+## Title: |cA08CFFFury's Tank Tools|r |c8A86B0v2026.12.15.01|r
 ## Description: Tools for tanks: taunt warning and taunt list, a tank meter and Battle Box, a tank page with your mitigation and the caps, fight details with taunt drops and saved fights, and a Qualification test. Everything starts turned off.
 ## Author: Furyous
-## Version: 2026.12.13.01
-## AddOnVersion: 2026121301
+## Version: 2026.12.15.01
+## AddOnVersion: 2026121501
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysTankTools_SV
 ## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026121208 LibFoodDrinkBuff>=19

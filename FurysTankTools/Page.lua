@@ -169,7 +169,6 @@ end
 
 -- How many stages your points have reached: the star's jump points (0, 10, 20 ...) you passed.
 local function Stages(id, points)
-    if type(GetChampionSkillJumpPoints) ~= "function" then return 0, "" end
     local jumps = { GetChampionSkillJumpPoints(id) }
     local stages = 0
     for _, jump in ipairs(jumps) do
@@ -195,7 +194,7 @@ local function ReadChampion()
             if star and points > 0 then
                 -- The second number is the points to show the bonus for: your points (0 gives "0%").
                 local text = GetChampionSkillCurrentBonusText(id, points)
-                local description = type(GetChampionSkillDescription) == "function" and GetChampionSkillDescription(id) or ""
+                local description = GetChampionSkillDescription(id)
                 local slottable = CanChampionSkillTypeBeSlotted(GetChampionSkillType(id))
                 local entry = { name = name, kind = star.kind, points = points, text = text, description = description,
                                 slottable = slottable, slotted = slotted[id] == true, value = LastPercent(text), source = "game bonus text",
