@@ -2,12 +2,12 @@
 
 [COLOR="#A08CFF"][B]Credits[/B][/COLOR]
 [LIST]
-[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, page 2 of the Qualification Card, and counting roll dodges from your stamina the way its LibCombat does). Fury's Tank Tools is written from scratch: no code, art or data was copied from them.[/COLOR]
+[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, page 2 of the Qualification Card, and counting roll dodges from your stamina the way its LibCombat does), [URL="https://www.esoui.com/downloads/info2778-HyperTankingTools.html"][B]Hyper Tanking Tools[/B][/URL] by Hyperioxes (the Timers box: debuff timers on the boss, Off Balance with its immunity, and proc set cooldowns), and [URL="https://www.esoui.com/downloads/info2393-TankHelper.html"][B]TankHelper[/B][/URL] by Bleifish (the big combat warning). Fury's Tank Tools is written from scratch: no code, art or data was copied from them.[/COLOR]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL][/SIZE][/CENTER]
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Tank Tools[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Hold your taunts, watch your resists, see every fight. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
@@ -30,7 +30,7 @@ You don't need to read this whole page to get going. On a new install, the Start
 [*][COLOR="#A08CFF"][B]Checked against the logs.[/B][/COLOR]  The fight numbers were compared, fight by fight, with ESO Logs and the game's own encounter log until they matched.
 [*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
 [/LIST]
-[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details and the set cooldowns of the Qualification test and the mundus line on page 2 of its card read English names, so they need the English game client.
+[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details, the set cooldowns of the Timers box and the set cooldowns of the Qualification test and the mundus line on page 2 of its card read English names, so they need the English game client.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
@@ -96,6 +96,21 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]Turn each line on or off, show it only in combat (or only in boss fights) or only while your group role is Tank, and pick its size.
 [/LIST]
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Timers box[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][B]On the boss:[/B] one bar per debuff you put on the boss (Major and Minor debuffs, Crusher, and the debuffs of the sets you wear) with the time left, orange in the last 3 seconds. A debuff you put up earlier in the fight that has dropped shows a red [B]off[/B], so you know to put it back.
+[*][B]Off Balance[/B] and its immunity share one bar: violet while it is up, grey while the boss is immune.
+[*][B]Your sets:[/B] one row per proc set you wear, [B]ready[/B] in green or the seconds until it can proc again (from the set's own text, or learned from two procs).
+[*]Show it only in combat (the starting choice) or only while your group role is Tank, pick its size, and place it with Move my windows.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Combat warning[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*]A big [B]Block[/B], [B]Dodge[/B] or [B]Interrupt[/B] word on screen whenever the game gives that combat tip, in place of the game's own small tip.
+[*]Pick its size, its place, its sound and how many times the sound plays. Test shows it.
+[*]Needs the game's Active Combat Tips setting on (Settings > Combat; Always is best). The game sends no tips with it off.
+[/LIST]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]After a fight[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
@@ -128,6 +143,7 @@ Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last 
 [*]When your taunt drops (it runs out or is taken), the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt another tank took flashes blue and says [B]Taken[/B] instead. A mob that dies, or a dummy that resets, just leaves the list.
 [*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
 [*][B]No taunt:[/B] when your taunt skill hits a mob you taunted in this fight and no taunt follows, its row flashes orange and says so.
+[*][B]Ready for Update 52 area taunts:[/B] they count like any taunt, and an optional count in the title says how many of your mobs an area taunt would take right now (no taunt or 5 seconds or less left, not immune).
 [*]Optional filter: only bosses and big adds.
 [*]Optional sound when a taunt has 5 seconds left (pick from the game's sounds). Works with the list hidden.
 [/LIST]
@@ -164,6 +180,7 @@ Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the page 
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 [*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
 [*][URL="https://www.esoui.com/downloads/info5115.html"][B]Fury's Quality of Life[/B][/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
+[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"][B]Fury's Armory[/B][/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
 [/LIST]
 All free here on ESOUI and in Minion.
 
@@ -171,4 +188,4 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.
 Source code: [URL="https://github.com/AlbertHoffpauir/FurysTankTools"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL][/SIZE][/CENTER]
