@@ -1,5 +1,8 @@
 # Fury's Tank Tools changelog
 
+## 2026.12.17.03
+- **Keys in Controls:** this addon's keys now sit under one **Fury's Addons** header in Controls > Keybindings, together with the other Fury addons' keys, each named with its addon first (for example "Tank Tools - ..."). Keys you already set stay set.
+
 ## 2026.12.17.02
 - **Ready for Update 52 area taunts:** the taunt list, the fight numbers and the tank page count area taunts (Unstoppable and its morphs, Tormentor) like any taunt. If an area taunt puts a taunt of its own kind on the mobs, Tank Tools learns it the first time you use it and counts it from then on.
 - **New: Count mobs ready for an area taunt** (Tank Tools settings > Taunt list, starts off): the list's title says how many of your mobs an area taunt would take right now, for example "Taunts   4 ready for area taunt": mobs with no taunt or 5 seconds or less left, not taunt immune.

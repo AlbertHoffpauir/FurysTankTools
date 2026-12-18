@@ -18,7 +18,7 @@ local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
 TT.title   = "Fury's Tank Tools"
-TT.version = "2026.12.17.02"
+TT.version = "2026.12.17.03"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -587,10 +587,10 @@ local function OnAddOnLoaded(_, name)
     sv.moving = false
     TT.Theme.AddMover(TT.SetMoving)   -- 2026.12.12.01: joins the shared Move my windows screen
 
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_PAGE", "Open/close the tank page")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_GUIDE", "Open/close What each feature does")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_MOVE", "Move my windows (crosshair icon, meter, Battle Box, taunt list, Timers, combat warning)")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_CLOSE", "Put the meter and Battle Box away after a fight")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_PAGE", "Tank Tools - Open/close the tank page")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_GUIDE", "Tank Tools - Open/close What each feature does")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_MOVE", "Tank Tools - Move my windows (crosshair icon, meter, Battle Box, taunt list, Timers, combat warning)")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSTANKTOOLS_CLOSE", "Tank Tools - Put the meter and Battle Box away after a fight")
 
     TT.InitCrosshair()
     TT.InitMeter()
