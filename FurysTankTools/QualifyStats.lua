@@ -1,4 +1,4 @@
--- Fury's Tank Tools - Qualification Card page 2: Tank stats (2026.12.10.01, .02)
+-- Fury's Tank Toolset - Qualification Card page 2: Tank stats (2026.12.10.01, .02)
 -- The card says you passed. Page 2 says how: what other tanks need to judge your setup or copy it.
 --   Held the boss: damage taken, blocked hits, healing in, shields, taunts cast, biggest hit, stuns
 --   Resources: stamina, magicka and ultimate gained and spent per second
@@ -43,7 +43,8 @@ local function ItemParts(link)
     local enchant = hasEnchant and string.gsub(Plain(header), " Enchantment$", "") or "-"
     -- 2026.12.10.04 (Albert): armor weight too ("" for jewelry and weapons)
     local armor = GetItemLinkArmorType(link)
-    local weight = (armor and armor ~= ARMORTYPE_NONE) and GetString("SI_ARMORTYPE", armor) or ""
+    local weight = ""
+    if armor ~= ARMORTYPE_NONE then weight = GetString("SI_ARMORTYPE", armor) end
     return set, trait, enchant, weight
 end
 
@@ -154,6 +155,13 @@ local HEAL = {
     [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true,
     [ACTION_RESULT_HOT_TICK] = true, [ACTION_RESULT_HOT_TICK_CRITICAL] = true,
 }
+-- 2026.12.17.03 (ESOUI review): one listener per result, filtered by the game.
+local HIT_RESULTS = {
+    ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL,
+    ACTION_RESULT_DAMAGE_SHIELDED,
+    ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
+    ACTION_RESULT_DOT_TICK, ACTION_RESULT_DOT_TICK_CRITICAL,
+}
 local POWERS = { POWERTYPE_STAMINA, POWERTYPE_MAGICKA, POWERTYPE_ULTIMATE }
 local STATS = { "health", "stamina", "magicka", "physical", "spell", "critResist", "block", "blockCost", "regen", "mitigation" }
 
@@ -218,8 +226,12 @@ function Q.StatsBegin(now)
     }
     for _, key in ipairs(STATS) do st.sum[key], st.most[key] = 0, 0 end
     for _, powerType in ipairs(POWERS) do st.power[powerType] = { spent = 0, gained = 0 } end
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_COMBAT_EVENT, OnHitOnYou)
-    EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_COMBAT_EVENT, REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+    for index, result in ipairs(HIT_RESULTS) do
+        local name = NAME .. "Hit" .. index
+        EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnHitOnYou)
+        EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
+            REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+    end
     for _, powerType in ipairs(POWERS) do
         local name = NAME .. "Power" .. powerType
         EVENT_MANAGER:RegisterForEvent(name, EVENT_POWER_UPDATE, OnPower)
@@ -278,7 +290,9 @@ function Q.StatsStop()
     st = nil
     lastCast, lastCastAt = nil, nil
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED)
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_COMBAT_EVENT)
+    for index in ipairs(HIT_RESULTS) do
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "Hit" .. index, EVENT_COMBAT_EVENT)
+    end
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_STUNNED_STATE_CHANGED)
     for _, powerType in ipairs(POWERS) do
         EVENT_MANAGER:UnregisterForEvent(NAME .. "Power" .. powerType, EVENT_POWER_UPDATE)
@@ -618,7 +632,7 @@ local function Post(card, keepEffects, withStars)
     local u = s and s.setup
     local L = {}
     local function add(line) L[#L + 1] = line end
-    add(string.format("## Fury's Tank Tools · Qualification Card · %s", zo_strupper(Q.TierName(card.tier))))
+    add(string.format("## Fury's Tank Toolset · Qualification Card · %s", zo_strupper(Q.TierName(card.tier))))
     local who = string.format("Card No. %04d · %s", card.number, Md(card.account))
     if card.character and card.character ~= "" then who = who .. " · " .. Md(card.character) end
     if u then who = who .. string.format(" · %s %s · CP %s", u.class, u.race, Num(u.cp)) end

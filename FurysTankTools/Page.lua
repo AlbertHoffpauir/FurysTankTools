@@ -1,4 +1,4 @@
--- Fury's Tank Tools - the tank page (/ftank)
+-- Fury's Tank Toolset - the tank page (/ftank)
 -- One window with what your gear gives you right now: how much of each kind of hit you take,
 -- blocking and not blocking, what a 100,000 hit becomes, the caps, effective health, how many
 -- blocks a full bar holds, your defensive buffs, the debuffs on your last target, a summary of
@@ -849,7 +849,7 @@ local function DrawGraph(g, seconds, dd)
         Clock(seconds)))
 end
 
--- 1.0.21: a player by @account or by character, as picked in Tank Tools settings > Tank page and
+-- 1.0.21: a player by @account or by character, as picked in Tank Toolset settings > Tank page and
 -- fights > Show players as (1.0.22: Account is the default). A fight keeps the @account of each
 -- group member it saw. 1.0.22: when a fight has none (fights saved before 1.0.21, or a healer
 -- who left the group before the fight was read), the name is looked up in your group, your
@@ -1143,7 +1143,7 @@ local NAME_DIALOG = "FURYSTANKTOOLS_NAME_FIGHT"
 local function PostText(snap)
     local values = {}
     for _, line in ipairs(snap.lines) do values[line.key] = line.text end
-    local parts = { "Tank Tools:" }
+    local parts = { "Tank Toolset:" }
     local what = snap.title or snap.boss
     if what then parts[#parts + 1] = what end
     if snap.details and snap.details.result then parts[#parts + 1] = "(" .. snap.details.result .. ")" end

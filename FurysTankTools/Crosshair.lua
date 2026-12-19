@@ -1,4 +1,4 @@
--- Fury's Tank Tools - crosshair warning
+-- Fury's Tank Toolset - crosshair warning
 -- An icon shows near the crosshair when the enemy you are looking at is fighting (aggroed on
 -- anyone: you, a healer, a pet) but not taunted (by you or by anyone else). Written from scratch.
 --

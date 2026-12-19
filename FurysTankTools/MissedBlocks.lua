@@ -1,4 +1,4 @@
--- Fury's Tank Tools - missed blocks
+-- Fury's Tank Toolset - missed blocks
 -- Counts the big hits you took without blocking. The game has no "heavy attack" flag, and a list
 -- of boss abilities would need upkeep, so a hit counts as big when the damage you took is more
 -- than a share of your max health picked in the settings. That number is worked out once when a

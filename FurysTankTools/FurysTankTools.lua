@@ -1,4 +1,4 @@
--- Fury's Tank Tools
+-- Fury's Tank Toolset
 -- Tools for tanks, each one a switch on the settings page. Every switch starts turned off, so
 -- the addon does nothing until you pick what you want.
 --
@@ -17,8 +17,8 @@ FurysTankTools = {}
 local TT = FurysTankTools
 
 TT.name    = "FurysTankTools"
-TT.title   = "Fury's Tank Tools"
-TT.version = "2026.12.17.02"
+TT.title   = "Fury's Tank Toolset"
+TT.version = "2026.12.18.02"
 
 -- Everything a new install starts with. Every feature is off.
 local defaults = {
@@ -164,7 +164,7 @@ function TT.SetPerCharacter(perChar)
     local id = GetCurrentCharacterId()
     if perChar then
         TT.Theme.Confirm("This character only",
-            "This character gets its own Tank Tools settings. They start as a copy of the settings all your characters share now (places, switches and saved fights), and changes here won't touch your other characters.\n\nThe UI reloads to switch.",
+            "This character gets its own Tank Toolset settings. They start as a copy of the settings all your characters share now (places, switches and saved fights), and changes here won't touch your other characters.\n\nThe UI reloads to switch.",
             "Switch and reload",
             function()
                 shared.charSettings = shared.charSettings or {}
@@ -348,7 +348,7 @@ TT.videoUrl = VIDEO_URL   -- 1.0.40: the Start here walkthrough has the button t
 local START_SECTIONS = {
     { title = "1. Turn on what you want",
       lines = {
-          "Click the gear at the top right, or open Settings > Addons > Fury's Tank Tools.",
+          "Click the gear at the top right, or open Settings > Addons > Fury's Tank Toolset.",
           "Each feature has its own box in the settings: click its name to open it. Inside, what it shows comes first, then when it shows, then how it looks. Every switch has a hover tip that says what it does.",
           "To place the crosshair icon, the meter, the Battle Box, the taunt list, the Timers box and the combat warning, click Move my windows in the settings (or type /ftank move), drag them, then click Done or press Esc. Windows of your other Fury addons unlock with them.",
           "Settings are shared by all your characters at first. Under \"Characters\" at the top of the settings you can give one character its own settings instead; it starts with a copy of the shared ones.",
@@ -363,7 +363,7 @@ local START_SECTIONS = {
       } },
     { title = "3. Tank meter",
       lines = {
-          "A small box with the numbers a tank cares about. Turn on the parts you want: resistances, block, regen. Each part's lines sit right under its switch in Tank Tools settings > Tank meter, so you can also turn single lines off.",
+          "A small box with the numbers a tank cares about. Turn on the parts you want: resistances, block, regen. Each part's lines sit right under its switch in Tank Toolset settings > Tank meter, so you can also turn single lines off.",
           "Resistances: physical and spell resistance. The cap is 33,100 (50% less damage). Under the cap the number is white, at the cap green, a little over it yellow and far over it red: stats past the cap are wasted and could go somewhere else.",
           "Block: how much damage your block stops (green at the 90% cap, red past it), and what a block costs.",
           "Mitigation: how much of a physical and of a spell hit you stop, and what a 100k hit becomes. The first number is not blocking, the second blocking (the same numbers as the tank page).",
@@ -387,7 +387,7 @@ local START_SECTIONS = {
           "A small box of its own with live numbers about the fight you are in (the meter shows your stats; this box shows the fight): how long the fight has gone on, taunt uptime (all the mobs you taunted together), how much of the fight you held block, your average health, stamina and magicka (and how long each was under 25%), damage taken and healing in (this fight, and per second over the last 5 seconds), what the damage would have been with only your resistances (no block, Protection, champion stars or shields) and how much your active mitigation saved, damage your shields soaked up, how many enemy hits you blocked of all the hits on you, and the biggest hit.",
           "Two optional lines: debuff uptime on your target (Major Breach, Minor Breach, Minor Vulnerability, Off Balance; from anyone in your group) and missed blocks.",
           "The numbers start over when a new fight starts, and the last fight's numbers stay until then. Hover a line for what it means.",
-          "Turn it on in Tank Tools settings > Battle Box; place it with Move my windows (Tank Tools settings > Place on screen, or /ftank move). Its lines sit right under its switch, so you can turn each line on or off. It can show only in combat (or only in boss fights), or only while your group role is Tank.",
+          "Turn it on in Tank Toolset settings > Battle Box; place it with Move my windows (Tank Toolset settings > Place on screen, or /ftank move). Its lines sit right under its switch, so you can turn each line on or off. It can show only in combat (or only in boss fights), or only while your group role is Tank.",
           "When the meter or the Battle Box shows only in combat, \"After a fight\" in the settings can keep them up for a few minutes after the fight, or until you close them with the small X above them (press the mouse-cursor key to click it), /ftank close or its key. A new fight always brings them back.",
       } },
     { title = "6. Missed blocks",
@@ -399,7 +399,7 @@ local START_SECTIONS = {
       } },
     { title = "7. Tank page",
       lines = {
-          "Type /ftank (or click Fury's Tank Tools in the Fury sidebar) for the tank page. It shows what the gear you wear right now gives you, and updates live while it is open.",
+          "Type /ftank (or click Fury's Tank Toolset in the Fury sidebar) for the tank page. It shows what the gear you wear right now gives you, and updates live while it is open.",
           "Your numbers and the caps: physical and spell resistance (cap 33,100 = 50% less damage), block mitigation (cap 90%), critical resistance (no cap, it only matters in PvP) and max health. Anything past a cap is marked wasted.",
           "Damage you take: how much of a physical and of a spell hit you stop, not blocking and blocking, and what a 100,000 hit becomes. It counts resistance, block, Major/Minor Protection and your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff, Preparation; a slottable star only while slotted). Class and armor passives and sets that cut damage some other way are not in it.",
           "Champion points (defense): your defensive stars with their points, whether they are slotted, and whether they are in the numbers above. Hover a star for the game's own text.",
@@ -419,19 +419,19 @@ local START_SECTIONS = {
           "A tank test you can show off: hold the boss in veteran Asylum Sanctorium for 10 minutes, alone (no group, no companion out), with your taunt up the whole time and without dying. Type /ftank test. Nothing is recorded until you press Start qualification test, and the encounter log must be on (the window has a button for it).",
           "Pass and you get a Qualification Card: Basic, or Advanced with 3 of your buffs and debuffs up 50% or more of the time they could be up, or Expert with 5 of them up 80% or more. Only effects you put up count: Major and Minor debuffs, Crusher and Off Balance on the boss, your sets' debuffs on the boss, and buffs on you that your skills or sets give the whole group (like Major Resolve from Expansive Frost Cloak). Buffs that are for you alone don't count. When a worn set says an effect can happen only once every so many seconds, it is judged against the most it can be up: Stonehulk Domination's Major Vulnerability (12 seconds, once every 15) can be up 80% of the time, so 80% of that is enough.",
           "Keep your best cards: press Keep this card on a card (up to 5). New passes never push a kept card out, and your 10 newest cards stay too. My cards (on the card, in the test window, or /ftank cards) lists them all; click one to open it.",
-          "Take a screenshot of the card, and use Copy for Discord to paste it in Discord. Anyone with Tank Tools can check a card with /ftank verify CODE @account. The code catches an edited card; the encounter log of the fight is the real proof, so keep it until nobody doubts the card.",
+          "Take a screenshot of the card, and use Copy for Discord to paste it in Discord. Anyone with Tank Toolset can check a card with /ftank verify CODE @account. The code catches an edited card; the encounter log of the fight is the real proof, so keep it until nobody doubts the card.",
       } },
     { title = "9. Timers and combat warning",
       lines = {
           "Timers box: a small box with live timers. On the boss: one bar per debuff you put on the boss (Major and Minor debuffs, Crusher, and the debuffs of the sets you wear) with the time left, orange in the last 3 seconds. A debuff you put up earlier in the fight that has dropped shows a red \"off\", so you know to put it back. Off Balance (from anyone) and its immunity share one bar: violet while it is up, grey while the boss is immune.",
           "Your sets: one row per proc set you wear, \"ready\" in green or the seconds until it can proc again. The cooldown comes from the set's own text; a set whose text gives none shows up once it has procced twice.",
           "Combat warning: a big word in the middle of the screen (Block, Dodge, Interrupt and the like) whenever the game gives that combat tip, in place of the game's own small tip. It needs the game's Active Combat Tips setting on (Settings > Combat; Always is best). Pick its size, its sound and how many times the sound plays in the settings; Test shows it.",
-          "Turn them on in Tank Tools settings > Timers and > Combat warning. Place both with Move my windows; each has its own size.",
+          "Turn them on in Tank Toolset settings > Timers and > Combat warning. Place both with Move my windows; each has its own size.",
       } },
     { title = "10. Commands and keys",
       lines = {
           "/ftank opens the tank page. /ftank start opens this page. /ftank settings opens the settings. /ftank test opens the Qualification test, /ftank card your last card, /ftank cards the list of your cards, /ftank verify CODE @account checks someone's card. /ftank move unlocks your windows to place them (Done or Esc locks them). /ftank close puts the meter and the Battle Box away after a fight. /ftank help lists the commands. /furytank does the same if another addon uses /ftank.",
-          "Under Controls > Keybindings > Fury's Tank Tools you can give the tank page, this page, Move and putting the boxes away after a fight their own keys.",
+          "Under Controls > Fury's Addons > Fury's Tank Toolset you can give the tank page, this page, Move and putting the boxes away after a fight their own keys.",
       } },
 }
 

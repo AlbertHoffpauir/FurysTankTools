@@ -1,4 +1,4 @@
--- Fury's Tank Tools - Timers box (2026.12.17.01)
+-- Fury's Tank Toolset - Timers box (2026.12.17.01)
 -- A small box of its own with two parts:
 --   On the boss  one bar per debuff YOU put on the boss (Major and Minor debuffs, Crusher, and the
 --                debuffs of sets you wear), with the time left. A debuff you put up earlier in
@@ -57,11 +57,16 @@ local function ReadSets()
             local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
             if hasSet then
                 local base = GetItemSetUnperfectedSetId(setId)
-                local key = base > 0 and base or setId
+                local key = setId
+                local name = setName
+                if base > 0 then
+                    key = base
+                    name = GetItemSetName(base)
+                end
                 local f = found[key]
                 if not f then
                     f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
-                          name = TT.PlainName(base > 0 and GetItemSetName(base) or setName) }
+                          name = TT.PlainName(name) }
                     found[key] = f
                     order[#order + 1] = f
                 end

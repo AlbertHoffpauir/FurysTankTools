@@ -1,4 +1,15 @@
-# Fury's Tank Tools changelog
+# Fury's Tank Toolset changelog
+
+## 2026.12.18.02
+- **New name: Fury's Tank Toolset** (was Fury's Tank Tools), to match Guild Toolset and Armory Toolset. Only the name changes: your settings, saved fights, cards, keys and /ftank stay as they are.
+
+## 2026.12.18.01
+- **Start here guide rewritten.** Plain words, one part per step, and now every feature: taunt sound (with Play sound), area taunt count, Timers box, combat warning (with Test, and a note when the game's combat tips are off), Move my windows, the Qualification test (Open the test, My cards) and what each thing on your screen means. 12 steps. Nothing turns on by itself.
+- **Keys:** texts now point to Controls > Fury's Addons.
+- README rewritten as a full plain-language guide.
+
+## 2026.12.17.03
+- **Review fixes (ESOUI addon check):** the game now sorts the hits for Tank Tools before they reach it (one listener per kind of hit: damage, blocked, shield, heal...), so less work runs in big fights. A few needless fallbacks after game calls are gone, and Tank Tools now asks for LibFury 2026.12.17.06 or newer (the one on ESOUI now). Nothing changes in what the addon does.
 
 ## 2026.12.17.02
 - **Ready for Update 52 area taunts:** the taunt list, the fight numbers and the tank page count area taunts (Unstoppable and its morphs, Tormentor) like any taunt. If an area taunt puts a taunt of its own kind on the mobs, Tank Tools learns it the first time you use it and counts it from then on.

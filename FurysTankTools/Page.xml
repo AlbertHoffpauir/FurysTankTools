@@ -1,6 +1,6 @@
 <GuiXml>
     <Controls>
-        <!-- The Tank Tools page: mitigation, buffs, target debuffs, fight summary. Filled from
+        <!-- The Tank Toolset page: mitigation, buffs, target debuffs, fight summary. Filled from
              Lua (Page.lua). Same frame as every Fury addon window. -->
         <TopLevelControl name="FurysTankTools_Page" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true" tier="MEDIUM" level="10">
             <Dimensions x="800" y="760" />
@@ -10,7 +10,7 @@
                     <AnchorFill />
                     <Edge edgeSize="2" />
                 </Backdrop>
-                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8" text="Fury's Tank Tools">
+                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8" text="Fury's Tank Toolset">
                     <Anchor point="TOPLEFT" offsetX="20" offsetY="14" />
                 </Label>
                 <Button name="$(parent)Close" inherits="ZO_CloseButton">

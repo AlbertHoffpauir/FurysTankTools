@@ -2,190 +2,251 @@
 
 [COLOR="#A08CFF"][B]Credits[/B][/COLOR]
 [LIST]
-[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, page 2 of the Qualification Card, and counting roll dodges from your stamina the way its LibCombat does), [URL="https://www.esoui.com/downloads/info2778-HyperTankingTools.html"][B]Hyper Tanking Tools[/B][/URL] by Hyperioxes (the Timers box: debuff timers on the boss, Off Balance with its immunity, and proc set cooldowns), and [URL="https://www.esoui.com/downloads/info2393-TankHelper.html"][B]TankHelper[/B][/URL] by Bleifish (the big combat warning). Fury's Tank Tools is written from scratch: no code, art or data was copied from them.[/COLOR]
+[*][COLOR="#B4B0D8"]The ideas come from these addons, with thanks to their authors: [URL="https://www.esoui.com/downloads/info3754-BranddisTauntHelper.html"][B]Branddi's Taunt Helper[/B][/URL] by Branddi (taunt list, taunt counter and immunity), [URL="https://www.esoui.com/downloads/info1755-DryzlersTauntHelper.html"][B]Dryzler's Taunt Helper[/B][/URL] by dryzler (crosshair warning), [B]Meterskull[/B] by bibik92 and [URL="https://www.esoui.com/downloads/info3537-Resist-O-Meter.html"][B]Resist-O-Meter[/B][/URL] by Complicative (tank meter and resistance cap colors), and [URL="https://www.esoui.com/downloads/info1360-CombatMetrics.html"][B]Combat Metrics[/B][/URL] by Solinur (saving your fights, the fight details, page 2 of the Qualification Card, and counting roll dodges from your stamina the way its LibCombat does), [URL="https://www.esoui.com/downloads/info2778-HyperTankingTools.html"][B]Hyper Tanking Tools[/B][/URL] by Hyperioxes (the Timers box: debuff timers on the boss, Off Balance with its immunity, and proc set cooldowns), and [URL="https://www.esoui.com/downloads/info2393-TankHelper.html"][B]TankHelper[/B][/URL] by Bleifish (the big combat warning). Fury's Tank Toolset is written from scratch: no code, art or data was copied from them.[/COLOR]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Tank Toolset[/B][/COLOR][/SIZE][/CENTER]
 
-[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Tank Tools[/B][/COLOR][/FONT][/SIZE]
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Tank Toolset[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Hold your taunts, watch your resists, see every fight. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
 
-[B]Video tutorial:[/B] new to Tank Tools? See how everything works in my video. [URL="https://youtube.com/live/JoKIYP2f_t8"]Watch it on YouTube[/URL].
+Lost a taunt and didn't notice until the healer died? This addon puts the things a tank watches on your screen in small pieces you can move. It also gives you a tank page with your mitigation, the caps, and a full breakdown of every fight.
 
-[B]Lost a taunt and didn't notice until the healer died?[/B] Tank Tools puts the things a tank watches in small, movable pieces on your screen, plus a tank page with your mitigation, the caps and a full breakdown of every fight. Each one is a switch on the settings page.
-[QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Guided setup: Start here[/B][/COLOR][/SIZE]
-You don't need to read this whole page to get going. On a new install, the Start here guide opens with the tank page the first time and takes you through setup in 6 short steps, one at a time. You can go Back, Next or Skip at any point.
+Everything starts turned off. Nothing shows until you turn it on.
+
+[B]Video tutorial:[/B] see how everything works in my video. [URL="https://youtube.com/live/JoKIYP2f_t8"]Watch it on YouTube[/URL].
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
+You need four small libraries. They are free, and the addon won't load without them. Minion 3 does not add libraries for you, so search for each one in Minion and install it.
 [LIST]
-[*]The switches in the guide are the real ones. What you set there is set.
-[*]Nothing turns on by itself. A few switches are tagged (suggested) as a good first setup, but each one is your own click.
-[*]The steps: the crosshair warning, the taunt list, the tank meter (with a Move my windows button to place things on screen), the fight numbers and the Battle Box, and what your screen is telling you.
-[*]The last step lists what you turned on and links the video tutorial. Move my windows locks everything again when you click Done or press Esc.
-[*]Already using it? Click [B]Start here[/B] on the tank page, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
-[/LIST][/QUOTE]
-[LIST]
-[*][COLOR="#A08CFF"][B]Everything starts turned off.[/B][/COLOR]  The addon does nothing until you turn a feature on.
-[*][COLOR="#A08CFF"][B]The numbers come from the game.[/B][/COLOR]  How long a taunt lasts, the taunt counter and immunity are read live, so a game change does not break them.
-[*][COLOR="#A08CFF"][B]Checked against the logs.[/B][/COLOR]  The fight numbers were compared, fight by fight, with ESO Logs and the game's own encounter log until they matched.
-[*][COLOR="#A08CFF"][B]Your fights stay with you.[/B][/COLOR]  Save a fight and look at it again later, no website needed.
+[*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.17.06 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
+[*][URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL], by Scootworks and Baertram. It names your food on page 2 of the Qualification Card.
 [/LIST]
-[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode. The Major and Minor buff lines of fight details, the set cooldowns of the Timers box and the set cooldowns of the Qualification test and the mundus line on page 2 of its card read English names, so they need the English game client.
+The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. A few things read English names, so they need the English game client: the Major and Minor buff lines in the fight details, the set cooldowns in the Timers box and the Qualification test, and the mundus line on page 2 of the card.
 
-[B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you).
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram, to name your food on page 2 of the Qualification Card. In Minion, search for LibFoodDrinkBuff.
-
-[B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] gets a "Resist over cap" tile.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your first five minutes[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
-[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat. The first time, a short [B]Start here[/B] guide opens with the tank page and walks you through the first setup, one step at a time, with the real switches in it. [FONT="Courier New"][B]/ftank start[/B][/FONT] brings it back.
-[*]Click the gear at its top right and turn on what you want.
-[*]Click [B]Move my windows[/B], drag the pieces where you like, then click Done or press Esc. The windows of your other Fury addons unlock with them, so you can place everything against each other.
+[*]Install the addon and the four libraries, then start the game.
+[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT] in chat and press Enter. The tank page opens.
+[*]The first time, the [B]Start here[/B] guide opens too. Follow it. Each step has the real switches in it.
+[*]In the guide, click [B]Move my windows[/B] and drag each piece where you like it. Click [B]Done[/B] or press Esc.
+[*]Go pull something. Watch your screen.
 [/LIST]
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Qualification test[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The Start here guide[/B][/COLOR][/FONT][/SIZE]
+Start here is a short tour, one step at a time. Each step explains one part of the addon in a few lines, with its real switches and buttons right there. What you set in the guide is really set.
 [LIST]
-[*]Click [B]Tank test[/B] on the tank page (or type [FONT="Courier New"][B]/ftank test[/B][/FONT]): hold the boss in veteran Asylum Sanctorium for 10 minutes, alone (no group, no companion out), with your taunt up the whole time and without dying. Nothing runs until you press [B]Start qualification test[/B], and the encounter log must be on.
-[*]Pass and you get a [B]Qualification Card[/B] to screenshot and paste in Discord: [B]Basic[/B], [B]Advanced[/B] (3 of your buffs and debuffs up 50% or more of the time they could be up) or [B]Expert[/B] (5 of them up 80% or more). Only effects you put up count (debuffs on the boss, and buffs your skills or sets give the group; buffs for you alone don't), and when a worn set says an effect can happen only once every so many seconds, it is judged against the most it can be up.
-[*][B]Page 2: Tank stats.[/B] What another tank needs to judge your setup or copy it, from the test itself: damage taken, hits blocked, healing in, shields, taunts cast, biggest hit and stuns; your defense stats (average while the clock ran, and the most); your taunt uptime with each taunt skill's share, and every buff and debuff of yours; skills on both bars with casts and time on each bar; gear with sets, traits and enchants; your slotted champion stars, class, race, attributes, mundus, food and potion. One [B]Copy for Discord[/B] button makes a single Discord post that sums it all up, gear with weight, traits and enchants included.
-[*][B]Keep your best cards:[/B] press Keep this card (up to 5); new passes never push a kept card out, and your 10 newest stay too. [B]My cards[/B] (or [FONT="Courier New"][B]/ftank cards[/B][/FONT]) lists them; click one to open it.
-[*]Anyone with Tank Tools can check a card: [FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT]. The code catches an edited card; the encounter log of that fight is the real proof.
+[*]It opens by itself the first time you open the tank page.
+[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*]Nothing turns on by itself. Some switches are tagged [B](suggested)[/B] as a good first setup, but each one stays off until you click it.
+[*]Some steps have buttons to try things: [B]Play sound[/B] for the taunt sound, [B]Test[/B] for the combat warning, [B]Move my windows[/B] to place everything, and [B]Open the test[/B] for the Qualification test.
+[*]The last step tells you what you turned on.
+[*]Want it again? Click [B]Start here[/B] on the tank page, or type [FONT="Courier New"][B]/ftank start[/B][/FONT].
 [/LIST]
+The steps: welcome, crosshair warning, taunt list, taunt sound, tank meter, Timers box, combat warning, placing things on screen, numbers about the fight and the Battle Box, the Qualification test, what your screen is telling you, and a last check of what is on.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Tank page[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What your screen is telling you[/B][/COLOR][/FONT][/SIZE]
+Once things are on, this is what to do when you see them:
+[LIST=1]
+[*][B]An icon by your crosshair[/B]: the enemy you look at is in the fight, but nobody has taunted it. Taunt it.
+[*][B]A taunt list bar turns orange[/B], or the taunt sound plays: 5 seconds left. Taunt again.
+[*][B]A taunt list row flashes red and says Lost[/B]: your taunt ran out. [B]Blue and Taken[/B]: someone else took it.
+[*][B]A red "off" in the Timers box[/B]: a debuff you put on the boss dropped. Put it back up.
+[*][B]A big word in the middle of the screen[/B]: do it now (Block, Dodge or Interrupt).
+[*][B]A meter number in yellow or red[/B]: you are over the cap. Those points are wasted.
+[*][B]After the fight[/B], type [FONT="Courier New"][B]/ftank[/B][/FONT] to see how it went.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Where the settings are[/B][/COLOR][/FONT][/SIZE]
+Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Tank Toolset[/B]. Or type [FONT="Courier New"][B]/ftank settings[/B][/FONT].
+
+Each feature has its own box. Click the box name to open it. The boxes are in two groups:
 [LIST]
-[*]Type [FONT="Courier New"][B]/ftank[/B][/FONT]: your mitigation with the gear you wear right now, against the caps (33,100 resistance, 90% block). Anything past a cap is marked wasted.
-[*]Physical and spell damage stopped, not blocking and blocking, and what a 100,000 hit becomes. Effective health and block sustain.
-[*]Your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more) are read for your points and counted in the numbers.
+[*][B]On screen while you play[/B]: Crosshair warning, Place on screen, Tank meter, Taunt list, Timers, Combat warning.
+[*][B]Numbers about the fight[/B]: After a fight, Battle Box, Qualification test, Missed blocks, Tank page and fights.
+[/LIST]
+At the very top, [B]Characters[/B] lets one character have its own settings.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The tank page[/B][/COLOR][/FONT][/SIZE]
+Type [FONT="Courier New"][B]/ftank[/B][/FONT]. This works right away, with nothing turned on.
+[LIST]
+[*]Your mitigation with the gear you wear right now, against the caps: 33,100 resistance and 90% block. Anything past a cap is marked wasted.
+[*]How much physical and spell damage you stop, not blocking and blocking, and what a 100,000 hit becomes.
+[*]Your effective health and block sustain.
+[*]Your defensive champion stars (Hardy, Elemental Aegis, Ironclad, Duelist's Rebuff and more), counted in the numbers.
 [*]Your defensive buffs (Resolve, Protection, Evasion) and the debuffs on your target, with their uptime in the last fight.
-[*][B]Your last fight:[/B] every fight number (see Battle Box below), taunt uptime, drops and immunity per mob, every debuff on your target, and missed blocks. Time a boss is away for a phase, time another tank holds it, time it is taunt immune, and time you are dead don't count against your taunt uptime.
-[*][B]Taunt drops:[/B] every time your taunt fell off a mob before you taunted it again, with the fight time, the mob and how long it stayed down (red at 2 seconds or more). Taunting is the top job of a tank, so every miss is shown.
-[*]Compare gear: save your numbers, change gear, see what changed.
-[*][B]Pin[/B] it to keep it on screen while you play.
+[*][B]Compare gear[/B]: save your numbers, change gear, and see what changed.
+[*][B]Pin[/B] keeps the page on screen while you play.
 [/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your last fight and saved fights[/B][/COLOR][/FONT][/SIZE]
+Turn on [B]Track fights for the page[/B] (Tank Toolset settings > Tank page and fights). Then the tank page shows your last fight under [B]Your last fight[/B].
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Fight details[/B][/COLOR][/FONT][/SIZE]
-Turn on [B]Track fights for the page[/B] in the settings. Then, under Your last fight on the tank page and in every saved fight:
+What you see:
 [LIST]
-[*][B]Fight graph:[/B] your health, stamina and magicka, the boss's health and the damage you took, with a taunt strip under it (green while your taunt was up, red while it was down).
-[*][B]Hits on you:[/B] normal, critical, blocked, over time and shielded; damage by attack (with how many you blocked) and by enemy; big hits.
-[*][B]Deaths[/B] and the last hit before each, and [B]who healed you[/B].
-[*][B]Resources:[/B] stamina and magicka spent and got back, averages and time under 25%.
-[*][B]Casts:[/B] taunts a minute, the skills you cast, light and heavy attacks, bashes and roll dodges.
-[*][B]Stuns and synergies:[/B] how often you were stunned or knocked down, how often you broke free, and the synergies you took.
-[*][B]Kill or wipe[/B] at x%, your sets' own effects (read from the gear you wear), and Major and Minor buffs on your group.
-[*]Name a fight, or [B]Post[/B] a short summary to your chat box (you press Enter to send).
-[*]Optional: no fight tracking in PvP, and only track fights while your group finder role is Tank.
+[*][B]Fight graph[/B]: your health, stamina and magicka, the boss's health, and the damage you took. A strip under it is green while your taunt was up and red while it was down.
+[*][B]Taunt uptime[/B], drops and immunity for each mob. Time when the boss is gone for a phase, another tank holds it, it can't be taunted, or you are dead does not count against you.
+[*][B]Taunt drops[/B]: every time your taunt fell off a mob before you taunted it again, with the fight time, the mob, and how long it stayed down.
+[*][B]Hits on you[/B]: normal, critical, blocked, over time and shielded. Damage by attack and by enemy. Big hits.
+[*][B]Deaths[/B], the last hit before each one, and who healed you.
+[*][B]Resources[/B]: stamina and magicka spent and got back, averages, and time under 25%.
+[*][B]Casts[/B]: taunts a minute, the skills you cast, light and heavy attacks, bashes and roll dodges.
+[*][B]Stuns and synergies[/B]: how often you were stunned, how often you broke free, and the synergies you took.
+[*]Kill or wipe, your sets' own effects, and Major and Minor buffs on your group.
 [/LIST]
+What you can do with a fight:
+[LIST]
+[*][B]Save[/B] it for good. You can keep up to 50, until you delete them.
+[*][B]Name[/B] it, or [B]Post[/B] a short summary to your chat box (you press Enter to send it).
+[*]Pick a fight from the [B]Fight[/B] drop-down. [B]Delete[/B] removes one (it asks first).
+[/LIST]
+Optional switches: [B]Hold my last boss fight[/B] (keeps it until the next boss), [B]Keep my last fights[/B] (boss fights only or all), [B]No fight tracking in PvP[/B], and [B]Only track fights when my role is Tank[/B].
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Saving fights[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Crosshair warning[/B][/COLOR][/FONT][/SIZE]
+Look at an enemy. If it is in the fight (fighting anyone, even a healer) but nobody has taunted it, an icon shows next to your crosshair. Taunt it and the icon goes away.
 [LIST]
-[*][B]Save[/B] keeps a fight for good (up to 50, until you delete them), with the boss, zone, date, length and every number.
-[*]The [B]Fight[/B] drop-down picks which fight to look at; [B]Delete[/B] removes one (asks first).
-[*]Optional: hold your last boss fight until the next one, and keep your last few fights (boss fights only or all).
+[*]An enemy another tank has taunted counts as taunted.
+[*]An enemy that can't be taunted shows nothing.
+[*]Pick the shape, size and color. Show it only while your group role is Tank.
 [/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Taunt list[/B][/COLOR][/FONT][/SIZE]
+One row for each enemy you taunted.
+[LIST]
+[*]A bar shows the time left on your taunt. It turns orange in the last 5 seconds.
+[*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
+[*]When your taunt drops, the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt someone else took flashes blue and says [B]Taken[/B].
+[*][B]No taunt[/B]: your taunt skill hit an enemy but no taunt followed. The row flashes orange and says so.
+[*]An enemy that dies just leaves the list.
+[*][B]Count mobs ready for an area taunt[/B]: area taunts like Unstoppable take up to 6 enemies. The list's title says how many of your enemies one would take right now.
+[*][B]Only bosses and big adds[/B] leaves trash off the list.
+[*][B]Most rows[/B]: how many rows it shows, most urgent first.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Taunt sound[/B][/COLOR][/FONT][/SIZE]
+A sound plays once when one of your taunts has 5 seconds left. It works even with the taunt list hidden. Pick any of the game's sounds, and click [B]Play sound[/B] to hear it. The volume is the game's Interface volume (Settings > Audio).
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Battle Box[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Tank meter[/B][/COLOR][/FONT][/SIZE]
+A small box with your own numbers. Turn on [B]Show the Tank meter[/B], then pick its parts:
 [LIST]
-[*]A small box of its own with live fight numbers: fight time, taunt uptime, block uptime, average health, stamina and magicka (and time under 25%), damage taken and healing in (total and per second), shielded, hits blocked and biggest hit.
-[*][B]If base only:[/B] what the damage you took would have been with only your resistances, and how much your active mitigation saved.
-[*]Optional debuff uptimes on your target (Major and Minor Breach, Minor Vulnerability, Off Balance).
-[*]Turn each line on or off, show it only in combat (or only in boss fights) or only while your group role is Tank, and pick its size.
+[*][B]Resistances[/B]: physical and spell, against the 33,100 cap. White is under, green is at the cap, yellow and red mean wasted points.
+[*][B]Health and crit resistance[/B].
+[*][B]Block[/B]: how much of a hit your block stops (green at the 90% cap, red past it), and block cost.
+[*][B]Mitigation[/B]: damage stopped and the 100,000 hit, not blocking and blocking.
+[*][B]Regen[/B]: stamina and magicka regen. A line turns red and says [B]Stopped[/B] when that regen is 0.
 [/LIST]
+You can turn single lines off. You can also show it in the inventory (watch the numbers change as you swap gear), only in combat, or only while your group role is Tank.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Timers box[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*][B]On the boss:[/B] one bar per debuff you put on the boss (Major and Minor debuffs, Crusher, and the debuffs of the sets you wear) with the time left, orange in the last 3 seconds. A debuff you put up earlier in the fight that has dropped shows a red [B]off[/B], so you know to put it back.
+[*][B]On the boss[/B]: one bar for each debuff you put on the boss (Major and Minor debuffs, Crusher, and your sets' debuffs) with the time left. It turns orange in the last 3 seconds. A red [B]off[/B] means it dropped, so put it back up.
 [*][B]Off Balance[/B] and its immunity share one bar: violet while it is up, grey while the boss is immune.
-[*][B]Your sets:[/B] one row per proc set you wear, [B]ready[/B] in green or the seconds until it can proc again (from the set's own text, or learned from two procs).
-[*]Show it only in combat (the starting choice) or only while your group role is Tank, pick its size, and place it with Move my windows.
+[*][B]Your sets[/B]: one row for each proc set you wear. Green [B]ready[/B], or the seconds until it can go off again.
 [/LIST]
+It shows only in combat to begin with. You can also show it only while your group role is Tank, and pick its size.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Combat warning[/B][/COLOR][/FONT][/SIZE]
+When the game gives a combat tip, you get a big word in the middle of the screen (Block, Dodge, Interrupt) instead of the game's small one.
 [LIST]
-[*]A big [B]Block[/B], [B]Dodge[/B] or [B]Interrupt[/B] word on screen whenever the game gives that combat tip, in place of the game's own small tip.
-[*]Pick its size, its place, its sound and how many times the sound plays. Test shows it.
-[*]Needs the game's Active Combat Tips setting on (Settings > Combat; Always is best). The game sends no tips with it off.
+[*]Pick its size, its place, its sound, and how many times the sound plays. [B]Test[/B] shows it.
+[*]It needs the game's own tips on: press Esc, click [B]Settings[/B], click [B]Combat[/B], and set [B]Active Combat Tips[/B] to [B]Always[/B]. The game sends no tips with it off.
 [/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Battle Box[/B][/COLOR][/FONT][/SIZE]
+A small box with live numbers during the fight: fight time, taunt uptime, block uptime, average health, stamina and magicka (and time under 25%), damage taken and healing in (total and per second), shielded, hits blocked, and biggest hit.
+[LIST]
+[*][B]If base only[/B]: what the damage would have been with only your resistances, and how much your active mitigation saved.
+[*][B]Debuff uptime[/B]: Major and Minor Breach, Minor Vulnerability and Off Balance on your target.
+[*][B]Missed blocks[/B]: the big hits you took without blocking (see below).
+[*]Turn each line on or off. Show it only in combat, only in boss fights, or only while your group role is Tank. Pick its size.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Missed blocks[/B][/COLOR][/FONT][/SIZE]
+A Battle Box line that counts the big hits you took without blocking. It shows the damage of the last one, and turns red for 2 seconds after each miss. Rest your mouse on it to see the last 5.
+
+You pick what counts as big, as a % of your max health. There is no list of boss attacks to keep up to date. A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a late block.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]After a fight[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers: hide right away (the starting choice), for 1 to 10 minutes, or until you close them.
-[*]Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
+When the meter or the Battle Box shows only in combat, they can stay up after the fight so you can read the numbers. Pick [B]Hide right away[/B], [B]For a few minutes[/B] (1 to 10), or [B]Until I close them[/B]. Close them with the small X above each box, [FONT="Courier New"][B]/ftank close[/B][/FONT], or a key. A new fight always brings them back.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Place on screen[/B][/COLOR][/FONT][/SIZE]
+Click [B]Move my windows[/B] (in the guide, or Tank Toolset settings > Place on screen), or type [FONT="Courier New"][B]/ftank move[/B][/FONT].
+[LIST=1]
+[*]Everything you turned on shows up, unlocked. Windows of your other Fury addons unlock too, so you can line them up.
+[*]Drag each piece with the mouse.
+[*]Click [B]Done[/B] or press Esc. Everything locks in place.
 [/LIST]
+[B]Reset places[/B] puts all the pieces back where they started.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Qualification test[/B][/COLOR][/FONT][/SIZE]
+Show a group you can tank.
+[LIST=1]
+[*]Go to veteran Asylum Sanctorium, alone (no group, no companion out). The encounter log must be on.
+[*]Click [B]Tank test[/B] on the tank page, or type [FONT="Courier New"][B]/ftank test[/B][/FONT].
+[*]Click [B]Start qualification test[/B]. Nothing runs before that.
+[*]Hold the boss for 10 minutes. Keep your taunt up the whole time, and don't die.
+[*]Pass and you get a [B]Qualification Card[/B]. Take a screenshot and post it in Discord.
+[/LIST]
+The card levels:
+[LIST]
+[*][B]Basic[/B]: you passed.
+[*][B]Advanced[/B]: 3 of your buffs and debuffs were up 50% or more of the time they could be up.
+[*][B]Expert[/B]: 5 of them were up 80% or more.
+[/LIST]
+Only effects you put up count: debuffs on the boss, and buffs your skills or sets give the group.
+
+[B]Page 2: Tank stats.[/B] Everything another tank needs to judge your setup or copy it: damage taken, hits blocked, healing in, shields, taunts, biggest hit and stuns; your defense stats; your taunt uptime for each taunt skill and every buff and debuff of yours; skills on both bars; gear with sets, traits and enchants; champion stars, class, race, attributes, mundus, food and potion. [B]Copy for Discord[/B] makes one post that sums it all up.
+
+[B]Keep your best cards.[/B] Click [B]Keep this card[/B] (up to 5). [B]My cards[/B] (or [FONT="Courier New"][B]/ftank cards[/B][/FONT]) lists them. Click one to open it.
+
+[B]Check a card.[/B] Anyone with Tank Toolset can type [FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT]. The code catches an edited card. The encounter log of that fight is the real proof.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]All characters or one[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]Your settings are shared by all your characters, or a character can have its own: pick under [B]Characters[/B] at the top of the settings. Its own settings start as a copy of the shared ones (places, switches and saved fights).
-[*][B]Copy to all characters[/B] hands one character's own settings to the characters on the shared settings. Switching asks first, then reloads the UI.
-[/LIST]
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Missed blocks[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]A Battle Box line that counts the big hits you took without blocking, with the damage of the last one, red for 2 seconds after each miss. Hover it for the last 5.
-[*]You pick what counts as big, as a % of your max health. No list of boss attacks to keep up.
-[*]A hit that lands for full damage while you hold block, on an attack you have blocked before, counts as a [B]late block[/B]. The hit that kills you always counts.
-[/LIST]
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Crosshair warning[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]An icon near your crosshair when the enemy you look at is in the fight (aggroed on anyone, also a healer) but [B]not taunted[/B]. Taunt it and the icon goes away.
-[*]A mob another tank has taunted counts as taunted, and a taunt-immune mob shows nothing.
-[*]Pick the shape, size and color, and show it only while your group finder role is Tank.
-[/LIST]
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Taunt list[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*]One row for each mob you taunted, with a bar for the time left. It turns orange in the last 5 seconds.
-[*]When your taunt drops (it runs out or is taken), the row flashes red and says [B]Lost[/B]. With [B]Flash blue when my taunt is taken[/B] on, a taunt another tank took flashes blue and says [B]Taken[/B] instead. A mob that dies, or a dummy that resets, just leaves the list.
-[*]The taunt counter (x3) and [B]Immune[/B] with the time left, so you stop wasting taunts.
-[*][B]No taunt:[/B] when your taunt skill hits a mob you taunted in this fight and no taunt follows, its row flashes orange and says so.
-[*][B]Ready for Update 52 area taunts:[/B] they count like any taunt, and an optional count in the title says how many of your mobs an area taunt would take right now (no taunt or 5 seconds or less left, not immune).
-[*]Optional filter: only bosses and big adds.
-[*]Optional sound when a taunt has 5 seconds left (pick from the game's sounds). Works with the list hidden.
-[/LIST]
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Tank meter[/B][/COLOR][/FONT][/SIZE]
-[LIST]
-[*][B]Resistances:[/B] physical and spell, colored against the 33,100 cap: white under, green at it, yellow and red when stats are wasted past it.
-[*][B]Health and crit resistance.[/B]
-[*][B]Block:[/B] block mitigation (green at the 90% cap, red past it) and block cost.
-[*][B]Mitigation:[/B] physical and spell damage stopped and the 100,000 hit, not blocking and blocking.
-[*][B]Regen:[/B] stamina and magicka regen, red [B]Stopped[/B] while a regen is 0 (for example the resource you block with).
-[*]Optional: show it in the inventory too, so you see the numbers change as you swap gear.
-[*]Optional: show it only in combat, or only while your group role is Tank.
-[/LIST]
+All your characters share the same settings. Want one character to have its own? Open Tank Toolset settings and pick [B]This character only[/B] under [B]Characters[/B]. Its own settings start as a copy of the shared ones. [B]Copy to all characters[/B] hands them back to the shared settings. Switching asks first, then reloads the UI.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*][FONT="Courier New"][B]/ftank[/B][/FONT] open or close the tank page
-[*][FONT="Courier New"][B]/ftank start[/B][/FONT] the Start here guide: the first setup, one step at a time
-[*][FONT="Courier New"][B]/ftank guide[/B][/FONT] open or close the page on what each feature does
-[*][FONT="Courier New"][B]/ftank settings[/B][/FONT] the settings page
-[*][FONT="Courier New"][B]/ftank move[/B][/FONT] place the pieces on screen (Done or Esc locks them)
-[*][FONT="Courier New"][B]/ftank close[/B][/FONT] put the meter and the Battle Box away after a fight
-[*][FONT="Courier New"][B]/ftank help[/B][/FONT] all commands
-[*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses /ftank
+[*][FONT="Courier New"][B]/ftank[/B][/FONT] opens or closes the tank page.
+[*][FONT="Courier New"][B]/ftank start[/B][/FONT] opens the Start here guide.
+[*][FONT="Courier New"][B]/ftank guide[/B][/FONT] opens the page on what each feature does.
+[*][FONT="Courier New"][B]/ftank settings[/B][/FONT] opens the settings.
+[*][FONT="Courier New"][B]/ftank move[/B][/FONT] lets you place the pieces on screen.
+[*][FONT="Courier New"][B]/ftank close[/B][/FONT] puts the meter and the Battle Box away after a fight.
+[*][FONT="Courier New"][B]/ftank test[/B][/FONT] opens the Qualification test. [FONT="Courier New"][B]/ftank card[/B][/FONT] shows your last card. [FONT="Courier New"][B]/ftank cards[/B][/FONT] lists your cards.
+[*][FONT="Courier New"][B]/ftank verify CODE @account[/B][/FONT] checks someone's card.
+[*][FONT="Courier New"][B]/ftank help[/B][/FONT] lists every command.
+[*][FONT="Courier New"][B]/furytank[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/ftank[/B][/FONT].
 [/LIST]
-Controls > Keybindings > Fury's Tank Tools has keys for the tank page, the page on what each feature does, Move and putting the boxes away after a fight. They start unbound.
+[B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Tank Toolset[/B] you can set keys for the tank page, the page on what each feature does, Move, and putting the boxes away after a fight. They start with no key.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Questions[/B][/COLOR][/FONT][/SIZE]
+[B]Where do the taunt numbers come from?[/B] The game. How long a taunt lasts, the taunt counter and immunity are read live, so a game change does not break them.
+
+[B]Are the fight numbers right?[/B] They were compared, fight by fight, with ESO Logs and the game's own encounter log until they matched.
+
+[B]Do I need a website for my fights?[/B] No. Saved fights stay in the game, on your PC.
+
+[B]Why doesn't the combat warning show?[/B] The game's own Active Combat Tips setting is off. Turn it on (Settings > Combat, Always is best).
+
+[B]Why doesn't the area taunt count include every enemy?[/B] The game doesn't tell addons about enemies nobody has taunted yet, so only the enemies on your list count.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Optional: Fury's Command Center[/B][/COLOR][/FONT][/SIZE]
+With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, Tank Toolset adds a [B]Resist over cap[/B] tile to its strip.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Saved data[/B][/COLOR][/FONT][/SIZE]
+[FONT="Courier New"][B]SavedVariables\FurysTankTools_SV.lua[/B][/FONT]. Nothing leaves your PC.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
-[*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
-[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
-[*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
-[*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
-[*][URL="https://www.esoui.com/downloads/info5115.html"][B]Fury's Quality of Life[/B][/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
-[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"][B]Fury's Armory[/B][/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+[*][URL="https://www.esoui.com/downloads/info5106.html"]Fury's Account Sync[/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory Toolset[/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+[*][URL="https://www.esoui.com/downloads/info5078.html"]Fury's Character Tracker[/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
+[*][URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
+[*][URL="https://www.esoui.com/downloads/info5063.html"]Fury's Guild Toolset[/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
+[*][URL="https://www.esoui.com/downloads/info5099.html"]Fury's Inventory Ledger[/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
+[*][URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
 [/LIST]
-All free here on ESOUI and in Minion.
+All free on ESOUI and in Minion.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
 Bug reports and ideas are welcome in the comments.
-Source code: [URL="https://github.com/AlbertHoffpauir/FurysTankTools"]GitHub[/URL]
+Source code: [URL="https://github.com/AlbertHoffpauir/FurysTankToolset"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Tank Tools[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Tank Toolset[/B][/COLOR][/SIZE][/CENTER]

@@ -1,4 +1,4 @@
--- Fury's Tank Tools - settings page (Settings > Addons > Fury's Tank Tools)
+-- Fury's Tank Toolset - settings page (Settings > Addons > Fury's Tank Toolset)
 -- 1.0.13: one box per feature; inside each, what it shows, then when it shows, then its look.
 
 local TT = FurysTankTools
@@ -164,10 +164,10 @@ function TT.InitSettings()
     local miniShows = { heading = "What it shows",
         tip = "The Battle Box itself and the lines it shows." }
     Add(miniShows, { Switch("miniOn", "Show the Battle Box",
-        "A small box of its own with live numbers about the fight: fight time, taunt uptime, block uptime, average health/stamina/magicka, damage taken and healing in (total and per second), shielded, hits blocked and the biggest hit. It starts over each fight. Place it with Tank Tools settings > Place on screen > Move my windows. Starts turned off.", TT.RefreshMiniAll) })
+        "A small box of its own with live numbers about the fight: fight time, taunt uptime, block uptime, average health/stamina/magicka, damage taken and healing in (total and per second), shielded, hits blocked and the biggest hit. It starts over each fight. Place it with Tank Toolset settings > Place on screen > Move my windows. Starts turned off.", TT.RefreshMiniAll) })
     Add(miniShows, MiniLines(false))
     Add(miniShows, { Switch("miniMissed", "Missed blocks in the Battle Box",
-        "Adds the missed-blocks line to the Battle Box: the big hits you took without blocking in this fight. What counts as big is set in Tank Tools settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMini() end) })
+        "Adds the missed-blocks line to the Battle Box: the big hits you took without blocking in this fight. What counts as big is set in Tank Toolset settings > Missed blocks. Starts turned off.", function() TT.RefreshMissed(); TT.RefreshMini() end) })
     Add(miniShows, { Switch("miniDebuffs", "Debuff uptime in the Battle Box",
         "Adds how much of the fight Major Breach, Minor Breach, Minor Vulnerability and Off Balance were on your target (the boss, or the enemy under your crosshair), from anyone in your group. Starts turned off.", TT.RefreshMini) })
     Add(miniShows, MiniLines(true))
@@ -178,7 +178,7 @@ function TT.InitSettings()
                  "Each feature has its own box: click its name to open it. " ..
                  "New here? Start here walks you through the first setup, one step at a time." },
         { type = "button", name = "Start here", width = "half",
-          tooltip = "A short guide through the first setup: the crosshair warning, taunt list, meter, fight tracking and the Battle Box.\n(also /ftank start)",
+          tooltip = "A step-by-step guide through every part of Tank Toolset, with the real switches in it.\n(also /ftank start)",
           func = function() TT.ShowWalkthrough() end },
         { type = "button", name = "Open the tank page", width = "half",
           tooltip = "Opens the tank page (/ftank): your mitigation blocking and not blocking, what a 100,000 hit becomes, the caps, buffs and more.",
@@ -237,7 +237,7 @@ function TT.InitSettings()
             { { type = "description",
                 text = "A small box with the numbers a tank cares about. Turn it on with Show the Tank meter, then pick its parts." } },
             meterShows,
-            { heading = "When it shows", tip = "Where and when the meter shows. Keeping it up after a fight is in Tank Tools settings > After a fight.",
+            { heading = "When it shows", tip = "Where and when the meter shows. Keeping it up after a fight is in Tank Toolset settings > After a fight.",
               Switch("meterInventory", "Show it in the inventory too",
                 "The meter also shows while your inventory is open, so you see the numbers change as you swap gear. Starts turned off.", TT.RefreshMeter),
               Switch("meterCombatOnly", "Only in combat",
@@ -293,7 +293,7 @@ function TT.InitSettings()
             { heading = "Look", tip = "Place and size of the Timers box.",
               Slider("timersScale", "Size (%)", "How big the Timers box is.", 60, 250, 5, TT.RefreshTimers, 100),
               { type = "button", name = "Move my windows", width = "half",
-                tooltip = "Closes the settings and unlocks your Tank Tools windows (this box too) so you can drag them. Click Done or press Esc when you are done. Also /ftank move.",
+                tooltip = "Closes the settings and unlocks your Tank Toolset windows (this box too) so you can drag them. Click Done or press Esc when you are done. Also /ftank move.",
                 func = function() TT.StartMoving(TT.OpenSettings) end } },
         }, "timersOn"),
 
@@ -312,7 +312,7 @@ function TT.InitSettings()
             { heading = "Look", tip = "How big the warning is, and where.",
               Slider("warnSize", "Size (%)", "How big the warning word is. Click Test to see it.", 50, 300, 10, TT.RefreshWarn, 100),
               { type = "button", name = "Move my windows", width = "half",
-                tooltip = "Closes the settings and unlocks your Tank Tools windows (this warning too) so you can drag them. Click Done or press Esc when you are done. Also /ftank move.",
+                tooltip = "Closes the settings and unlocks your Tank Toolset windows (this warning too) so you can drag them. Click Done or press Esc when you are done. Also /ftank move.",
                 func = function() TT.StartMoving(TT.OpenSettings) end } },
             { heading = "Sound", tip = "The sound that plays with the warning.",
               { type = "dropdown", name = "Sound",
@@ -335,7 +335,7 @@ function TT.InitSettings()
             { { type = "description",
                 text = "For the meter and the Battle Box when they show only in combat. A new fight always brings them back." },
               { type = "dropdown", name = "After a fight, keep the boxes up",
-                tooltip = "Hide right away: they go away when the fight ends. For a few minutes: they stay up for the minutes below, so you can read the numbers. Until I close them: they stay up until you click the small X above them (press the mouse-cursor key first), type /ftank close or press its key (Controls > Keybindings).",
+                tooltip = "Hide right away: they go away when the fight ends. For a few minutes: they stay up for the minutes below, so you can read the numbers. Until I close them: they stay up until you click the small X above them (press the mouse-cursor key first), type /ftank close or press its key (Controls > Fury's Addons).",
                 choices = { "Hide right away", "For a few minutes", "Until I close them" },
                 choicesValues = { "hide", "minutes", "click" },
                 getFunc = function() return TT.SV().afterFight end,
@@ -352,7 +352,7 @@ function TT.InitSettings()
 
         Box("Battle Box", "A small box with live numbers about the fight you are in.", {
             miniShows,
-            { heading = "When it shows", tip = "When the Battle Box shows. Keeping it up after a fight is in Tank Tools settings > After a fight.",
+            { heading = "When it shows", tip = "When the Battle Box shows. Keeping it up after a fight is in Tank Toolset settings > After a fight.",
               -- 1.0.41: these three start ticked on a new install (FurysTankTools.lua).
               Switch("miniCombatOnly", "Only in combat",
                 "Hides the Battle Box outside combat. Ticked to begin with on a new install.", TT.RefreshMini, true),
@@ -381,7 +381,7 @@ function TT.InitSettings()
 
         Box("Missed blocks", "What counts as a big hit for the missed-blocks line in the Battle Box.", {
             { { type = "description",
-                text = "The game doesn't mark which attacks are heavy, so you pick the size as a share of your max health: a hit counts as a missed block when you took more than that from it while not blocking. It is worked out when a fight starts and stays the same for the whole fight. Turn the line on in Tank Tools settings > Battle Box. Use /ftank missdebug to see the big hits in chat." },
+                text = "The game doesn't mark which attacks are heavy, so you pick the size as a share of your max health: a hit counts as a missed block when you took more than that from it while not blocking. It is worked out when a fight starts and stays the same for the whole fight. Turn the line on in Tank Toolset settings > Battle Box. Use /ftank missdebug to see the big hits in chat." },
               Slider("missPercent", "Big hit: more than (% of max health)",
                 "A hit counts when the damage you took from it (after your resistances) is more than this share of your max health. With 40,000 health, 30% means 12,000. Set when each fight starts, so buffs mid-fight don't change it. A change during a fight applies from the next one.",
                 5, 100, 1, TT.RefreshMissed, 30) },
@@ -398,7 +398,7 @@ function TT.InitSettings()
               Switch("fightOffPvP", "No fight tracking in PvP",
                 "Turns all fight tracking (the tank page, the Battle Box, saved fights) off in Cyrodil, Imperial City and battlegrounds. Starts turned off.", nil, false),
               { type = "dropdown", name = "Show players as",
-                tooltip = "How the tank page names the people in your group under Who healed you and in the Who column of Major and Minor on your group. Character: the name of the character they play. Account: their @account name. For fights saved before Tank Tools 1.0.21, names are looked up in your group, guilds and friends list. Pets, companions and anyone not found keep their own name. Starts on Account.",
+                tooltip = "How the tank page names the people in your group under Who healed you and in the Who column of Major and Minor on your group. Character: the name of the character they play. Account: their @account name. For fights saved before Tank Toolset 1.0.21, names are looked up in your group, guilds and friends list. Pets, companions and anyone not found keep their own name. Starts on Account.",
                 choices = { "Character", "Account" },
                 choicesValues = { "character", "account" },
                 getFunc = function() return TT.SV().namesAs end,

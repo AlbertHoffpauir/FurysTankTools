@@ -1,4 +1,4 @@
--- Fury's Tank Tools - one reader for buffs and debuffs (1.0.17)
+-- Fury's Tank Toolset - one reader for buffs and debuffs (1.0.17)
 -- The meter, the Battle Box, the tank page, the fight details and the crosshair warning all need
 -- to know which effects are on you, on the boss and on your group. Before, each of them read the
 -- game's lists on its own, several times a second, and cleaned every name again each time. Now

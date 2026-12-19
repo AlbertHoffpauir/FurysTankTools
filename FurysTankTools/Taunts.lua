@@ -1,4 +1,4 @@
--- Fury's Tank Tools - taunt list
+-- Fury's Tank Toolset - taunt list
 -- One row per mob you taunted: its name, a bar with the time left on your taunt, the taunt
 -- counter (how close it is to taunt immunity) and, when it is immune, how long that lasts.
 -- When your taunt drops (runs out, or is lost early) the row flashes red for a few seconds,
@@ -176,6 +176,11 @@ TT.TauntSpan = UpSpan
 local AWAY_AFTER_MS = 15000
 local AWAY_GRACE_MS = 2000    -- a taunt that ended this close to the boss leaving is not a drop
 local AWAY_NAME = NAME .. "Away"
+-- 2026.12.17.03 (ESOUI review): the hits that count, one listener each, filtered by the game.
+local BOSS_HIT_RESULTS = {
+    ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
+    ACTION_RESULT_DAMAGE_SHIELDED, ACTION_RESULT_DOT_TICK, ACTION_RESULT_DOT_TICK_CRITICAL,
+}
 local awayRunning = false
 
 local function BossTag(name)
@@ -187,13 +192,8 @@ local function BossTag(name)
 end
 
 -- A boss that hits you is in the fight. Heard only while the health check runs.
-local BOSS_HIT = {
-    [ACTION_RESULT_DAMAGE] = true, [ACTION_RESULT_CRITICAL_DAMAGE] = true,
-    [ACTION_RESULT_BLOCKED_DAMAGE] = true, [ACTION_RESULT_DAMAGE_SHIELDED] = true,
-    [ACTION_RESULT_DOT_TICK] = true, [ACTION_RESULT_DOT_TICK_CRITICAL] = true,
-}
-local function OnBossHit(_, result, isError, _, _, _, _, _, _, _, _, _, _, _, sourceUnitId)
-    if isError or not BOSS_HIT[result] then return end
+local function OnBossHit(_, _, isError, _, _, _, _, _, _, _, _, _, _, _, sourceUnitId)
+    if isError then return end
     local entry = fight.mobs[sourceUnitId]
     if not entry or not entry.boss then return end
     local now = GetFrameTimeMilliseconds()
@@ -208,7 +208,9 @@ local function StopAway()
     if not awayRunning then return end
     awayRunning = false
     EVENT_MANAGER:UnregisterForUpdate(AWAY_NAME)
-    EVENT_MANAGER:UnregisterForEvent(AWAY_NAME, EVENT_COMBAT_EVENT)
+    for index in ipairs(BOSS_HIT_RESULTS) do
+        EVENT_MANAGER:UnregisterForEvent(AWAY_NAME .. index, EVENT_COMBAT_EVENT)
+    end
 end
 
 -- 1.0.36: is anyone's taunt on this boss? Read from the boss bar while your own taunt is down,
@@ -227,7 +229,8 @@ local function AwayTick()
     for _, entry in pairs(fight.mobs) do
         if entry.boss and not entry.dead then
             local tag = BossTag(entry.name)
-            local hp = tag and GetUnitPower(tag, POWERTYPE_HEALTH) or -1   -- off the bar: stands still
+            local hp = -1   -- off the bar: stands still
+            if tag then hp = GetUnitPower(tag, POWERTYPE_HEALTH) end
             if hp ~= entry.hp then
                 entry.hp, entry.hpAt = hp, now
                 if entry.why.away then
@@ -270,9 +273,13 @@ StartAway = function()
     if awayRunning then return end
     awayRunning = true
     EVENT_MANAGER:RegisterForUpdate(AWAY_NAME, 1000, AwayTick)
-    EVENT_MANAGER:RegisterForEvent(AWAY_NAME, EVENT_COMBAT_EVENT, OnBossHit)
-    EVENT_MANAGER:AddFilterForEvent(AWAY_NAME, EVENT_COMBAT_EVENT,
-        REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+    for index, result in ipairs(BOSS_HIT_RESULTS) do
+        local name = AWAY_NAME .. index
+        EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnBossHit)
+        EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT,
+            REGISTER_FILTER_COMBAT_RESULT, result,
+            REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+    end
 end
 
 -- Every time your taunt dropped this fight, on any mob: { name, fromMs, toMs, open }, oldest first.
@@ -899,6 +906,8 @@ local function OnFindTaunt(_, changeType, slot, effectName, unitTag, beginTime, 
         buffType, effectType, abilityType, statusEffectType, unitName, unitId, abilityId, sourceType)
     if abilityType ~= ABILITY_TYPE_SETTARGET or knownTaunt[abilityId] then return end
     if abilityId == COUNTER_ID or abilityId == IMMUNE_ID then return end
+    -- Not a filter: most mobs have no unit tag (unitTag is ""), and a tag-prefix filter can only
+    -- let tags in, so it would drop them. This line only runs for taunt-type effects you cast.
     local prefix = string.match(unitTag, "^%a+")
     if prefix and PLAYER_TAGS[prefix] then return end
     knownTaunt[abilityId] = true

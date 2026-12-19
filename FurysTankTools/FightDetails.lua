@@ -1,4 +1,4 @@
--- Fury's Tank Tools - fight details for the tank page
+-- Fury's Tank Toolset - fight details for the tank page
 -- Everything about a fight that goes deeper than the Battle Box, shown under Your last fight on
 -- the tank page and kept with saved fights:
 --   hits on you: normal / critical / blocked / shielded / damage over time, by attack and by enemy
@@ -117,7 +117,7 @@ local function Count(map, key)
 end
 
 -- 1.0.21: the @account of a character in your group (or you), read when they first show up in
--- a list, so the tank page can show account names (Tank Tools settings > Tank page and fights >
+-- a list, so the tank page can show account names (Tank Toolset settings > Tank page and fights >
 -- Show players as). Pets, companions and people outside your group have none and keep their name.
 local function AccountOf(name)
     local known = d.accounts[name]
@@ -138,6 +138,15 @@ local function AccountOf(name)
     d.accounts[name] = found
     return found or nil
 end
+
+-- 2026.12.17.03 (ESOUI review, Baertram): one listener per result, filtered by the game,
+-- so hits of other kinds (misses, immunes, power drains...) are never sent to Lua.
+local IN_RESULTS = {
+    ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL,
+    ACTION_RESULT_DAMAGE_SHIELDED,
+    ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
+    ACTION_RESULT_DOT_TICK, ACTION_RESULT_DOT_TICK_CRITICAL,
+}
 
 local COUNT_KEY = { normal = "normalN", crit = "critN", blocked = "blockedN", dot = "dotN" }
 
@@ -459,7 +468,7 @@ function TT.CcDebug()
         if TT.SV().fightOn then
             TT.Msg("Stun and synergy debug on: each stun, knockdown, break free and synergy is printed to chat. Type /ftank ccdebug again to stop.")
         else
-            TT.Msg("Stun and synergy debug on, but fight tracking is off, so nothing is watched. Turn on Tank Tools settings > Tank page and fights > Track fights for the page first.")
+            TT.Msg("Stun and synergy debug on, but fight tracking is off, so nothing is watched. Turn on Tank Toolset settings > Tank page and fights > Track fights for the page first.")
         end
         if offered then seenNames = {} end
     else
@@ -735,9 +744,13 @@ function TT.RefreshDetails()
     if want == listening then return end
     listening = want
     if want then
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_COMBAT_EVENT, OnCombatEvent)
-        EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_COMBAT_EVENT,
-            REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+        for index, result in ipairs(IN_RESULTS) do
+            local name = NAME .. "In" .. index
+            EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnCombatEvent)
+            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT,
+                REGISTER_FILTER_COMBAT_RESULT, result,
+                REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+        end
         -- 1.0.17: only stamina and magicka changes are sent here (before, every health and
         -- ultimate change of yours came in too and was thrown away).
         for _, powerType in ipairs(POWER_TYPES) do
@@ -764,7 +777,9 @@ function TT.RefreshDetails()
         for index in ipairs(OUT_RESULTS) do
             EVENT_MANAGER:UnregisterForEvent(NAME .. "Out" .. index, EVENT_COMBAT_EVENT)
         end
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_COMBAT_EVENT)
+        for index in ipairs(IN_RESULTS) do
+            EVENT_MANAGER:UnregisterForEvent(NAME .. "In" .. index, EVENT_COMBAT_EVENT)
+        end
         for _, powerType in ipairs(POWER_TYPES) do
             EVENT_MANAGER:UnregisterForEvent(NAME .. "Power" .. powerType, EVENT_POWER_UPDATE)
         end

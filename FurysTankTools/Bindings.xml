@@ -1,6 +1,6 @@
 <Bindings>
     <Layer name="SI_KEYBINDINGS_LAYER_GENERAL">
-        <Category name="Fury's Tank Tools">
+        <Category name="Fury's Tank Toolset">
             <Action name="FURYSTANKTOOLS_PAGE">
                 <Down>FurysTankTools.TogglePage()</Down>
             </Action>

@@ -1,4 +1,4 @@
--- Fury's Tank Tools - tank meter
+-- Fury's Tank Toolset - tank meter
 -- A small box with the numbers a tank cares about: physical and spell resistance (colored
 -- against the cap), block mitigation and block cost, and stamina and magicka regen (red when
 -- it stops), and the damage you take blocking and not blocking (the same numbers as the tank

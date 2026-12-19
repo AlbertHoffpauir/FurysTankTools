@@ -1,7 +1,7 @@
--- Fury's Tank Tools - Qualification test and Qualification Card (1.0.43; page 2 Tank stats 2026.12.10.01)
+-- Fury's Tank Toolset - Qualification test and Qualification Card (1.0.43; page 2 Tank stats 2026.12.10.01)
 -- A tank test: hold the boss in veteran Asylum Sanctorium for 10 minutes, alone, with your taunt
 -- up the whole time and without dying. Pass and you get a card to show (a window made for a
--- screenshot, and text to copy for Discord), with a code anyone with Tank Tools can check.
+-- screenshot, and text to copy for Discord), with a code anyone with Tank Toolset can check.
 --
 -- Nothing here runs until you press "Start qualification test" (/ftank test). No events, no
 -- timers, no controls before that. When the test ends (pass, fail or Stop), everything is
@@ -82,8 +82,7 @@ end
 -- The checks before Start (also watched while the test runs)
 ------------------------------------------------------------------------------
 local function ZoneId()
-    local index = GetUnitZoneIndex("player")
-    return index and GetZoneId(index) or 0
+    return GetZoneId(GetUnitZoneIndex("player"))
 end
 
 function Q.Checks()
@@ -250,18 +249,20 @@ local function WornSets()
         if link ~= "" then
             local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
             if hasSet then
-                local base = setId and GetItemSetUnperfectedSetId(setId) or 0
+                local base = GetItemSetUnperfectedSetId(setId)
                 local perfected = base > 0
-                local key = perfected and base or (setId or setName)
+                local key = perfected and base or setId
                 local f = found[key]
                 if not f then
-                    f = { link = link, bonuses = numBonuses or 0, n = { body = 0, front = 0, back = 0 },
+                    f = { link = link, bonuses = numBonuses, n = { body = 0, front = 0, back = 0 },
                           p = { body = 0, front = 0, back = 0 } }
                     found[key] = f; order[#order + 1] = f
                 end
                 sets[Plain(setName)] = true
                 if perfected then sets[Plain(GetItemSetName(base))] = true end
-                f.name = f.name or Plain(perfected and GetItemSetName(base) or setName)
+                if not f.name then
+                    if perfected then f.name = Plain(GetItemSetName(base)) else f.name = Plain(setName) end
+                end
                 local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
                 local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
                 f.n[part] = f.n[part] + weight
@@ -712,7 +713,7 @@ local function BuildTest()
 
     test.start = T.Button(NAME .. "TestStart", win, "Start qualification test", function()
         if run then Q.Cancel() else Q.Start() end
-    end, "Starts the test. Only after this does Tank Tools watch your taunt, your health and your buffs for the test. Press again to stop.", "main")
+    end, "Starts the test. Only after this does Tank Toolset watch your taunt, your health and your buffs for the test. Press again to stop.", "main")
     test.start:SetDimensions(250, 32)
     test.start:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 24, -20)
     test.card = T.Button(NAME .. "TestCard", win, "My cards", function() Q.ShowCards() end,
@@ -802,7 +803,7 @@ local function BuildCard()
 
     local small = "$(ANTIQUE_FONT)|15|soft-shadow-thin"
     c.brand = Label(NAME .. "CardBrand", win, small, T.SUB)
-    c.brand:SetText("FURY'S TANK TOOLS")
+    c.brand:SetText("FURY'S TANK TOOLSET")
     c.number = Label(NAME .. "CardNumber", win, small, T.SUB, TEXT_ALIGN_RIGHT)
     c.number:SetAnchor(TOPRIGHT, win, TOPRIGHT, -80, 50)
     c.brand:SetAnchor(TOPRIGHT, c.number, BOTTOMRIGHT, 0, 2)

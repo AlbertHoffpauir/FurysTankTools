@@ -1,4 +1,4 @@
--- Fury's Tank Tools - Battle Box (live fight numbers)
+-- Fury's Tank Toolset - Battle Box (live fight numbers)
 -- A small box of its own with what is happening in the fight right now. None of it is the same as
 -- the meter: the meter shows your stats, this box shows the fight.
 --   Fight         how long this fight has gone on (grey once it is over)
@@ -169,6 +169,15 @@ local HEAL = {
     [ACTION_RESULT_HOT_TICK] = true, [ACTION_RESULT_HOT_TICK_CRITICAL] = true,
 }
 
+-- 2026.12.17.03 (ESOUI review, Baertram): one listener per result, filtered by the game,
+-- so hits of other kinds (misses, immunes, power drains...) are never sent to Lua.
+local IN_RESULTS = {
+    ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL,
+    ACTION_RESULT_DAMAGE_SHIELDED,
+    ACTION_RESULT_DAMAGE, ACTION_RESULT_CRITICAL_DAMAGE, ACTION_RESULT_BLOCKED_DAMAGE,
+    ACTION_RESULT_DOT_TICK, ACTION_RESULT_DOT_TICK_CRITICAL,
+}
+
 local function OnCombatEvent(_, result, isError, _, _, _, _, sourceType, _, _, hitValue, _, damageType)
     if isError or hitValue <= 0 then return end
     if not TT.FightTracking() then return end
@@ -230,13 +239,19 @@ local function Listen(want)
     if want == listening then return end
     listening = want
     if want then
-        EVENT_MANAGER:RegisterForEvent(NAME .. "Combat", EVENT_COMBAT_EVENT, OnCombatEvent)
-        EVENT_MANAGER:AddFilterForEvent(NAME .. "Combat", EVENT_COMBAT_EVENT,
-            REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+        for index, result in ipairs(IN_RESULTS) do
+            local name = NAME .. "Combat" .. index
+            EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnCombatEvent)
+            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT,
+                REGISTER_FILTER_COMBAT_RESULT, result,
+                REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
+        end
         EVENT_MANAGER:RegisterForEvent(NAME .. "Fight", EVENT_PLAYER_COMBAT_STATE, OnFightState)
         if IsUnitInCombat("player") then OnFightState(nil, true) end
     else
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "Combat", EVENT_COMBAT_EVENT)
+        for index in ipairs(IN_RESULTS) do
+            EVENT_MANAGER:UnregisterForEvent(NAME .. "Combat" .. index, EVENT_COMBAT_EVENT)
+        end
         EVENT_MANAGER:UnregisterForEvent(NAME .. "Fight", EVENT_PLAYER_COMBAT_STATE)
     end
 end
